@@ -4500,8 +4500,8 @@
 <li><strong>Platform</strong> Jakarta EE 11 (EL 6.0, JAX-RS 4.0), Spring Boot 4.1 and Spring Framework 7 as the only Spring line, Java 17 as the minimum and Java 25 as a new supported version, with Java 25 Docker images</li>
 <li><strong>Jackson 3</strong> The REST API, Spin JSON, the external task client, the Spring Boot starters, CIB seven Run and the webclient use Jackson 3; deprecated <code>-jackson2</code> artifacts of Spin and the external task client remain for applications that cannot move yet</li>
 <li><strong>Legacy web applications removed</strong> The old Camunda Cockpit, Tasklist and Admin are no longer part of the distributions and the Spring Boot starters; use the CIB seven webclient</li>
-<li><strong><a href="/manual/3.0/user-guide/process-engine/ad-hoc-subprocess/">Ad hoc sub process</a></strong> The BPMN <code>adHocSubProcess</code> is supported from the model API to the REST API</li>
-<li><strong><a href="/manual/3.0/user-guide/process-engine/agentic-ad-hoc-subprocess/">Agentic ad hoc sub process</a></strong> <em>(beta)</em> An ad hoc sub process driven by the <a href="/manual/3.0/reference/connect/ai-agent-connector/">AI Agent Connector</a>, which chooses the activities to start</li>
+<li><strong><a href="/manual/3.0/user-guide/process-engine/ad-hoc-subprocess/">Ad hoc sub process</a></strong> Model work without a fixed order: the next step is chosen while the process runs</li>
+<li><strong><a href="/manual/3.0/user-guide/process-engine/agentic-ad-hoc-subprocess/">Agentic ad hoc sub process</a></strong> <em>(beta)</em> An AI agent chooses the next step from the activities you model</li>
 <li><strong>AI Agent Connector</strong> Process variables and documents (PDF, images, text) as model input; the chat memory is kept per process instance <em>(since 2.2.4)</em></li>
 <li><strong>MCP</strong> The <a href="/manual/3.0/user-guide/mcp-restapi/">REST API MCP Plugin</a> ships with CIB seven Run and is switched on with <code>MCP_ENABLED=true</code></li>
 <li><strong>External tasks</strong> Retry time cycle for external tasks and a <code>fetched</code> entry in the external task log</li>
@@ -4509,7 +4509,7 @@
 <li><strong>Webclient</strong> <a href="/manual/3.0/webapps/plugins/">Frontend plugins</a>, configurable <a href="/manual/3.0/webapps/cockpit/deep-links/">deep links</a>, a new header navigation, and UI permissions read from the user&rsquo;s own authorizations</li>
 <li><strong><a href="/manual/3.0/webapps/admin/notifications/">Notifications</a></strong> <em>(EE exclusive)</em> Administrators publish maintenance, incident or release notices as a banner for all users or selected groups</li>
 <li><strong><a href="/manual/3.0/webapps/modeler/user-guide/project-members/">Project Members</a></strong> <em>(EE exclusive)</em> Modeler projects can be restricted to members with the roles Project Admin, Editor and Viewer</li>
-<li><strong><a href="/manual/3.0/webapps/modeler/user-guide/form-ai-chat/">Form AI Agent</a></strong> <em>(EE exclusive, beta)</em> An AI panel in the form editor builds and changes forms from a description</li>
+<li><strong><a href="/manual/3.0/webapps/modeler/user-guide/form-ai-chat/">Form AI Agent</a></strong> <em>(EE exclusive, beta)</em> Describe a form, or show a screenshot of one, and an AI agent builds it in the form editor</li>
 <li><strong>Modeler EE</strong> <em>(EE exclusive)</em> <a href="/manual/3.0/webapps/modeler/user-guide/snapshots/">Snapshots and comparison</a> for forms, opt-in <a href="/manual/3.0/webapps/modeler/user-guide/autosave/">autosave</a>, <a href="/manual/3.0/webapps/modeler/user-guide/template-management/">element template management</a>, and a long-polling team chat that works in multi-pod deployments (<code>cibseven-modeler-ee</code> <code>1.3.0</code>)</li>
 <li><strong>Database</strong> The webclient tables are an optional schema component (<code>webclientExtensionsEnabled</code>)</li>
 <li><strong>Direct Provider</strong> The <a href="/manual/3.0/webapps/configuration-options/core-configuration/direct-provider/">Direct Provider</a> of the webclient, which calls the engine in the same JVM instead of over the REST API, is no longer beta</li>
@@ -4603,19 +4603,10 @@
 <h3 id="new-features">New Features</h3>
 
 <h4 id="ad-hoc-sub-process">Ad Hoc Sub Process</h4>
-<ul>
-<li>The BPMN <a href="/manual/3.0/reference/bpmn20/subprocesses/ad-hoc-subprocess/"><code>adHocSubProcess</code></a> element is supported in the model API (<code>AdHocSubProcess</code>, fluent builder), the engine and the REST API. Entering the scope starts nothing; activities without an incoming sequence flow can be started by a client, and the scope completes by its <code>completionCondition</code> or when nothing is active any more</li>
-<li><code>RuntimeService#activateAdHocSubProcessActivities(...)</code>, <code>createAdHocSubProcessActivation(executionId)</code> and <code>completeAdHocSubProcess(...)</code>, and the REST endpoints <code>POST /execution/{id}/ad-hoc-activities/activate</code> and <code>POST /execution/{id}/ad-hoc-activities/complete</code>; they require <code>UPDATE</code> on the process instance or <code>UPDATE_INSTANCE</code> on the process definition</li>
-<li>Deployments are refused for an ad hoc sub process without activities, with start or end events, with <code>ordering=&quot;Sequential&quot;</code> or <code>triggeredByEvent=&quot;true&quot;</code></li>
-</ul>
+<p>For work without a fixed order, such as case handling: you model the possible steps, and a person, your application or a rule starts the next one while the process runs. See <a href="/manual/3.0/user-guide/process-engine/ad-hoc-subprocess/">Ad Hoc Sub-Process</a>.</p>
 
 <h4 id="agentic-ad-hoc-sub-process-beta">Agentic Ad Hoc Sub Process <em>(beta)</em></h4>
-<ul>
-<li>An ad hoc sub process that carries the <a href="/manual/3.0/reference/connect/ai-agent-connector/">AI Agent Connector</a> is driven by a model: each turn asks the model which activities to start as tools, feeds their results back, and ends the sub process when the model is done; turn and call limits end it with a BPMN error</li>
-<li>The agent is told how each tool ended (completed, waiting, interrupted by a boundary event, cancelled) and sees the declared process variables on every model call</li>
-<li>New element template <code>cibseven-ai-agent-adhoc.json</code>; enabled together with the AI Agent Connector</li>
-<li><strong>Beta:</strong> works for limited use cases and is under active development.</li>
-</ul>
+<p>An AI agent decides which activities of an ad hoc sub process to run, until its task is done. Its tools are ordinary BPMN activities: you see them in Cockpit, and they can wait for a person or a message. Start with the Modeler template <strong>CIB seven AI Agent (ad hoc sub process)</strong>, see <a href="/manual/3.0/user-guide/process-engine/agentic-ad-hoc-subprocess/">Agentic Ad Hoc Sub-Process</a>.</p>
 
 <h4 id="ai-agent-connector">AI Agent Connector</h4>
 <ul>
@@ -4769,17 +4760,10 @@
 </ul>
 
 <h4 id="form-ai-agent-ee-exclusive-beta">Form AI Agent <em>(EE exclusive, beta)</em></h4>
-<ul>
-<li>New AI panel in the form editor: describe a form, or attach a screenshot, and review and apply the proposed schema. See <a href="/manual/3.0/webapps/modeler/user-guide/form-ai-chat/">Form AI Agent</a></li>
-<li><strong>Beta:</strong> works for limited use cases and is under active development.</li>
-</ul>
+<p>Build a form by describing it: the AI agent in the form editor creates a new form or changes the one you have open, with fields, validation, visibility rules and layout. Attach a screenshot or a PDF of a paper form to have it reproduced, or ask questions about a form, such as which process variables it writes. Nothing changes until you apply the result. The agent uses the providers and models of the BPMN AI Agent, so there is nothing extra to configure. See <a href="/manual/3.0/webapps/modeler/user-guide/form-ai-chat/">Form AI Agent</a>.</p>
 
 <h4 id="bpmn-ai-agent-ee-exclusive-beta">BPMN AI Agent <em>(EE exclusive, beta)</em></h4>
-<ul>
-<li>The <a href="/manual/3.0/webapps/modeler/user-guide/bpmn-ai-chat/">BPMN AI Agent</a> generates and previews embedded forms and Camunda Forms, and edits diagrams with an atomic <code>patchXml</code> tool <em>(since 2.2.1)</em></li>
-<li>A per-model <code>vision</code> flag lets a text-only model skip image and PDF attachments instead of the request being rejected <em>(since 2.2.2)</em></li>
-<li><strong>Beta:</strong> works for limited use cases and is under active development.</li>
-</ul>
+<p>The <a href="/manual/3.0/webapps/modeler/user-guide/bpmn-ai-chat/">BPMN AI Agent</a> also creates forms, embedded forms and Camunda Forms, and shows a preview of them in the chat, and it changes existing diagrams more reliably <em>(since 2.2.1)</em>. Text-only models, such as many self-hosted ones, can be used as well: once a model is marked as text-only in the configuration, attached images and PDF files are left out instead of the request failing <em>(since 2.2.2)</em>.</p>
 
 <h4 id="authorizations-ee-exclusive">Authorizations <em>(EE exclusive)</em></h4>
 <ul>
