@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/latest/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/latest/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/latest/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/latest/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/latest/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/latest/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4493,7 +4412,7 @@
     </div>
 
     <div class="col-xs-12 content-text">
-      <p>You can use the open tasks dashboard to see how the open tasks are distributed by individual factors.</p>
+      <p>You can use the open tasks dashboard to see how the open tasks are distributed by individual factors. To open it, select <strong>Human Tasks</strong> in the list of the <strong>Cockpit</strong> tile on the start page or in the Cockpit menu in the header.</p>
 <figure class="image">
   <span><img
       src="../img/task-dashboard.png"
@@ -4506,10 +4425,16 @@
 <h3 id="open-tasks">Open Tasks</h3>
 
 <h4 id="assignments-by-type">Assignments by type</h4>
-<p>In this category you can see how many open tasks exist. There is also an overview which shows how the open tasks are distributed.</p>
+<p>The <code>'Assignments by type'</code> panel shows how many open tasks exist and how they are distributed:</p>
+<ul>
+<li><em>assigned to a user</em>: the tasks with an assignee.</li>
+<li><em>assigned to 1 or more groups</em>: the tasks without an assignee that have at least one candidate group.</li>
+<li><em>unassigned</em>: the tasks with neither an assignee nor a candidate group.</li>
+<li><em>Total</em>: all open tasks.</li>
+</ul>
 
-<h4 id="assignment-by-group">Assignment by group</h4>
-<p>This category provides you an overview which shows how all open tasks which are assigned to a group are distributed between the individual groups.</p>
+<h4 id="assignments-by-group">Assignments by group</h4>
+<p>The <code>'Assignments by group'</code> panel shows how the open tasks are distributed between the candidate groups. A task may have multiple candidate groups, so it is counted once for each of its groups. Tasks without a candidate group are listed as <em>without group</em>.</p>
 
 <h2 id="enterprise-features">Enterprise Features</h2>
 
@@ -4528,7 +4453,8 @@
        /></span>
 </figure>
 
-<p>Beyond the assignment overview, you can search across all human tasks with criteria such as name, assignee, candidate group, and creation or due date, combining multiple criteria to narrow down the results. From the search results, you can jump straight into <a href="/manual/latest/webapps/tasklist/">Tasklist</a> to work on a selected task.</p>
+<p>Beyond the assignment overview, select <strong>Human Task Search</strong> at the top of the Human Tasks page to search across all human tasks. The search starts with the criterion <em>Unfinished</em>, so it lists the open tasks; remove the criterion to include the completed tasks, or add <em>Finished</em> to find only those. Click <em>Select more criteria</em> to narrow down the results, for example by name, assignee, candidate group, process definition, business key, creation, due or finish date, or by process variables. You can combine multiple criteria. The number on the right of the search bar is the number of matching tasks.</p>
+<p>In the <em>Actions</em> column, the eye icon opens the process instance of a task, and for an open task, the task icon opens it in <a href="/manual/latest/webapps/tasklist/">Tasklist</a> to work on it. Use the icon on the right of the table header to show further columns, and the download icon above the search bar to export the loaded tasks as a CSV file.</p>
 
     </div>
   </div>
@@ -4543,7 +4469,7 @@
         <li><a href="#open-tasks">Open Tasks</a>
           <ul>
             <li><a href="#assignments-by-type">Assignments by type</a></li>
-            <li><a href="#assignment-by-group">Assignment by group</a></li>
+            <li><a href="#assignments-by-group">Assignments by group</a></li>
           </ul>
         </li>
       </ul>

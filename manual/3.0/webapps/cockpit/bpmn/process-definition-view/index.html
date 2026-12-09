@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4496,9 +4415,9 @@
       
 <h2 id="community-features">Community Features</h2>
 <p>The <strong>process definition view</strong> provides you with information about the definition and the status of a process.</p>
-<p>On the left side, you can easily view the versions of the process along with the number of instances currently running for each version. There, you will also find an information icon that you can hover over to display additional details about the specific deployment. Additionally, a trash icon is available, which allows you to delete a deployment. Please note: If you delete a deployment, all running instances associated with it will also be removed.</p>
+<p>On the left side, the <strong>History versions</strong> panel lists the versions of the process. Each card shows the version number, the version tag, the deployment date and three counters: running instances (green arrows), open incidents (warning triangle) and completed instances with no error (flag). If the counters show <code>-</code>, click <code>'Load data'</code> at the top of the panel to load the statistics of all versions. The arrow on the right of a card (<code>'Process definition details'</code>) expands it: it then shows the definition ID, key and name, the deployment ID, the tenant, the history time to live, the first and last start and the total number of instances, plus a <code>'Delete'</code> button for the version (see <a href="#delete-a-process-definition-version">Delete A Process Definition Version</a>). Please note: If you delete a version, all running instances associated with it will also be removed.</p>
 <p>On the right side, the process model is displayed. As soon as a process instance is running, blue-filled circles appear, indicating the number of currently active activities. If incidents occur, red-filled circles show the number of incidents. Grey circles mark activities that have already been completed. This makes it easy to locate <a href="/manual/3.0/webapps/cockpit/bpmn/failed-jobs/">failed activities</a> within the process.</p>
-<p>In the lower part of the view, you will find a search bar that allows you to search for a business key. Refer to the next screenshot, where the options mentioned above are highlighted with orange frames. Take a moment to familiarize yourself with this view first.</p>
+<p>In the lower part of the view, you will find a search field for the process instances, a button for the sorting criteria and the <code>'Only Unfinished'</code> switch, which hides the completed instances. Refer to the next screenshot, where the options mentioned above are highlighted with orange frames. Take a moment to familiarize yourself with this view first.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-definitions-view.png"
@@ -4509,7 +4428,15 @@
 
 <p><strong>Open BPMN file in Modeler</strong> opens the process in the <a href="/manual/3.0/webapps/modeler/">modeler</a>, see <a href="/manual/3.0/webapps/modeler/user-guide/folders/#keys-and-deployment">Folders</a> for which model it opens. The button is shown to users who may use the modeler. <strong>From 3.0.0.</strong></p>
 <p>Use the mouse to navigate through the diagram. Hold the left mouse button to pan the diagram in the desired direction. By holding the <strong>CTRL</strong> key while scrolling the mouse wheel, you can zoom in and out. Alternatively, you can use the plus and minus icons on the right side. There is also an option to reset the zoom in that area.</p>
-<p>In the <strong>Instanced</strong> tab, all running instances are displayed in a table format. In addition to details such as the start and end time, business key, process ID, and user, you can perform various actions. The pause icon <button class="btn btn-xs"><i class="glyphicon glyphicon-pause"></i></button> allows you to suspend or activate the process instance, the eye icon <button class="btn btn-xs"><i class="glyphicon glyphicon-eye-open"></i></button> lets you open the <a href="/manual/3.0/webapps/cockpit/bpmn/process-instance-view/">Process Instance View</a>, and the stop icon <button class="btn btn-xs"><i class="glyphicon glyphicon-stop"></i></button> enables you to delete the process instance.</p>
+<p>In the <strong>Instances</strong> tab, all running instances are displayed in a table format. In addition to details such as the start and end time, business key, process ID, and user, you can perform various actions. The pause icon <button class="btn btn-xs"><i class="glyphicon glyphicon-pause"></i></button> allows you to suspend or activate the process instance, the eye icon <button class="btn btn-xs"><i class="glyphicon glyphicon-eye-open"></i></button> (highlighted in the following screenshot) lets you open the <a href="/manual/3.0/webapps/cockpit/bpmn/process-instance-view/">Process Instance View</a>, and the stop icon <button class="btn btn-xs"><i class="glyphicon glyphicon-stop"></i></button> enables you to delete the process instance. Clicking the process instance ID also opens the process instance view.</p>
+<figure class="image">
+  <span><img
+      src="../../img/cockpit-process-instance-view.png"
+      
+          title="Process Definition View: Open a Process Instance"
+       /></span>
+</figure>
+
 <p>The <strong>Job Definitions</strong> tab displays the job definitions that are linked to this process definition. You can observe the name of the activity, the type of job, the configuration, and the state of each job. You can also suspend and re-activate the job definition (see <a href="/manual/3.0/webapps/cockpit/bpmn/suspension/#job-definition-suspension">Suspension</a> for more information).</p>
 <!--The `Called Process Definitions` tab displays the called child processes.
 You can learn more about navigating called process definitions and this tab in the section about [Call Activity Navigation][call-activity-navigation].
@@ -4524,7 +4451,7 @@ Here we need to include pausing, inspecting
 -->
 
 <h4 id="csv-export-for-process-instances">CSV Export for Process Instances</h4>
-<p>Sometimes, incidents may require the Operations Engineer to intervene manually. However, these incidents might not always be solvable from the Cockpit if other services or systems are involved. In such cases, we have a feature to export the affected process instances and their process variable values as CSV spreadsheets. This export feature helps facilitate efficient communication with other system owners. In the process instance view, you&rsquo;ll find a download icon in the upper-right corner. The icon is highlighted with an orange frame in the following screenshot.</p>
+<p>Sometimes, incidents may require the Operations Engineer to intervene manually. However, these incidents might not always be solvable from the Cockpit if other services or systems are involved. In such cases, you can export the process instances as a CSV spreadsheet. This export feature helps facilitate efficient communication with other system owners. In the process definition view, you&rsquo;ll find the <code>'Export instances'</code> download icon in the upper-right corner. The icon is highlighted with an orange frame in the following screenshot. It is disabled as long as the <strong>Instances</strong> tab lists no instances.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-export.png"
@@ -4533,7 +4460,7 @@ Here we need to include pausing, inspecting
        /></span>
 </figure>
 
-<p>When you click the button, the download of the CSV file will start, and soon you should see your CSV export in your browser. The format of the export result is a file of <a href="https://en.wikipedia.org/wiki/Comma-separated_values">Comma-separated values (CSV)</a> (opens an external link to Wikipedia). The structure of the CSV is shown in the next screenshot, where you will find an example of the CSV file opened in MS Excel. The columns include <code>'state'</code>, <code>'business key'</code>, <code>'start time'</code>, <code>'end time'</code>, <code>'ID'</code>, <code>'user'</code>, <code>'definition name'</code>, and <code>'definition version'</code>.</p>
+<p>When you click the button, the download of the CSV file <code>Management_Instances_&lt;date&gt;_&lt;time&gt;.csv</code> starts. The format of the export result is a file of <a href="https://en.wikipedia.org/wiki/Comma-separated_values">Comma-separated values (CSV)</a> (opens an external link to Wikipedia) with a semicolon <code>;</code> as separator. The structure of the CSV is shown in the next screenshot, where you will find an example of the CSV file opened in MS Excel. The columns include <code>'state'</code>, <code>'business key'</code>, <code>'start time'</code>, <code>'end time'</code>, <code>'ID'</code>, <code>'user'</code>, <code>'definition name'</code>, and <code>'definition version'</code>.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-export-result.png"
@@ -4542,12 +4469,12 @@ Here we need to include pausing, inspecting
        /></span>
 </figure>
 
-<p>Each row in the spreadsheet represents a process instance, while each property has its dedicated column. The spreadsheet has a separate column for each variable property and displays its value in the respective row that matches the process instance.</p>
+<p>Each row in the spreadsheet represents a process instance, while each property has its dedicated column. The export contains the instances that the <strong>Instances</strong> tab has loaded, so the current search and the <code>'Only Unfinished'</code> switch apply. Process variables are not exported. In the Enterprise Edition, the <a href="/manual/3.0/webapps/cockpit/bpmn/dashboard/#process-instance-search">Process Instance Search</a> offers an export of its own.</p>
 
 <h3 id="instances-tab">Instances Tab</h3>
 
 <h4 id="search-process-instance">Search process instance</h4>
-<p>The case-sensitive search bar allows you to search for a specific process instance using the business key. Additionally, you can define a sorting criteria. In the following screenshot, we search for the process instance with a business key containing <code>John</code>. The search area is marked with an orange frame.</p>
+<p>The search field finds the process instances whose business key contains the entered text, or whose ID is exactly the entered text. Additionally, you can define sorting criteria. In the following screenshot, we search for the process instance with a business key containing <code>BOS</code>. The search area is marked with an orange frame.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-definitions-view-01.png"
@@ -4556,7 +4483,7 @@ Here we need to include pausing, inspecting
        /></span>
 </figure>
 
-<p>When you click the icon next to the right of the search bar, a modal dialog opens. Here, you can apply one or more sorting criteria. Choose from values such as state, business key, start time, end time, ID, user, and incidents, and specify whether the order should be ascending or descending. To add more criteria, click the <code>'Add Criteria'</code> button. You can rearrange the criteria using the small arrow icons to move them up or down, and remove them by clicking the trash icon.</p>
+<p>When you click the icon to the right of the search field, the <code>'Sorting Criteria'</code> dialog opens. Here, you can apply one or more sorting criteria. Choose the business key, start time, end time or ID, and specify whether the order should be ascending or descending. To add more criteria, click the <code>'Add criteria'</code> button. You can rearrange the criteria using the small arrow icons to move them up or down, and remove them by clicking the trash icon. Click <code>'Apply'</code> to sort the list. You can also sort by a single column by clicking its header in the table.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-definitions-view-02.png"
@@ -4567,7 +4494,7 @@ Here we need to include pausing, inspecting
 
 
 <h4 id="cancel-a-process-instance">Cancel a Process Instance</h4>
-<p>In the process instance view, you can cancel a single process instance by clicking the trash icon on the right. A confirmation dialog will appear, and the runtime data of the canceled instance will be deleted when you click the <code>'Delete'</code> button.</p>
+<p>In the <strong>Instances</strong> tab, you can cancel a single process instance by clicking the stop icon <button class="btn btn-xs"><i class="glyphicon glyphicon-stop"></i></button> (<code>'Stop process instance'</code>) in the <strong>Actions</strong> column. A confirmation dialog shows the ID, start time and state of the instance, and the runtime data of the canceled instance will be deleted when you click <code>'Ok'</code>.</p>
 <!--In the dialog that appears, you can choose to skip custom listeners and to skip I/O mappings. After you have completed this step,-->
 <figure class="image">
   <span><img
@@ -4577,114 +4504,6 @@ Here we need to include pausing, inspecting
        /></span>
 </figure>
 
-<!--
-The filter function on the bottom of the Process Definition View in the `Process Instances` tab allows you to find certain instances by filtering for variables, business keys, activity IDs or date and time. In addition, you can filter for the process definition version by selecting the version of a process on the left side of the Process Definition View. Beyond that you can combine different filters as logical *AND* relation. Filter expressions on variables must be specified as `variableName OPERATOR value` where the *operator* may be one of the following terms: `=`, `!=`, `>`, `>=`, `<`, `<=`, `like`. Apart from the `like` operator, the operator expressions do not have to be separated by spaces.
-The `like` operator is for string variables only. You can use `%` as wildcard in the *value* expression. String and date values must be properly enclosed in quotes `" "`.
-
-
-<div class="note bg-info docs-info">
-  <h3>Complex Data Types</h3>
-  <p>Please be aware that this feature does not support complex data types.</p>
-</div>
-
-
-Furthermore, you can copy a link to the current filter query to your clipboard by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-link"></i></button> button and you can save filter queries to your local browser storage by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-floppy-disk"></i></button> button and inserting a name in the drop down menu that appears. You can then retrieve the filter query by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-floppy-disk"></i></button> button and selecting the chosen name in the drop down menu.
-
-## Runtime View
-
-<figure class="image">
-  <span><img
-      src="../../img/filter-examples/add-filter.png"
-      
-          title="Filter Example"
-       /></span>
-</figure>
-
-
-Add a filter to the process definition view. Select a filter for variables, the start date and time, activity ID or the business key of process instances.
-
-
-**Business Key**
-
-<figure class="image">
-  <span><img
-      src="../../img/filter-examples/business-key.png"
-      
-          title="Filter Example"
-       /></span>
-</figure>
-
-
-Add a filter for process instances by business key.
-
-
-**Start Date and Time**
-
-<figure class="image">
-  <span><img
-      src="../../img/filter-examples/start-date.png"
-      
-          title="Filter Example"
-       /></span>
-</figure>
-
-
-Add a filter for process instances by start date. Please note that the date must be set in accordance to the [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) standard.
-
-<figure class="image">
-  <span><img
-      src="../../img/filter-examples/start-date-before-after.png"
-      
-          title="Filter Example"
-       /></span>
-</figure>
-
-
-Choose between `before` and `after` to filter for instances that were started before or after the given date. For example, click on `before` to obtain the selection.
-
-
-**String variable**
-
-<figure class="image">
-  <span><img
-      src="../../img/filter-examples/var-string.png"
-      
-          title="Filter Example"
-       /></span>
-</figure>
-
-
-Add a filter for process instances by filtering for a `string` value. Please note that you should **not** encase the value in quotation marks.
-
-
-**Boolean variable**
-
-<figure class="image">
-  <span><img
-      src="../../img/filter-examples/var-boolean.png"
-      
-          title="Filter Example"
-       /></span>
-</figure>
-
-
-Add a filter for process instances by filtering for a `boolean` value.
-
-
-**Numeric variable**
-
-<figure class="image">
-  <span><img
-      src="../../img/filter-examples/var-numeric.png"
-      
-          title="Filter Example"
-       /></span>
-</figure>
-
-
-Add a filter for process instances by filtering for a `numeric` (double, integer, long or short) value.
-
--->
 
 <h3 id="job-definitions-tab">Job Definitions Tab</h3>
 <p>In the <strong>Job Definitions</strong> tab, you can see the currently called activities. From left to right, the table includes the following columns: <code>'state'</code>, <code>'activity'</code>, <code>'type'</code>, <code>'configuration'</code>, <code>'overriding job priority'</code>, and <code>'actions'</code>.</p>
@@ -4699,10 +4518,21 @@ Add a filter for process instances by filtering for a `numeric` (double, integer
 <p>In the <strong>Actions</strong> column, you can change the job priority by overriding the priority specified in the BPMN 2.0 XML. To do so, click on the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-cog" ></i>
 </button>
- icon on the right. In the opened dialog, you can override the job priority. If an overridden priority is already set, you can clear it to revert to the priority specified in the BPMN. The pause icon <button class="btn btn-xs"><i class="glyphicon glyphicon-pause"></i></button> allows you to suspend the process instance,</p>
+ icon, highlighted in the following screenshot. In the opened dialog, you can override the job priority. If an overridden priority is already set, you can clear it to revert to the priority specified in the BPMN. The pause icon <button class="btn btn-xs"><i class="glyphicon glyphicon-pause"></i></button> allows you to suspend the job definition (see <a href="/manual/3.0/webapps/cockpit/bpmn/suspension/#job-definition-suspension">Suspension</a>). In the Enterprise Edition, the refresh icon <button class="btn btn-xs">
+  <i class="glyphicon glyphicon-refresh" ></i>
+</button>
+ next to the cog increments the number of retries of all failed jobs of this job definition.</p>
+<figure class="image">
+  <span><img
+      src="../../img/cockpit-find-job-priority.png"
+      
+          title="Process Definition View: Override Job Priority"
+       /></span>
+</figure>
+
 
 <h3 id="incidents-tab">Incidents Tab</h3>
-<p>In case of an incident, the message will be displayed in the <em>Incidents</em> tab. Here, you can find key information about the incident, including the error message, the timestamp of when the error occurred, the activity in which the error happened, the name of the failed activity, and the incident type. This tab provides an overview of all the relevant details that can help troubleshoot the issue.</p>
+<p>In case of an incident, the message will be displayed in the <em>Incidents</em> tab. Here, you can find key information about the incident, including its state, the incident type, the error message, the creation and end date, the process instance and its business key, the activity in which the error happened, the failed activity, the cause and root cause process instances and the annotation. The search field above the table filters the incidents, and the icon on the right of the table header lets you choose the displayed columns. This tab provides an overview of all the relevant details that can help troubleshoot the issue.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-definition-incident-01.png"
@@ -4711,7 +4541,7 @@ Add a filter for process instances by filtering for a `numeric` (double, integer
        /></span>
 </figure>
 
-<p>For more detailed information, you can click on the <strong>blue link</strong> of the error message. This will open a detailed view where you can examine the specifics of the incident. In this view, you also have the option to <strong>copy the full stack trace</strong>, which can be useful for debugging. You can then share the stack trace, for instance, with the process developer to help them understand and resolve the issue. This function is marked in orange in the next screenshot.</p>
+<p>For more detailed information, you can click on the <strong>link</strong> of the error message. This opens the <code>'Stacktrace'</code> dialog where you can examine the specifics of the incident. In this dialog, you also have the option to <strong>copy the full stack trace</strong> with the copy icon, which can be useful for debugging. You can then share the stack trace, for instance, with the process developer to help them understand and resolve the issue. This function is marked in orange in the next screenshot.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-definition-incident-02.png"
@@ -4723,7 +4553,7 @@ Add a filter for process instances by filtering for a `numeric` (double, integer
 <p>In addition to reviewing the details, the <em>Incidents</em> tab provides several actions to help resolve the incident. You can add an annotation to provide more context or information about the incident, which can be helpful for future reference. Furthermore, if the issue is temporary or resolvable, you can attempt to <strong>retry</strong> the job that caused the incident. This retry action can be initiated directly from the incident view, helping to quickly recover from certain errors without needing manual intervention.</p>
 
 <h3 id="called-process-definitions">Called Process Definitions</h3>
-<p>You can navigate from a process containing Call Activities to the corresponding called process definitions. To do this, click on the tab <code>'Called process definitions'</code> or on the the blue paper clip icon located in the lower-right corner of the call activity as also shown in the screenshot.</p>
+<p>You can navigate from a process containing Call Activities to the corresponding called process definitions. To do this, click on the tab <code>'Called process definitions'</code> or on the blue link icon (<code>'Show called process definition'</code>) below the lower-right corner of the call activity as also shown in the screenshot. The table lists the called process definition, its state and the calling activity; click the definition to open it, or the activity to select it in the diagram.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-call-activity-definition-navigation.png"
@@ -4745,16 +4575,112 @@ Add a filter for process instances by filtering for a `numeric` (double, integer
 </div>
 
 
+<h3 id="delete-a-process-definition-version">Delete A Process Definition Version</h3>
+<p>In addition to deleting all versions of a process definition at once from the <a href="/manual/3.0/webapps/cockpit/bpmn/dashboard/#delete-all-process-definition-versions">dashboard</a>, you can delete a single version from within the process definition view. In the <code>'History versions'</code> panel, expand the card of the version to remove, click <code>'Delete'</code> and confirm the deletion. The running process instances of this version are always stopped and deleted along with it.</p>
+<figure class="image">
+  <span><img
+      src="../../img/cockpit-delete-process-definition.png"
+      
+          title="Process Definition View: Delete A Process Definition Version"
+       /></span>
+</figure>
+
+
 <h2 id="enterprise-features">Enterprise Features</h2>
-<p>The following functions are enterprise features of CIB seven. First, in the enterprise version, there will be an <strong>advanced search functionality</strong> in the <code>'Instance Tab'</code>, allowing us to search for very specific instances. If we click on it, we will see a wide selection of different options. Alternatively, we can enter text. Experiment with this search a bit.</p>
-<p>In the screenshot, we made an example and searched for all <code>'Completed or Terminated'</code> instances. Only the instances that fulfill this criteria are shown.</p>
+<p>The following functions are enterprise features of CIB seven. First, in the enterprise version, the <strong>Instances</strong> tab (highlighted in the following screenshot) offers an <strong>advanced search functionality</strong>, allowing you to search for very specific instances.</p>
+<figure class="image">
+  <span><img
+      src="../../img/cockpit-process-definition-view-history-01.png"
+      
+          title="Process Definition View: Instances Tab"
+       /></span>
+</figure>
+
+<p>Click on the search bar to see a wide selection of criteria, grouped into <code>'Instance'</code>, <code>'Activity'</code>, <code>'Case Instance'</code>, <code>'State'</code>, <code>'Dates'</code>, <code>'Incidents'</code>, <code>'Tenant'</code> and <code>'Variables'</code>. Alternatively, you can enter text. In the following screenshot, the <code>'State'</code> group is open; it offers, among others, <code>'Completed or Terminated'</code> and <code>'Unfinished'</code>.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-definition-view-history-02.png"
       
-          title="Process Definition View: History view"
+          title="Process Definition View: Search Criteria"
        /></span>
 </figure>
+
+
+<h3 id="filter-examples">Filter Examples</h3>
+<p>The criteria of the search are combined as a logical <em>AND</em>: an instance is listed only if it matches all of them. The search applies to the version selected in the <strong>History versions</strong> panel. To remove a criterion, click the <code>x</code> in front of it, or the <code>'Clear All'</code> icon on the right of the search field to remove all of them. Click a value to change it.</p>
+<figure class="image">
+  <span><img
+      src="../../img/filter-examples/add-filter.png"
+      
+          title="Filter Example: Select criteria"
+       /></span>
+</figure>
+
+<p>Click the search field to open the list of criteria groups, then point to a group and select a criterion.</p>
+<p><strong>Business Key</strong></p>
+<figure class="image">
+  <span><img
+      src="../../img/filter-examples/business-key.png"
+      
+          title="Filter Example: Business Key Like"
+       /></span>
+</figure>
+
+<p>In the <code>'Activity'</code> group, <code>'Business Key'</code> finds the instances with exactly the given business key, and <code>'Business Key Like'</code> the instances whose business key contains the given text. You don&rsquo;t need to add the <code>%</code> wildcards for <code>'Business Key Like'</code>: the search adds them, as <code>%BOS%</code> in the screenshot.</p>
+<p><strong>Start Date and Time</strong></p>
+<figure class="image">
+  <span><img
+      src="../../img/filter-examples/start-date.png"
+      
+          title="Filter Example: Dates"
+       /></span>
+</figure>
+
+<p>The <code>'Dates'</code> group offers <code>'Started Before'</code> and <code>'Started After'</code> to filter for instances that were started before or after the given date, and similar criteria for the end of the instance and for executed activities and jobs.</p>
+<figure class="image">
+  <span><img
+      src="../../img/filter-examples/start-date-before-after.png"
+      
+          title="Filter Example: Select a Date"
+       /></span>
+</figure>
+
+<p>A new date criterion starts with today, 00:00. Click the date to change it in a calendar with a time picker. Alternatively, click the pencil icon next to the date and enter it in <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> format, for example <code>2026-12-01T00:00:00.000+0100</code>.</p>
+<p><strong>String Variable</strong></p>
+<figure class="image">
+  <span><img
+      src="../../img/filter-examples/var-string.png"
+      
+          title="Filter Example: String Variable"
+       /></span>
+</figure>
+
+<p>In the <code>'Variables'</code> group, select <code>'Variable'</code>, enter the name of the variable, then the value. The operator is <code>'equal to'</code> by default. You don&rsquo;t need to enclose a string value in quotation marks.</p>
+<p><strong>Boolean Variable</strong></p>
+<figure class="image">
+  <span><img
+      src="../../img/filter-examples/var-boolean.png"
+      
+          title="Filter Example: Boolean Variable"
+       /></span>
+</figure>
+
+<p>The values <code>true</code> and <code>false</code> are compared as <code>boolean</code> values. To find the string <code>&quot;true&quot;</code> instead, enclose the value in quotation marks.</p>
+<p><strong>Numeric Variable</strong></p>
+<figure class="image">
+  <span><img
+      src="../../img/filter-examples/var-numeric.png"
+      
+          title="Filter Example: Numeric Variable"
+       /></span>
+</figure>
+
+<p>A value such as <code>1000</code> or <code>49.9</code> is compared as a number (double, integer, long or short). Click the operator to choose another one: <code>'equal to'</code>, <code>'not equal to'</code>, <code>'greater than'</code>, <code>'greater than or equal to'</code>, <code>'less than'</code>, <code>'less than or equal to'</code> or <code>'like'</code>. The <code>'like'</code> operator compares strings only; the search adds the <code>%</code> wildcards if the value has none. With <code>'Variable Names (ignore case)'</code> and <code>'Variable Values (ignore case)'</code> in the same group, the names and values are compared case-insensitively.</p>
+
+<div class="note bg-info docs-info">
+  <h3>Complex Data Types</h3>
+  <p>The variable criterion does not support complex data types such as objects, JSON or XML.</p>
+</div>
 
 <!-- Additionally, you can use the called process definitions tab to get an overview of which call activity
 calls which process definition.
@@ -4768,7 +4694,7 @@ However, the called process definition can only be resolved at runtime and is on
 -->
 
 <h3 id="history-view">History View</h3>
-<p>Alongside the runtime instance list, the Instances Tab gives you a dedicated history view scoped to this process definition: every terminated or completed instance, independent of the automated history cleanup schedule. Use it to review how past runs of this definition behaved without switching to a different page.</p>
+<p>With the advanced search, the Instances tab is not limited to running instances. Remove the <code>'Unfinished'</code> criterion to list the finished instances of this process definition together with the running ones, or select <code>'Completed or Terminated'</code>, <code>'Completed'</code> or <code>'Externally Terminated'</code> to show finished instances only. Finished instances show their end time, and instead of the suspend and stop icons, they offer an icon to delete the historic process instance. Use this to review how past runs of this definition behaved without switching to a different page.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-history-view-process-definition-history.png"
@@ -4777,10 +4703,19 @@ However, the called process definition can only be resolved at runtime and is on
        /></span>
 </figure>
 
+<p>With the criterion <code>'Completed or Terminated'</code>, the list shows the finished instances only, and the diagram counts the activity instances of these instances:</p>
+<figure class="image">
+  <span><img
+      src="../../img/cockpit-process-definition-view-history-03.png"
+      
+          title="Process Definition View: Completed or Terminated Instances"
+       /></span>
+</figure>
+
 <p>Select a historic instance to open its <a href="/manual/3.0/webapps/cockpit/bpmn/process-instance-history-view/">Process History View</a> with the full set of history tabs.</p>
 
 <h3 id="heatmap">Heatmap</h3>
-<p>The diagram supports a heatmap overlay: color-coded activity counts drawn directly onto the BPMN elements, so you can spot the busiest or most incident-prone parts of a process definition at a glance instead of reading them off a table.</p>
+<p>The diagram supports a heatmap overlay: color-coded activity counts drawn directly onto the BPMN elements, so you can spot the busiest or most incident-prone parts of a process definition at a glance instead of reading them off a table. Turn it on with the <strong>Heatmap</strong> switch at the top right of the diagram. The heatmap counts the running and finished activity instances and the incidents of each activity. The switch is remembered in your browser.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-heatmap.png"
@@ -4790,24 +4725,65 @@ However, the called process definition can only be resolved at runtime and is on
 </figure>
 
 
-<h3 id="delete-a-process-definition-version">Delete A Process Definition Version</h3>
-<p>In addition to deleting all versions of a process definition at once from the <a href="/manual/3.0/webapps/cockpit/bpmn/dashboard/#delete-all-process-definition-versions">dashboard</a>, you can delete a single version from within the process definition view. Open the version selector, pick the version to remove, and confirm the deletion — the same cascading, skip-custom-listeners and skip-IO-mappings options apply as for deleting all versions.</p>
+<h3 id="delete-multiple-running-process-instances">Delete Multiple Running Process Instances</h3>
+<p>To stop several running process instances of this process definition in a single action instead of one by one, click <code>'Stop running process instances'</code> (highlighted in the following screenshot) next to the search bar of the instance list.</p>
 <figure class="image">
   <span><img
-      src="../../img/cockpit-delete-process-definition.png"
+      src="../../img/cockpit-bulk-delete-button.png"
       
-          title="Process Definition View: Delete A Process Definition Version"
+          title="Process Definition View: Stop Running Process Instances"
        /></span>
 </figure>
 
-
-<h3 id="delete-multiple-running-process-instances">Delete Multiple Running Process Instances</h3>
-<p>From the Instances Tab, select several running process instances and delete them in a single action instead of one by one. Choose to skip custom listeners or IO mappings, and confirm to remove the selected instances.</p>
+<p>This opens the <a href="/manual/3.0/webapps/cockpit/bpmn/batch/">batch operation</a> <code>'Stop running process instances'</code> with a search for the instances of this process definition. There you can:</p>
+<ul>
+<li>enter a <code>'Stop Reason'</code>, which is stored as the delete reason of the instances,</li>
+<li>choose to skip custom listeners, subprocesses or IO mappings,</li>
+<li>select single instances (<code>'Select Instances'</code>) or apply the operation to all instances matching the search (<code>'Query Based'</code>),</li>
+</ul>
+<p>and start the batch with <code>'Stop running process instances'</code>.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-bulk-delete.png"
       
-          title="Process Definition View: Delete Multiple Running Process Instances"
+          title="Batch Operation: Stop Running Process Instances"
+       /></span>
+</figure>
+
+
+<h3 id="correlate-message">Correlate Message</h3>
+<p>To deliver a message to waiting process instances of this process definition, click <code>'Correlate Message'</code> (envelope icon) next to the search bar of the instance list. In the dialog, enter the name of the message or select one of the messages defined in the BPMN model.</p>
+<figure class="image">
+  <span><img
+      src="../../img/correlate-message/process-action.png"
+      
+          title="Process Definition View: Correlate Message"
+       /></span>
+</figure>
+
+<figure class="image">
+  <span><img
+      src="../../img/correlate-message/modal-dialog.png"
+      
+          title="Correlate Message: Select the Message"
+       /></span>
+</figure>
+
+<p>Click <code>'Open Batch Operation'</code> to continue in the <a href="/manual/3.0/webapps/cockpit/bpmn/batch/">batch operation</a> <code>'Correlate Message'</code>. It is prefilled with the message name and a search for the instances of this process definition. Select the instances that should receive the message, or use <code>'Query Based'</code> for all matching instances, and click <code>'Correlate Message'</code> to start the batch.</p>
+<figure class="image">
+  <span><img
+      src="../../img/correlate-message/batch-operation.png"
+      
+          title="Batch Operation: Correlate Message"
+       /></span>
+</figure>
+
+<p>You can also start from the diagram: when you hover over an element with a message, such as a message event or a receive task, an envelope button appears on it. It opens the same dialog for the message of this element.</p>
+<figure class="image">
+  <span><img
+      src="../../img/correlate-message/diagram-overlay-button.png"
+      
+          title="Correlate Message: Button on a Message Event"
        /></span>
 </figure>
 
@@ -4876,7 +4852,15 @@ However, the called process definition can only be resolved at runtime and is on
 
 <h3 id="documentation-tab">Documentation Tab</h3>
 <p>This feature allows you to inspect documentation added in the Modeler. To do so, open the Documentation tab. The documentation table lists all documented elements. Click on a table row to highlight the element in the diagram.</p>
-<p>To view long documentations, click on the  on the element or the documentation link in the table. This opens a modal which displays the formated documentation in a textbox. To copy the documentation to the clipboard, click on  button.</p>
+<figure class="image">
+  <span><img
+      src="../../img/cockpit-documentation.png"
+      
+          title="Process Definition View: Documentation Tab"
+       /></span>
+</figure>
+
+<p>Documented elements show an info icon in the diagram. To view long documentation, click on the info icon on the element or on the documentation link in the table. This opens a dialog which displays the formatted documentation. To copy the documentation to the clipboard, click the copy button in this dialog.</p>
 <!-- What can be done here???  MUST BE CHECKED-->
 
     </div>
@@ -4903,14 +4887,16 @@ However, the called process definition can only be resolved at runtime and is on
         <li><a href="#job-definitions-tab">Job Definitions Tab</a></li>
         <li><a href="#incidents-tab">Incidents Tab</a></li>
         <li><a href="#called-process-definitions">Called Process Definitions</a></li>
+        <li><a href="#delete-a-process-definition-version">Delete A Process Definition Version</a></li>
       </ul>
     </li>
     <li><a href="#enterprise-features">Enterprise Features</a>
       <ul>
+        <li><a href="#filter-examples">Filter Examples</a></li>
         <li><a href="#history-view">History View</a></li>
         <li><a href="#heatmap">Heatmap</a></li>
-        <li><a href="#delete-a-process-definition-version">Delete A Process Definition Version</a></li>
         <li><a href="#delete-multiple-running-process-instances">Delete Multiple Running Process Instances</a></li>
+        <li><a href="#correlate-message">Correlate Message</a></li>
         <li><a href="#job-log-tab">Job Log Tab</a></li>
         <li><a href="#user-operations-tab">User Operations Tab</a></li>
         <li><a href="#external-tasks-log-tab">External Tasks Log Tab</a></li>

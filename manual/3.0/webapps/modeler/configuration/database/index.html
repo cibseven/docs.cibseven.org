@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4496,7 +4415,8 @@
       <p>CIB seven Modeler persists BPMN and DMN diagrams in a relational database. The database schema is managed by the engine, as an optional part of its own — the webclient only connects to it.</p>
 <p>The modeler shares one persistence unit with every other part of the webclient that stores data, so
 the settings below decide where that data goes as a whole. To put those tables in a database of
-their own, see <a href="/manual/3.0/webapps/database/">Database</a>.</p>
+their own, separate from the engine&rsquo;s, set <code>cibseven.webclient.persistence.datasource.*</code>, see
+<a href="/manual/3.0/webapps/database/">Database</a>.</p>
 
 <h2 id="datasource">Datasource</h2>
 <p>Configure the JDBC connection in <code>application.yaml</code> or your override file (e.g. <code>cibseven-webclient.yaml</code>):</p>

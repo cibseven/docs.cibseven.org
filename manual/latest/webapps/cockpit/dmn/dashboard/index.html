@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/latest/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/latest/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/latest/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/latest/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/latest/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/latest/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4493,7 +4412,7 @@
     </div>
 
     <div class="col-xs-12 content-text">
-      <p>The Decisions dashboard in CIB seven Cockpit is the entry point for decision monitoring. In the following screenshot, we select &ldquo;Decisions&rdquo; to get an overview of the deployed decision definitions.</p>
+      <p>The Decisions dashboard in CIB seven Cockpit is the entry point for decision monitoring. To open it, select <strong>Decisions</strong> in the list that appears when you hover over the <strong>Cockpit</strong> tile on the start page, or in the Cockpit menu in the header. In the following screenshot, we select &ldquo;Decisions&rdquo; to get an overview of the deployed decision definitions.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-decision-start-view.png"
@@ -4504,7 +4423,7 @@
 
 
 <h2 id="deployed-decisions">Deployed Decisions</h2>
-<p>This plugin displays a list of deployed decision definitions. At the top, you&rsquo;ll find a search bar that allows you to search for decision definitions by name, including partial matches. Simply click on a decision name to navigate to the <a href="/manual/latest/webapps/cockpit/dmn/decision-definition-view/">decision definition view</a> for more detailed information.</p>
+<p>This plugin displays a list of deployed decision definitions with their <code>'Name'</code> and <code>'Tenant ID'</code>. At the top, you&rsquo;ll find a filter field that filters the decision definitions by name or key, including partial matches and ignoring the case. The number on the right of the field shows how many decision definitions match the filter out of all deployed ones, for example <code>1 / 5</code>. Simply click on a decision name or the <em>Management</em> icon in the <code>'Actions'</code> column to navigate to the <a href="/manual/latest/webapps/cockpit/dmn/decision-definition-view/">decision definition view</a> for more detailed information.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-decision-definition-list.png"
@@ -4514,18 +4433,24 @@
 </figure>
 
 
-<h2 id="deployed-decision-requirements-definition">Deployed Decision Requirements Definition</h2>
-<p>This plugin provides you with a list of deployed decision requirements definitions. You can click on the name of a decision requirements definition to go to the <a href="/manual/latest/webapps/cockpit/dmn/decision-requirements-definition-view/">decision requirements definition view</a> and access more details.</p>
+<h2 id="enterprise-features">Enterprise Features</h2>
+
+<h3 id="deployed-decision-requirements-definitions">Deployed Decision Requirements Definitions</h3>
+
+<div class="note bg-info docs-info">
+  <h3>Enterprise Feature</h3>
+  <p>The list of decision requirements definitions is available only in the Enterprise Edition.</p>
+</div>
+
+<p>The <strong>Decision Requirements</strong> tab, next to the <strong>Decisions</strong> and <strong>Decision Instances Search</strong> tabs, lists the deployed decision requirements definitions (DRDs) with their name and tenant ID. Use the filter above the table to find a definition by name. Click on the name of a decision requirements definition to go to the <a href="/manual/latest/webapps/cockpit/dmn/decision-requirements-definition-view/">decision requirements definition view</a> and access more details.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-drd-list.png"
       
-          title="Deployed Decision Definitions"
+          title="Deployed Decision Requirements Definitions"
        /></span>
 </figure>
 
-
-<h2 id="enterprise-features">Enterprise Features</h2>
 
 <h3 id="decision-instance-search">Decision Instance Search</h3>
 
@@ -4534,7 +4459,16 @@
   <p>Decision Instance Search is available only in the Enterprise Edition.</p>
 </div>
 
-<p>The <strong>Search decision instances</strong> panel lets you find decision instances across all decision definitions, without opening each definition individually. Add search criteria such as decision definition name or key, or evaluation time, to narrow down the results; add columns to the result table to show additional details. As with other Cockpit searches, you can share a query link with a colleague or save it for later use. Clicking a result takes you to its <a href="/manual/latest/webapps/cockpit/dmn/decision-instance-view/">decision instance view</a>.</p>
+<p>The <strong>Decision Instances Search</strong> tab lets you find decision instances across all decision definitions, without opening each definition individually. Add search criteria such as decision definition name or key, decision requirements definition key, or evaluation time, to narrow down the results; add columns to the result table to show additional details. The number on the right of the search bar shows how many decision instances match. As with other Cockpit searches, you can share a query link with a colleague or save it for later use. Clicking a result takes you to its <a href="/manual/latest/webapps/cockpit/dmn/decision-instance-view/">decision instance view</a>.</p>
+<p>In the following screenshot, the search lists all decision instances of the decision requirements definition <code>dinnerDecisions</code>.</p>
+<figure class="image">
+  <span><img
+      src="../../img/dmn/decision-instance-search.png"
+      
+          title="Decision Instances Search"
+       /></span>
+</figure>
+
 
     </div>
   </div>
@@ -4545,9 +4479,9 @@
   <nav id="TableOfContents">
   <ul>
     <li><a href="#deployed-decisions">Deployed Decisions</a></li>
-    <li><a href="#deployed-decision-requirements-definition">Deployed Decision Requirements Definition</a></li>
     <li><a href="#enterprise-features">Enterprise Features</a>
       <ul>
+        <li><a href="#deployed-decision-requirements-definitions">Deployed Decision Requirements Definitions</a></li>
         <li><a href="#decision-instance-search">Decision Instance Search</a></li>
       </ul>
     </li>

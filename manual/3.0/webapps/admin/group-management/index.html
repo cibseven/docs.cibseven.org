@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4495,16 +4414,29 @@
     <div class="col-xs-12 content-text">
       
 <h2 id="groups-menu">Groups Menu</h2>
-<p>The Groups menu allows you to add, edit and delete user groups.
-Besides that you can view the members of groups.</p>
+<p>Select <strong>Groups</strong> in the Admin menu or on the Admin tile of the start page to open the list of groups. Here you can add, edit and delete user groups and view their members.</p>
 <figure class="image">
   <span><img
       src="../img/admin-groups.png"
       
-          title="Groups Menu"
+          title="Groups"
        /></span>
 </figure>
 
+<p>The list shows the <em>Group ID</em>, the <em>Name</em> and the <em>Type</em> of each group. Click a column header to sort the list. The search field finds the groups whose name contains the text you enter, or whose ID is exactly the text; the search starts with the third character.</p>
+<ul>
+<li><strong>Add group</strong> opens a form for the ID, the name and the type of a new group. Click <strong>Create new group</strong> to save it.</li>
+<li><strong>Export all</strong> downloads all groups as the CSV file <code>groups_&lt;date&gt;_&lt;time&gt;.csv</code>, with the columns separated by semicolons.</li>
+<li>The pencil icon (<em>Edit group</em>) in the <em>Actions</em> column opens the group, and the bin icon (<em>Delete Group</em>) deletes the group after a confirmation.</li>
+</ul>
+<p>Groups can only be added, edited and deleted if the webclient logs in the users of the engine, which is the default. With another user provider, for example for LDAP or single sign-on, these buttons are not shown.</p>
+<p>When you edit a group, the menu on the left offers the following tabs:</p>
+<ul>
+<li><strong>Information</strong>: change the name and the type of the group and click <strong>Update Group</strong>, or delete the group with <strong>Delete Group</strong>. The group ID cannot be changed.</li>
+<li><strong>Users</strong>: the members of the group. To add a user to a group or remove a user from it, use the <em>Groups</em> tab of the user in the <a href="/manual/3.0/webapps/admin/user-management/#users-menu">Users menu</a>.</li>
+<li><strong>Tenants</strong>: the tenants of the group. Click <strong>Add to a tenant</strong>, select further tenants and click <strong>Ok</strong> to add the group to them, or remove the group from a tenant with the bin icon.</li>
+</ul>
+<p>Click <strong>Groups</strong> above the tab to return to the list.</p>
 
     </div>
   </div>

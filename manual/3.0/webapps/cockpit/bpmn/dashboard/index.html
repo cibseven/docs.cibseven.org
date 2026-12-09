@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4493,10 +4412,10 @@
     </div>
 
     <div class="col-xs-12 content-text">
-      <p>The <strong>Processes Dashboard</strong> in Cockpit is the main entry point for process monitoring. It comes with a pre-installed plugin that allows you to view deployed process definitions.</p>
+      <p>The <strong>Processes</strong> list in Cockpit is the main entry point for process monitoring. It shows the deployed process definitions; for each process key, the latest version is listed.</p>
 
 <h2 id="deployed-processes">Deployed Processes</h2>
-<p>With this plugin, you can easily monitor the state of a process definition. <strong>Green check icons</strong> and <strong>yellow warning icons</strong> indicate running and failed jobs, respectively. At this observation level, a yellow warning icon signals that at least one process instance or a subprocess instance has an unresolved incident. You can investigate the issue by using the process definition view.</p>
+<p>With this list, you can easily monitor the state of a process definition. The <code>'Status'</code> column shows a <strong>green check icon</strong> if the process definition has no open incidents, and a <strong>yellow warning icon</strong> with the number of open incidents otherwise. At this observation level, a yellow warning icon signals that at least one process instance or a subprocess instance has an unresolved incident. You can investigate the issue by using the process definition view. The <code>'Instances'</code> column shows the number of running process instances, followed by the <code>'Process key'</code>, the <code>'Name'</code> and the <code>'Tenant'</code>. Click the key or the name of a process to open its <a href="/manual/3.0/webapps/cockpit/bpmn/process-definition-view/">process definition view</a>.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-definition-state.png"
@@ -4505,7 +4424,7 @@
        /></span>
 </figure>
 
-<p>Above the table, the search bar allows you to search for deployed processes by their name or key. It also supports searching for partial matches of both name and key. For example, in the next screenshot, you can search for the name <code>'Invoice'</code> to find the corresponding process.</p>
+<p>Above the table, the filter field allows you to search for deployed processes by their name or key. It also supports searching for partial matches of both name and key and ignores the case. The number on the right of the field shows how many processes match the filter out of all listed ones. For example, in the next screenshot, the filter <code>'invoice'</code> finds the processes <em>Invoice Receipt</em> and <em>Review Invoice</em>.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-deployed-processes-search.png"
@@ -4514,128 +4433,7 @@
        /></span>
 </figure>
 
-<!--As information, in the soon depricated CIB seven cockpit, you can also find the processes. If you want you can copy a link to the current search query to your clipboard by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-link"></i></button> button (on the right side) and you can
-save search queries to your local browser storage by clicking on
-the <button class="btn btn-xs"><i class="glyphicon glyphicon-floppy-disk"></i></button> button and
-inserting a name in the drop-down menu that appears. You can then retrieve the search query by
-clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-floppy-disk"></i></button>
-button and selecting the chosen name in the drop-down menu. The following screenshot shows the soon depricated CIB seven Cockpit.
-
-<figure class="image">
-  <span><img
-      src="../../img/cockpit-deployed-processes.png"
-      
-          title="Rendered Process Preview"
-       /></span>
-</figure>
-
-
-You can also switch to the preview tab which displays the rendered process model of each deployed process. Additionally, you get information about how many instances of the process are currently running and about the process state. Green and red dots signalize running and [failed jobs][failed-jobs]. Click on the model to go to the [process definition view][process-definition-view].
-
-[process-definition-view]: /manual/3.0/webapps/cockpit/bpmn/process-definition-view/
-[failed-jobs]: /manual/3.0/webapps/cockpit/bpmn/failed-jobs/
-
--->
-<!-- To trigger the CSV export, search for process instances and customize what properties you want to export by adding or removing columns. Suppose you are only interested in selecting
-specific process instances; you can checkmark the process instances of interest on the left side or select the whole page by checkmarking
-the box on the left side in the table header. You can select process instances across multiple pages. In the next step, you can choose a more coarse-grained process instance selection approach.
-
-When you are satisfied with your configuration of columns, query criteria, and selection of process instances, click <button class="btn btn-xs"><i class="glyphicon glyphicon-save"></i></button>.
-
-<figure class="image">
-  <span><img
-      src="../../img/cockpit-export-modal-dialog.png"
-      
-          title="CSV Export for Process Instances: Modal Dialog"
-       /></span>
-</figure>
-
-
-Clicking the button opens a modal dialog. You can define if you want to export your previous selection of process instances,
-the currently displayed page, or all pages.
-
-Additionally, you can specify process variables by name to enrich the export result with the values of these variables.
-
-
-<div class="note bg-info docs-info">
-  <h3>Heads-up!</h3>
-  <p><ul>
-<li>Exporting all pages is more inefficient than exporting a selection or a single page of process instances and can cause extra load on the database and application server. Also, a more complex query that runs against an unbounded number of rows affects the execution time negatively.</li>
-<li>For security reasons, you can limit the maximum number of process instances that can be exported via the <a href="/manual/3.0/user-guide/process-engine/process-engine-api/#query-maximum-results-limit">Query Maximum Results Limit</a>.</li>
-</ul>
-</p>
-</div>
-
-
-When clicking **Export CSV**, the backend crunches the requested data and creates a CSV file. This could take a while, depending on the amounts of process instances you want to export.
-
-<figure class="image">
-  <span><img
-      src="../../img/cockpit-export-download-as-csv.png"
-      
-          title="CSV Export for Process Instances: Modal Dialog – Download as CSV"
-       /></span>
-</figure>
-
--->
-<!--#### Example
-
-In the next screenshot you find an example of the CSV file opened by MS Excel. We find the columns state, business key, start time, end time, ID, user, definition name and definition version.
-
-<figure class="image">
-  <span><img
-      src="../../img/cockpit-export-result.png"
-      
-          title="CSV Export for Process Instances: Export Result"
-       /></span>
-</figure>
-
-
--->
-<!--
-### Limitations
-
-* You can only export variables with the following value types:
-  * `boolean`
-  * `string`
-  * `date`
-  * `double`, `integer`, `long`, `short` (number types)
-* You can only export the value property of a variable.
-
-## `IN` operator
-
-<figure class="image">
-  <span><img
-      src="../../img/cockpit-in-operator.png"
-      
-          title="IN Operator"
-       /></span>
-</figure>
-
-
-Cockpit provides `IN` operator support when filtering for process instances for the following query criteria:
-
-* Process instance ID
-* Business key
-* Process definition key
-* Variable value
-
-By default, the criteria defined in the search are linked together with a logical `AND` ([conjunctive normal form](https://en.wikipedia.org/wiki/Conjunctive_normal_form)).
-Occasionally, you may search for multiple query criterion values. The `IN` operator allows searching for multiple values where any of the values match.
-
-To use the `IN` operator, select a query criterion that supports the `IN` operator, and provide the values as a comma-separated list. To adjust the comma-separated list of values,
-start editing by clicking on the value. You can expand the value in a modal dialog for easier editing by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-resize-full"></i></button> button.
-
-<figure class="image">
-  <span><img
-      src="../../img/cockpit-in-operator-modal.png"
-      
-          title="IN Operator Modal"
-       /></span>
-</figure>
-
--->
-<p>Next to the search bar on the right side there are two switches <code>'Only with incidents'</code> and <code>'Only active'</code>. Activate the first one if you are interested in displaying only instances with incidents. The second one is by default activated. Deactivate it if you want to see not active instances.</p>
+<p>Next to the filter field on the right side there are two switches, <code>'Only with Incidents'</code> and <code>'Only Active'</code>. Activate the first one to show only the processes that have open incidents. The second one is activated by default and shows only the processes whose process definition is not suspended. Deactivate it to see the suspended process definitions as well.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-deployed-processes-active-incidents.png"
@@ -4644,7 +4442,7 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
-<p>Next to it, on the right border, there is the button <code>'Organize deployments'</code>. Click here if you want to search for a specific process or decision deployment, or if you want to delete one. For more details, see Section <a href="/manual/3.0/webapps/cockpit/deployment-view/">Deployments</a>.</p>
+<p>To see the deployment that contains a process, click the <em>See deployment</em> icon in the <code>'Actions'</code> column. It opens the <a href="/manual/3.0/webapps/cockpit/deployment-view/">deployment view</a> with this deployment selected, where you can also delete it.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-deployed-processes-deployments.png"
@@ -4653,7 +4451,17 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
-<p>In the lower part, as mentioned at the beginning, all the found process instances are listed. On the right, you can find four buttons for each: <code>'Open BPMN file in modeler'</code>, <code>'Management'</code>, <code>'See deployments'</code>, and <code>'Cockpit'</code>.</p>
+<p>The <code>'Actions'</code> column offers the following buttons for each process:</p>
+<ul>
+<li><em>Management</em>: opens the <a href="/manual/3.0/webapps/cockpit/bpmn/process-definition-view/">process definition view</a>, like a click on the row.</li>
+<li><em>See deployment</em>: opens the deployment of the process in the <a href="/manual/3.0/webapps/cockpit/deployment-view/">deployment view</a>.</li>
+</ul>
+<p>The enterprise edition adds three more buttons in front of them (highlighted in the following screenshot):</p>
+<ul>
+<li><em>Process Instance Search</em>: opens the <a href="#process-instance-search">process instance search</a> with the instances of this process. The search takes over the switches <code>'Only with Incidents'</code> and <code>'Only Active'</code>.</li>
+<li><em>Migrate</em>: opens the <a href="/manual/3.0/webapps/cockpit/bpmn/process-instance-migration/">process instance migration</a> with this process as source and target.</li>
+<li><em>Delete all versions of &hellip;</em>: deletes all versions of the process definition, see <a href="#delete-all-process-definition-versions">Delete All Process Definition Versions</a>.</li>
+</ul>
 <figure class="image">
   <span><img
       src="../../img/cockpit-deployed-processes-buttons.png"
@@ -4662,12 +4470,13 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
+<p>The enterprise edition also shows the tabs <strong>Processes</strong> and <strong>Process Instance Search</strong> above the list; the icon in front of them opens the <a href="/manual/3.0/webapps/cockpit/dashboard/">dashboard</a>.</p>
 
 <h2 id="enterprise-features">Enterprise features</h2>
 
 <h3 id="process-instance-search">Process Instance Search</h3>
 <p>The <strong>enterprise</strong> version of CIB seven introduces an advanced <strong>Process Instance Search</strong> feature. This functionality allows you to apply highly specific selection criteria to find and display process instances, which can then be exported as a CSV file for further analysis.</p>
-<p>To begin, navigate to the <strong>Process Instance Search</strong> tab. Once there, you’ll find a search bar. Clicking on it will reveal a dropdown menu with several options, including <code>'Process Definition'</code>, <code>'State'</code>, <code>'Dates'</code>, and <code>'Variables'</code>. These options allow you to filter the search based on various parameters.</p>
+<p>To begin, navigate to the <strong>Process Instance Search</strong> tab. Once there, you&rsquo;ll find a search bar. Clicking on it will reveal a dropdown menu with the groups of criteria <code>'Instance'</code>, <code>'Process Definition'</code>, <code>'Activity'</code>, <code>'Case Instance'</code>, <code>'State'</code>, <code>'Dates'</code>, <code>'Incidents'</code>, <code>'Tenant'</code> and <code>'Variables'</code>. These options allow you to filter the search based on various parameters. By default, the search contains the criterion <code>'Unfinished'</code>, which lists the running process instances only.</p>
 <figure class="image">
   <span><img
       src="../../img/process-instance-search-01.png"
@@ -4676,7 +4485,7 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
-<p>We recommend experimenting with these search options to familiarize yourself with the functionality. For example, you can select a specific <strong>process definition</strong> using its unique key. Let’s go through an example: In this case, we want to filter the results to display all processes with the key <code>'llm-call-with-files'</code>. We select <code>'Process Definition Key'</code> in the search options and enter the key.</p>
+<p>We recommend experimenting with these search options to familiarize yourself with the functionality. For example, you can select a specific <strong>process definition</strong> using its unique key. Let&rsquo;s go through an example: In this case, we want to filter the results to display all processes with the key <code>'invoice'</code>. We select <code>'Process Definition Key'</code> in the group <code>'Process Definition'</code> and enter the key.</p>
 <figure class="image">
   <span><img
       src="../../img/process-instance-search-02.png"
@@ -4685,7 +4494,24 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
-<p>The search results provide various pieces of information, including the current <strong>state</strong> of the instance, the <strong>start date</strong>, and the <strong>user</strong> who initiated the process. Take a look at the upper-right corner of the search bar. Here, you’ll see a number representing the total count of instances that match your search criteria. You can reset the filters at any time by clicking on the <strong>cross symbol</strong>. Additionally, the <strong>paper clip symbol</strong> allows you to share the search query with a colleague, and the <strong>save icon</strong> lets you save the current query with a custom name for future reference.</p>
+<p>Several criteria accept a list of values and match an instance if any of the values matches:</p>
+<ul>
+<li><code>'ID'</code> (process instance IDs) in the group <code>'Instance'</code>,</li>
+<li><code>'Process Definition Key In'</code> in the group <code>'Process Definition'</code>,</li>
+<li><code>'Active Activity ID In'</code>, <code>'Executed Activity ID In'</code> and <code>'Active or Executed Activity ID In'</code> in the group <code>'Activity'</code>,</li>
+<li><code>'Incident ID'</code> in the group <code>'Incidents'</code>,</li>
+<li><code>'Tenant ID In'</code> in the group <code>'Tenant'</code>.</li>
+</ul>
+<p><code>'Process Definition Key Not In'</code> excludes the instances of the given process definitions. Enter the values as a comma-separated list; to add another value to an existing criterion, click the plus symbol in the criterion. Click a value to edit it. All criteria of the search are combined with AND. In the following screenshot, the search lists the unfinished process instances of all process definitions except <code>'invoice'</code> and <code>'paymentProcess'</code>.</p>
+<figure class="image">
+  <span><img
+      src="../../img/process-instance-search-not-in.png"
+      
+          title="Process Management: Advanced Search - Process Definition Key Not In"
+       /></span>
+</figure>
+
+<p>The search results provide various pieces of information, including the current <strong>state</strong> of the instance, the <strong>start date</strong>, the <strong>business key</strong> and the <strong>user</strong> who started the process. Take a look at the right end of the search bar. Here, you&rsquo;ll see a number representing the total count of instances that match your search criteria. You can remove all criteria at any time by clicking on the <strong>cross symbol</strong> (<em>Clear All</em>). Additionally, the <strong>link symbol</strong> (<em>Copy link to clipboard</em>) copies a link to the search, so that you can share the search query with a colleague, and the <strong>save icon</strong> (<em>Save and manage search</em>) lets you save the current query with a custom name for future reference. The <code>'Actions'</code> column offers to suspend, view and stop each instance.</p>
 <figure class="image">
   <span><img
       src="../../img/process-instance-search-03.png"
@@ -4694,7 +4520,7 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
-<p>In some cases, you might want to display specific information, such as the <code>'tenant ID'</code> or the <code>'start user'</code>. To customize the table columns, click on the <strong>table icon</strong> in the lower-right corner, where you&rsquo;ll see a small <strong>plus symbol</strong>. In the dialog that appears, you can select the columns you want to display based on your needs.</p>
+<p>In some cases, you might want to display specific information, such as the <code>'Definition Key'</code> or the <code>'Duration'</code>. To customize the table columns, click on the <strong>table icon</strong> with a small <strong>plus symbol</strong> at the right end of the table header. In the menu that appears, you can select the columns you want to display based on your needs.</p>
 <figure class="image">
   <span><img
       src="../../img/process-instance-search-04.png"
@@ -4703,7 +4529,7 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
-<p>Finally, you can download the results as a CSV file for further analysis in programs such as Microsoft Excel or LibreOffice Calc. To do this, simply click on the <strong>download icon</strong> located above the search bar. This icon is highlighted with an orange frame in the last screenshot of this page.</p>
+<p>Finally, you can download the results as a CSV file for further analysis in programs such as Microsoft Excel or LibreOffice Calc. To do this, click on the <strong>download icon</strong> (<em>Export instances</em>) located above the search bar. It is highlighted with an orange frame in the last screenshot of this section. The download starts at once, without a dialog. The file <code>Process Instance Search &lt;date&gt;_&lt;time&gt;.csv</code> contains the instances loaded in the result list with all their properties, separated by commas. To export more instances, scroll down the list or click <strong>Load more</strong> at its end until they are loaded.</p>
 <figure class="image">
   <span><img
       src="../../img/process-instance-search-05.png"
@@ -4714,6 +4540,7 @@ start editing by clicking on the value. You can expand the value in a modal dial
 
 
 <h3 id="delete-all-process-definition-versions">Delete All Process Definition Versions</h3>
+<p>There is a delete action for every process definition in the enterprise edition. Via this action it is possible to delete all versions of a process. The bin icon <em>Delete all versions of &hellip;</em> is highlighted in the following screenshot.</p>
 <figure class="image">
   <span><img
       src="../../img/dashboard-delete-process-definitions-01.png"
@@ -4722,10 +4549,13 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
-<p>There is a delete action for every process definition. Via this action it is possible to delete all versions of a process. Clicking the bin icon will promt a confirmation dialog with further options.
-Here you can choose to enable or disable skipping custom listeners as well as skipping IO Mappings.</p>
-<p>If the process definition has running instances, then you have to enable the cascading checkbox.
-With this enabled, all instances related to this process definition key will be deleted. This also includes historic instances.</p>
+<p>Clicking the bin icon will prompt a confirmation dialog with further options:</p>
+<ul>
+<li><em>Cascade</em>: also deletes all instances, including historic instances, of the process definitions with this key.</li>
+<li><em>Skip Custom Listeners</em>: only built-in listeners are notified with the end event. Selected by default.</li>
+<li><em>Skip IO Mappings</em>: IO mappings are skipped during the deletion. Selected by default.</li>
+</ul>
+<p>If the process definition has running instances, the dialog shows their number, and you have to enable the <em>Cascade</em> checkbox before you can click <strong>Delete</strong>. With <em>Cascade</em> enabled, the dialog recommends deleting high amounts of instances with a <a href="/manual/3.0/webapps/cockpit/bpmn/batch/">batch operation</a> first and links to the batch operations.</p>
 <figure class="image">
   <span><img
       src="../../img/dashboard-delete-process-definitions-02.png"

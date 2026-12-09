@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/latest/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/latest/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/latest/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/latest/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/latest/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/latest/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4678,9 +4597,15 @@ placed inside the <code>configuration/resources/</code> directory are automatica
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;userTask</span> <span class="na">id=</span><span class="s">&#34;theTask&#34;</span> <span class="na">camunda:formKey=</span><span class="s">&#34;app:FORM_NAME.html&#34;</span>
 </span></span><span class="line"><span class="cl">          <span class="na">camunda:candidateUsers=</span><span class="s">&#34;John, Mary&#34;</span>
 </span></span><span class="line"><span class="cl">          <span class="na">name=</span><span class="s">&#34;my Task&#34;</span><span class="nt">&gt;</span>
-</span></span></code></pre></div><p>Tasklist creates the URL by the pattern:</p>
+</span></span></code></pre></div><p>The task list that opens such a form creates the URL by the pattern:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl">&#34;../..&#34; + contextPath (of process application) + &#34;/&#34; + &#34;app&#34; + formKey (from BPMN 2.0 XML) + &#34;processDefinitionKey=&#34; + processDefinitionKey + &#34;<span class="err">&amp;</span>callbackUrl=&#34; + callbackUrl;
 </span></span></code></pre></div><p>When you have completed the task, the call back URL will be called.</p>
+
+<div class="note bg-warning docs-warning">
+  <h3>Not supported by the CIB seven webclient</h3>
+  <p>The Tasklist of the <a href="/manual/latest/webapps/">CIB seven webclient</a> does not open external task forms: it neither links to a form referenced with <code>app:</code> nor passes a callback URL. The legacy Camunda Tasklist, which did, is no longer shipped since CIB seven 3.0. Use external task forms only with a task list of your own, or use <a href="#embedded-task-forms">embedded</a>, <a href="#camunda-forms">Camunda</a> or <a href="#generated-task-forms">generated</a> task forms in the webclient.</p>
+</div>
+
 
 <div class="note bg-info docs-info">
   <h3>How To</h3>
@@ -4692,18 +4617,18 @@ placed inside the <code>configuration/resources/</code> directory are automatica
 <p>These Task forms do not use the form-key attribute to be referenced. They are not recommended for production use and are intended for testing and development purposes.</p>
 
 <h3 id="generic-task-forms">Generic Task Forms</h3>
-<p>The generic form will be used whenever you have not added a dedicated form for a <a href="/manual/latest/reference/bpmn20/tasks/user-task/">UserTask</a> or a <a href="/manual/latest/reference/bpmn20/events/start-events/">StartEvent</a>.</p>
+<p>The generic form will be used whenever you have not added a dedicated form for a <a href="/manual/latest/reference/bpmn20/tasks/user-task/">UserTask</a>. In the Tasklist, such a task shows <em>Empty task</em> and a <em>Complete</em> button. A process whose <a href="/manual/latest/reference/bpmn20/events/start-events/">StartEvent</a> has no form is started directly, without a start form. If the webclient property <code>cibseven.webclient.startProcess.defaultFormEnabled</code> is set to <code>true</code>, a default start form opens instead, where you can enter a business key and variables.</p>
 <figure class="image">
   <span><img
       src="img/tasklist-generic-form.png"
       
-          title="Generic Start Form"
+          title="Generic Task Form"
        /></span>
 </figure>
 
-<p>Hit the <em>Add a variable</em> button to add a variable that will be passed to the process instance upon task completion. State a variable name, select the type and enter the desired value. Enter as many variables as you need.
+<p>Click <em>Add task variables</em> and then <em>Add variable</em> to add a variable that will be passed to the process instance upon task completion. State a variable name, select the type and enter the desired value. Add as many variables as you need.
 After hitting the <em>Complete</em> button, the process instance contains the entered values. Generic task forms can be very helpful during the development stage, so you do not need to implement all task forms before you can run a workflow. For debugging and testing this concept has many benefits as well.</p>
-<p>You can also retrieve already existing variables of the process instance by clicking the <em>Load Variables</em> button.</p>
+<p>You can also view and edit the existing variables of the process instance by clicking the <em>Show existing variables</em> button.</p>
 
 <h3 id="generated-task-forms">Generated Task Forms</h3>
 

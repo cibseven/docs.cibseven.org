@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/latest/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/latest/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/latest/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/latest/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/latest/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/latest/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4497,37 +4416,24 @@
 collapsed subprocesses with the drilldown icon.</p>
 
 <h3 id="process-diagram">Process diagram</h3>
-<p>If you have a collapsed subprocess in your diagram, a drilldown icon will appear in the lower right of the activity.</p>
+<p>If you have a collapsed subprocess in your diagram, a drilldown icon appears in the lower right of the activity. It is highlighted in the following screenshot.</p>
 <figure class="image">
   <span><img
       src="../../img/drilldown/shape.png"
        /></span>
 </figure>
 
-<p>The collapsed shape indicates if there are running child instances or if an incident occurred in a child activity. If you click on the drilldown icon, the diagram will show the contents of the collapsed subprocess. <!--Use the breadcrumbs in the upper left corner of the diagram to navigate back to the parent process.--></p>
-<!--<figure class="image">
+<p>The badges of the collapsed shape show the running instances and the incidents in its child activities. If you click on the drilldown icon, the diagram shows the contents of the collapsed subprocess, with the badges of its child activities.</p>
+<p>Use the breadcrumbs in the upper left corner of the diagram to navigate back to the parent process. The breadcrumbs show the process hierarchy. A link to an expanded subprocess opens the nearest collapsed subprocess or process that contains it.</p>
+<figure class="image">
   <span><img
       src="../../img/drilldown/breadcrumbs.png"
        /></span>
 </figure>
 
-The breadcrumbs show the process hierarchy. Opening an expanded subprocess opens the nearest collapsed subprocess.
--->
 
 <h3 id="migration">Migration</h3>
-<p>When migrating collapsed subprocesses, be aware that the collapsed shapes hide other activities. The wizard only displays connections for the current layer.</p>
-<figure class="image">
-  <span><img
-      src="../../img/drilldown/migration.png"
-       /></span>
-</figure>
-
-<p>Additionally, collapsed subprocesses can have two badges:</p>
-<ul>
-<li>Status of the subprocess activity</li>
-<li>Status of the child activities</li>
-</ul>
-<p>If a child activity of the collapsed subprocess is not mapped or has an error, an additional badge is shown on the left of the shape.</p>
+<p>When <a href="/manual/latest/webapps/cockpit/bpmn/process-instance-migration/">migrating process instances</a>, be aware that collapsed subprocesses are shown as collapsed shapes in the diagrams of the migration view, which hide their child activities.</p>
 
     </div>
   </div>

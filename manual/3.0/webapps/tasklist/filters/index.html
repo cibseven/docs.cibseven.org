@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4493,7 +4412,7 @@
     </div>
 
     <div class="col-xs-12 content-text">
-      <p>In Tasklist, you can create and select filters. You can use these filters to create lists of tasks, sorted by specified criteria. To create a filter, select <em>Create a Filter</em>. You will then see a screen as depicted in the above image.</p>
+      <p>In Tasklist, you can create and select filters. You can use these filters to create lists of tasks, sorted by specified criteria. To create a filter, click <em>Create filter</em> at the bottom of the filter list. The <strong>Create filter</strong> dialog opens. The following screenshot shows the dialog for a filter that lists the unclaimed tasks of the group <code>accounting</code> and shows the variables <code>amount</code> and <code>creditor</code> on the task cards.</p>
 <figure class="image">
   <span><img
       src="../img/tasklist-create-filter.png"
@@ -4504,16 +4423,26 @@
 
 <p>You have several options to configure your filter:</p>
 <ul>
-<li><strong>Filter name</strong> - Specify the name of the filter. Assign a priority to determine the order in which the filters are displayed on the dashboard.</li>
+<li><strong>Filter name</strong> and <strong>Priority</strong> - Specify the name of the filter. The name must be unique. The priority determines the order in which the filters are listed on the dashboard, the lowest first.</li>
+<li><strong>Permissions</strong> - The dialog has no permission settings. To let other users or groups see the filter, grant them the <em>READ</em> permission on the filter in <a href="/manual/3.0/webapps/admin/authorization-management/#filter-access">Admin &gt; Authorizations</a>, resource type <em>Filter</em>.</li>
+<li><strong>Selected criteria</strong> - Specify which tasks are listed when the filter is selected. Select a key, enter a value and click <strong>Add criteria</strong>; the criterion then appears in the table below, where you can edit or delete it. The keys are grouped into <em>Process Instance</em> (ID, business key), <em>Process definition</em> (ID, key, name), <em>Case Instance</em> (ID, business key), <em>Case definition</em> (ID, key, name), <em>Other</em> (execution ID, activity instance IDs, <em>Active</em>, <em>Process variables</em>), <em>User / Group</em> (assignee, owner, candidate group or user, involved user, unassigned, delegation state), <em>Task</em> (definition key, name, description, priority, tenant) and <em>Dates</em> (created before, due before or after, follow-up before or after). Keys ending with <code>*</code> accept expressions as value, keys ending with <code>in</code> accept several values separated by commas, and keys ending with <code>like</code> match a part of the value. For keys that take a boolean value, such as <em>Unassignee</em> (unassigned tasks) or <em>Active</em>, enter <code>true</code>. For <em>Process variables</em>, enter the name, the operator and the value of one or more variables. Date keys without <code>*</code> accept a date such as <code>2026-12-31</code>, <code>2026.12.31</code>, <code>31.12.2026</code> or <code>2026-12-31T14:30:00</code>; a value without a time stands for midnight.</li>
+<li><strong>Include assigned tasks</strong> - This switch appears when the filter has a candidate group or candidate user criterion. Turn it on to also list the tasks of the candidate group or user that are already assigned.</li>
+<li><strong>All of the criteria are met</strong> - Turned on by default: a task must match all criteria. Turn it off to list the tasks that match at least one of the criteria.</li>
+<li><strong>Variables</strong> - Click <em>Variables</em> to open this section. Specify which variables are displayed on the task cards in the <a href="/manual/3.0/webapps/tasklist/dashboard/#filter-results">filter results</a> section of the <a href="/manual/3.0/webapps/tasklist/dashboard/">dashboard</a>. Setting variables here has no influence on which tasks are displayed. Click <strong>Add variable</strong> and insert a <em>Variable name</em>, which is the coded name of the variable, and a <em>Readable label</em>, which defines what the variable will be named on the task cards. Drag a variable by its handle to change the order. By default, a card shows only the variables that are set for the task. Turn on <em>Show undefined variables</em> to show the other variables as well, with the value <code>&lt;undefined&gt;</code>.</li>
 </ul>
-<!--* **Permissions** - Specify which users or groups can see the filter. You can set the filter as globally accessible by selecting the checkbox *Accessible by all users*. A permission that is set here is equivalent to a *READ* permission which can also be set in [Camunda Admin](/manual/3.0/webapps/admin/). In case you want to assign other permissions, you can do so in the [Authorizations](/manual/3.0/webapps/admin/authorization-management/) tab in Camunda Admin.-->
-<ul>
-<li><strong>Criteria</strong> - Specify which tasks will be displayed when selecting the filter. A key and a value must be inserted. There are various keys which can be selected from the categories <em>Process Instance (ID, Business Key)</em>, <em>Process Definition (ID, Key, Name)</em>, <em>Case Instance (ID, Business Key)</em>, <em>Case Definition (ID, Key, Name)</em>, <em>Other (Process Instance state, Activity instance ID, Execution ID)</em>, <em>User/Group (Assignee, Owner, Candidate User or Group, Involved user, Unassigned, Delegation State)</em>, <em>Task (Definition Key, Name, Description, Priority)</em> and <em>Dates (Created date, Due date, Follow up date)</em>. Keys marked with a * accept expressions as value.</li>
-<li><strong>Variables</strong> - Specify which variables are displayed in the <a href="/manual/3.0/webapps/tasklist/dashboard/#filter-results">filter results</a> section of the <a href="/manual/3.0/webapps/tasklist/dashboard/">dashboard</a>. Setting variables here has no influence on which tasks are displayed. To set the variables, you need to insert a <em>Name</em>, which is the coded name of the variable, and a <em>Label</em>, which defines what the variable will be named in the <a href="/manual/3.0/webapps/tasklist/dashboard/#filter-results">filter results</a>.</li>
-</ul>
+<p>Click <strong>Add Filter</strong> to save the filter. To change a filter later, click its <em>Edit</em> icon in the filter list; the same dialog opens with the button <strong>Update Filter</strong>.</p>
 
 <h2 id="expressions-in-filters">Expressions in Filters</h2>
 <p>Several of the filter criteria accept expressions as values. These expressions are written in <a href="http://juel.sourceforge.net/">JUEL</a>. In filters which are related to times and dates, you can use the dateTime class, which returns a <a href="http://www.joda.org/joda-time/">Joda-Time</a> DateTime object.</p>
+<p>In the <strong>Create filter</strong> dialog, the keys that accept expressions are marked with <code>*</code>. In the following screenshot, the filter <code>'Overdue tasks'</code> uses the key <code>'Due before *'</code> with the expression <code>${ now() }</code>, so it lists the tasks whose due date has passed.</p>
+<figure class="image">
+  <span><img
+      src="../img/tasklist-filter-detail.png"
+      
+          title="Create Filter: Criterion with an Expression"
+       /></span>
+</figure>
+
 
 <div class="note bg-warning docs-warning">
   <h3>Security Consideration</h3>
@@ -4553,10 +4482,10 @@
             Displays all tasks assigned to the currently logged in user
           </td>
           <td>
-            Assignee
+            Assignee *
           </td>
           <td>
-            <code>$ { currentUser() }</code>
+            <code>${ currentUser() }</code>
           </td>
         </tr>
         <tr>
@@ -4581,7 +4510,7 @@
             Displays all tasks assigned to a user group of which the currently logged on user is a member
           </td>
           <td>
-            Candidate Groups
+            Candidate groups *
           </td>
           <td>
            <code>${ currentUserGroups() }</code>
@@ -4595,7 +4524,7 @@
             Displays all tasks assigned to a specific user group
           </td>
           <td>
-            Candidate Groups
+            Candidate group
           </td>
           <td>
            Group name (e.g., <code>accounting</code>)
@@ -4609,12 +4538,12 @@
             Displays all tasks assigned to a specific user group which have not been claimed yet
           </td>
           <td>
-            Candidate Groups,<br>
-            Unassigned
+            Candidate group,<br>
+            Unassignee
           </td>
           <td>
            Group name (e.g., <code>accounting</code>),<br>
-           N/A
+           <code>true</code>
           </td>
         </tr>
         <tr>
@@ -4625,10 +4554,10 @@
             Displays all tasks that have not yet been claimed
           </td>
           <td>
-            Unassigned
+            Unassignee
           </td>
           <td>
-            N/A
+            <code>true</code>
           </td>
         </tr>
         <tr>
@@ -4639,7 +4568,7 @@
             Displays all tasks that have a due date set in the past
           </td>
           <td>
-            Due Before
+            Due before *
           </td>
           <td>
             <code>${ now() }</code>
@@ -4653,8 +4582,8 @@
             Displays all tasks that have a due date set for the current date
           </td>
           <td>
-            Due After, <br>
-            Due Before
+            Due after *,<br>
+            Due before *
           </td>
           <td>
             <code>${ dateTime().withTimeAtStartOfDay() }</code>,<br>
@@ -4670,7 +4599,7 @@
             Displays all tasks that have a due date set after a specified date
           </td>
           <td>
-            Due After
+            Due after
           </td>
           <td>
             The specified date in accordance with <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a> (e.g., <code>2015-01-01T00:00:01</code>)
@@ -4684,8 +4613,8 @@
             Displays all tasks that have a due date set within a specified timespan (in this example, within 2 days)
           </td>
           <td>
-            Due After, <br>
-            Due Before
+            Due after *,<br>
+            Due before *
           </td>
           <td>
             Expressions specifying the timespan<br>
@@ -4694,7 +4623,6 @@
           </td>
         </tr>
         <tr>
-        <tr>
           <td>
             Tasks due after a specific timespan
           </td>
@@ -4702,7 +4630,7 @@
             Displays all tasks that have a due date set after a specified timespan (in this example, after 2 days)
           </td>
           <td>
-            Due After
+            Due after *
           </td>
           <td>
             An expression specifying the timespan<br>
@@ -4731,7 +4659,7 @@
             Displays all tasks that have a follow-up date set in the past
           </td>
           <td>
-            Follow Up Before
+            Follow up before *
           </td>
           <td>
             <code>${ now() }</code>

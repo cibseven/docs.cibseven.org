@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/latest/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/latest/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/latest/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/latest/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/latest/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/latest/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4516,17 +4435,30 @@
 
 
 <h2 id="finding-what-to-clean-up">Finding what to clean up</h2>
-<p>Each tab loads its data lazily as you scroll, so large installations do not have to load the full list up front, and switching a filter cancels any load still in progress. Use the <strong>&lsquo;Only with finished instances&rsquo;</strong> filter to hide definitions that have nothing to clean up yet, sort the table by any column, and narrow it down further with the dedicated search box for processes or decisions. As with other Cockpit searches, your last-used query is restored automatically. When a tab has nothing to show, the view tells you so instead of an empty table.</p>
+<p>On the tabs <em>Processes</em> and <em>Decisions</em>, the search bar above the table is prefilled with the criteria <strong>Only With Finished Instances</strong> and <strong>Only Cleanable</strong>, so the table shows only the definitions with finished instances that can be removed now. Remove a criterion with its cross to see more definitions, or add criteria with <em>Select more criteria</em>, for example the key, the version or the tenant of a definition. The number on the right of the search bar is the number of matching definitions. As with other Cockpit searches, you can copy a link to the search or save it, and your last-used query is restored automatically.</p>
+<p>For each definition, the table shows the number of finished instances (<em>Finished</em>), the number of <a href="/manual/latest/user-guide/process-engine/history/history-cleanup/#cleanable-instances">cleanable instances</a> whose history time to live has expired (<em>Cleanable</em>), and the history time to live (<em>History TTL</em>). Click the column header <em>Finished</em> to sort the table. The tab <em>Batch Operations</em> lists the finished and cleanable historic batches per batch type.</p>
+<p>Each tab loads its data lazily as you scroll, so large installations do not have to load the full list up front, and changing the search cancels any load still in progress. When a tab has nothing to show, the view tells you so instead of an empty table.</p>
 
 <h2 id="history-time-to-live">History Time To Live</h2>
-<p>Cleanup relies on each definition&rsquo;s <a href="/manual/latest/user-guide/process-engine/history/history-configuration/">History Time To Live</a> (TTL) to decide when its instances become eligible for removal. Two related actions are available per definition:</p>
+<p>Cleanup relies on each definition&rsquo;s <a href="/manual/latest/user-guide/process-engine/history/history-configuration/">History Time To Live</a> (TTL) to decide when its instances become eligible for removal.</p>
+<p>To edit the TTL of a process or decision definition, click the clock icon (<em>Edit history Time-To-Live (TTL)</em>) in the <em>Actions</em> column. The <strong>Edit History Time To Live</strong> dialog offers three choices:</p>
 <ul>
-<li><strong>Edit History Time To Live</strong> — change or clear the TTL of a process or decision definition, which governs when its <em>future</em> instances become cleanable.</li>
-<li><strong>Update Removal Time</strong> — recalculate and set the removal time on instances that already finished <em>before</em> a TTL was configured for their definition, so they become eligible for cleanup as well. This action is only offered where it applies, i.e. when the definition actually has finished instances.</li>
+<li><strong>Unlimited</strong> — the history is never cleaned up. This choice is not available if the engine requires an explicit history time to live (<a href="/manual/latest/reference/deployment-descriptors/tags/process-engine/#enforceHistoryTimeToLive"><code>enforceHistoryTimeToLive</code></a>, enabled by default).</li>
+<li><strong>0 days</strong> — the history is removed by the next cleanup.</li>
+<li><strong>Custom</strong> — the number of days after which the history becomes cleanable.</li>
 </ul>
+<figure class="image">
+  <span><img
+      src="../img/cockpit-cleanup-ttl.png"
+      
+          title="Cleanup: Edit History Time To Live"
+       /></span>
+</figure>
+
+<p>A changed TTL does not affect the instances that have already finished. If the definition has finished instances, a dialog therefore offers <strong>Update Removal Time</strong>: it opens the <a href="/manual/latest/webapps/cockpit/bpmn/batch/#batch-operation">batch operation</a> <em>Set removal time to historic process instances</em> or <em>Set removal time to historic decision instances</em>, with a search for the finished instances of the process definition key or the instances of the decision definition. Run it to recalculate the removal time of these instances, so that they become cleanable according to the new TTL. <strong>Close</strong> keeps their removal time unchanged.</p>
 
 <h2 id="removing-the-data">Removing the data</h2>
-<p>Once a tab is narrowed down to what you want removed, trigger the cleanup for the current selection. The action is only enabled when there is finished data to remove.</p>
+<p>Click <strong>Clean-up now</strong> at the top right to start the <a href="/manual/latest/user-guide/process-engine/history/history-cleanup/">history cleanup</a> of the process engine at once, without waiting for its <a href="/manual/latest/user-guide/process-engine/history/history-cleanup/#cleanup-window">cleanup window</a>. The history cleanup removes all cleanable data of the engine, not only the definitions shown in the current tab. While it runs, the button shows <em>Running cleanup&hellip;</em>; when it has finished, the tabs are reloaded. The button is disabled if the history cleanup is disabled in the engine configuration (<a href="/manual/latest/reference/deployment-descriptors/tags/process-engine/#history-cleanup-enabled"><code>historyCleanupEnabled</code></a>).</p>
 
     </div>
   </div>

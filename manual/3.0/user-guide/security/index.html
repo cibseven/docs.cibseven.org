@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4534,47 +4453,6 @@ you still want to use it in production, consider un-deploying the invoice applic
 <h4 id="authentication-in-the-web-applications">Authentication in the Web Applications</h4>
 <p>For the web applications, authentication is enabled by default, and it is not possible to disable it.</p>
 
-<h5 id="authentication-cache">Authentication Cache</h5>
-<p>Due to the <a href="/manual/3.0/webapps/shared-options/authentication/#cache">authentication cache</a>, by default, <strong>the following user management actions don&rsquo;t have an immediate effect</strong> on currently active user sessions:</p>
-<ul>
-<li>A user account is deleted.</li>
-<li>A tenant/group membership or authorized application is added to or removed from a user account.</li>
-</ul>
-
-<div class="note bg-warning docs-warning">
-  <h3>Heads-up!</h3>
-  <p><p>The user management actions mentioned above can allow the (deleted or unauthorized) user
-to continue to read sensitive data or perform security-sensitive operations until the
-authentication cache time to live is due; by default, this is for a maximum of five minutes.</p>
-<p>To prevent this, you can:</p>
-<ul>
-<li>Set the time to live to a lower value.</li>
-<li>Disable the cache entirely (set the time to live to <code>0</code>), which leads
-to querying for the authentication information on each REST API request.</li>
-</ul>
-<p>Note that changing the time to live to a lower value can harm the performance of your database server.</p>
-</p>
-</div>
-
-
-<h5 id="enable-authentication-logging-in-the-cib-seven-web-apps">Enable authentication logging in the CIB seven web apps</h5>
-<p>It is generally recommended to enable logging of log in attempts (successful and failed) as well as log out events.
-In CIB seven, you can enable authentication logging in the CIB seven web apps by setting the <code>webappsAuthenticationLoggingEnabled</code> process engine <a href="/manual/3.0/reference/deployment-descriptors/tags/process-engine/#webappsAuthenticationLoggingEnabled">configuration flag</a> to true. All user-initiated log in and log out events will then be logged to the application log using the <code>org.cibseven.bpm.webapp</code> <a href="/manual/3.0/user-guide/logging/#process-engine">logger</a>.</p>
-<p>The following events produce log statements:</p>
-<ul>
-<li>Successful log in with valid credentials</li>
-<li>Failed log in with wrong password</li>
-<li>Failed log in with insufficient authorization</li>
-<li>Failed log in with non-existing username</li>
-<li>Successful log out</li>
-</ul>
-
-<div class="note bg-warning docs-warning">
-  <h3>Heads-up!</h3>
-  <p>Someone could use brute force to produce arbitrary amounts of log statements and potentially reduce disc space available for logging. This could theoretically lead to a denial of service if the logs are stored on the same partition as the application. CIB seven does not handle such cases and the users are responsible to mitigate this risk, e.g. by <a href="/manual/3.0/user-guide/process-engine/identity-service/#throttle-login-attempts">limiting log in attempts</a>.</p>
-</div>
-
-
 <h4 id="internal-database-backed-user-management">Internal (database backed) User Management</h4>
 <p>To perform authentication, CIB seven can use two sources: a database or LDAP.</p>
 <p>When using the database, usernames and passwords are stored inside the <code>ACT_ID_USER</code> table (see <a href="/manual/3.0/user-guide/process-engine/database/database-schema/#identity">documentation on database schema</a>). To protect the passwords stored in the database, CIB seven uses two concepts:</p>
@@ -4678,7 +4556,6 @@ on password complexity).</p>
 
 <h3 id="forms">Forms</h3>
 <p>CIB seven offers different types of forms which are primarily used in Tasklist. In the input inside of this forms you can call and execute scripts which allows you to achieve easily your business logic. Please validate this input each time to prevent malicious behaviour.</p>
-<p>If you don&rsquo;t want to display form previews and execute the embedded scripts in Cockpit, you can disable it in the <a href="/manual/3.0/webapps/cockpit/extend/configuration/#preview-deployed-embedded-forms">configuration</a>.</p>
 
 <h3 id="queries">Queries</h3>
 
@@ -4705,11 +4582,9 @@ out of memory exceptions.</p>
 <p>Please see the User Guide to learn more about the
 <a href="/manual/3.0/user-guide/process-engine/process-engine-api/#query-maximum-results-limit">Query Maximum Results Limit</a>.</p>
 
-<h3 id="csrf-prevention-in-the-webapps">CSRF Prevention in the Webapps</h3>
-<p>A CSRF filter is enabled by default, validating each modifying request performed through the webapps.
-Please also see the detailed overview on how to configure <a href="/manual/3.0/webapps/shared-options/csrf-prevention/">CSRF Prevention</a>.</p>
-<p>The CSRF Prevention makes use of a cookie. By default, some security-related configurations are present for this cookie.
-To ensure full security, please consult the documentation about <a href="/manual/3.0/webapps/shared-options/cookie-security/">Cookie Security</a> to learn more about it.</p>
+<h3 id="csrf-prevention-in-the-webclient">CSRF Prevention in the Webclient</h3>
+<p>The CIB seven webclient sends the token of the logged-in user in the <code>Authorization</code> header of each request, and it sets no cookie for the authentication.
+A browser does not add this header to a cross-site request by itself, so the webclient has no CSRF filter and no CSRF cookie.</p>
 
 <h3 id="xml-security">XML Security</h3>
 <p>CIB seven handles many XML files containing configurations of process engines, definitions of process models and more. In order to mitigate possible vulnerabilities that can be introduced by XML files, the following measures are activated by default:</p>
@@ -4721,18 +4596,10 @@ To ensure full security, please consult the documentation about <a href="/manual
 <p>FSP itself can not be disabled in the engine. All properties that are influenced by this can however be configured in the environment via system properties and the <code>jaxp.properties</code> file. See the <a href="https://docs.oracle.com/javase/tutorial/jaxp/limits/using.html">Oracle documentation</a> on how to determine the right limits and how to set them.</p>
 <p>Since BPMN schema validation requires external XSD documents, the property <code>http://javax.xml.XMLConstants/property/accessExternalSchema</code> is by default configured to value <code>all</code>, which enables referencing XML schemas by any supported protocol. This can be overridden via the system property <code>javax.xml.accessExternalSchema</code>, however a value set via <code>jaxp.properties</code> does not take effect.</p>
 
-<h3 id="http-header-security-in-webapps">HTTP Header Security in Webapps</h3>
-<p>Out-of-the-box the web applications support the following security-related HTTP headers:</p>
-<ul>
-<li>XSS Protection</li>
-<li>Content Security Policy</li>
-<li>Content-Type Options</li>
-<li>Strict Transport Security (needs to be enabled explicitly)</li>
-</ul>
-<p>These headers enable browser-side security mechanisms which help to improve the protection against several attacking scenarios.</p>
-<p>According to your project requirements, some of these headers can be configured more strict or lax. Please see the
-documentation about the <a href="/manual/3.0/webapps/shared-options/header-security/">HTTP Header Security</a> to learn more
-about the several headers, the defaults and how to configure the HTTP headers according to your needs.</p>
+<h3 id="http-header-security-in-the-webclient">HTTP Header Security in the Webclient</h3>
+<p>The CIB seven webclient does not set security-related HTTP headers such as Content Security Policy, Content-Type Options or Strict Transport Security.
+These headers enable browser-side security mechanisms which help to improve the protection against several attacking scenarios.
+Set them in the reverse proxy or the web server in front of the webclient, according to your project requirements.</p>
 
 <h3 id="variable-values-from-untrusted-sources">Variable Values from Untrusted Sources</h3>
 <p>Process variables can be submitted as Java objects using the JDK built-in <code>application/x-java-serialized-object</code> data format, JSON or XML along with a Java class name via the CIB seven REST API and web applications.
@@ -4801,18 +4668,14 @@ It is strongly recommended to consider applying the following configurations.</p
 <h4 id="maximum-post-size-in-server-rest-api">Maximum POST size in server (REST API)</h4>
 <p>Restriction of the maximum size in bytes of the POST requests is specific to your web server. Please consult the manual of your web server for details, e.g. for Tomcat server, check this <a href="https://tomcat.apache.org/tomcat-9.0-doc/config/http.html#Common_Attributes">documentation page</a>.</p>
 
-<h4 id="securing-cookies-web-applications">Securing Cookies (Web Applications)</h4>
-<p>The container provides the session cookie. Please consult the documentation about <a href="/manual/3.0/webapps/shared-options/cookie-security/">Cookie Security</a> to learn what configurations are necessary to ensure full security for the session cookie.</p>
+<h4 id="securing-cookies">Securing Cookies</h4>
+<p>The CIB seven webclient works with tokens and sets no session cookie. If the REST API or your own web applications use a session cookie, the container provides it: set its <code>Secure</code>, <code>HttpOnly</code> and <code>SameSite</code> attributes in the configuration of your web server or application server, for Spring Boot with <code>server.servlet.session.cookie.*</code>.</p>
 
 <h4 id="error-handling">Error handling</h4>
 <p>When it comes to error handling, from a security perspective, the top goal is to prevent attackers
 from obtaining technical details about the system, which for example, a stack trace could reveal
 (see OWASP&rsquo;s <a href="https://www.owasp.org/index.php/Improper_Error_Handling">Improper Error Handling article</a> for more information).</p>
 <p>In this section, we describe what we do to prevent disclosing technical details about the system.</p>
-
-<h5 id="webapps">Webapps</h5>
-<p>In the Webapps, a generic default error page is provided when an error occurs. This error page does
-not include any technical details like stack traces.</p>
 
 <h5 id="rest-api">REST API</h5>
 <p>The REST API only displays the type and a short error message when an error is thrown.</p>
@@ -4910,9 +4773,9 @@ technical details are disclosed when an error occurs on the application server l
             <li><a href="#maximum-results-limit-in-queries">Maximum Results Limit in Queries</a></li>
           </ul>
         </li>
-        <li><a href="#csrf-prevention-in-the-webapps">CSRF Prevention in the Webapps</a></li>
+        <li><a href="#csrf-prevention-in-the-webclient">CSRF Prevention in the Webclient</a></li>
         <li><a href="#xml-security">XML Security</a></li>
-        <li><a href="#http-header-security-in-webapps">HTTP Header Security in Webapps</a></li>
+        <li><a href="#http-header-security-in-the-webclient">HTTP Header Security in the Webclient</a></li>
         <li><a href="#variable-values-from-untrusted-sources">Variable Values from Untrusted Sources</a>
           <ul>
             <li><a href="#java-objects-using-the-jdk-built-in-applicationx-java-serialized-object-data-format">Java objects using the JDK built-in <code>application/x-java-serialized-object</code> data format</a></li>
@@ -4937,7 +4800,7 @@ technical details are disclosed when an error occurs on the application server l
             <li><a href="#session-timeout">Session timeout</a></li>
             <li><a href="#cookies-domain">Cookies domain</a></li>
             <li><a href="#maximum-post-size-in-server-rest-api">Maximum POST size in server (REST API)</a></li>
-            <li><a href="#securing-cookies-web-applications">Securing Cookies (Web Applications)</a></li>
+            <li><a href="#securing-cookies">Securing Cookies</a></li>
             <li><a href="#error-handling">Error handling</a></li>
             <li><a href="#prevent-disclosure-of-application-server-internals">Prevent Disclosure of Application Server Internals</a></li>
           </ul>

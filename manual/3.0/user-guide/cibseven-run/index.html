@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4537,7 +4456,7 @@
 └── shutdown.sh
 └── shutdown.bat
 </code></pre><p>Execute one of the two start scripts (<code>start.bat</code> for Windows, <code>start.sh</code> for Linux/Mac). After a few seconds, you can
-access the CIB seven web apps via http://localhost:8080/camunda/app/, the REST API via
+access the CIB seven webclient via http://localhost:8080/webapp/, the REST API via
 http://localhost:8080/engine-rest/.</p>
 <p>When executing one of the two start scripts without any arguments, CIB seven Run will start with a default configuration
 as a detached process. To shut down CIB seven Run in &ldquo;detached&rdquo; mode, use one of the two shutdown scripts (<code>shutdown.bat</code>
@@ -5107,7 +5026,7 @@ are however still accessible on the classpath of CIB seven Run. Consult the <a h
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">key-alias</span><span class="p">:</span><span class="w"> </span><span class="l">camunda</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">key-password</span><span class="p">:</span><span class="w"> </span><span class="l">camunda</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">8443</span><span class="w">
-</span></span></span></code></pre></div><p>After starting CIB seven Run, you can access the CIB seven webapp via https://localhost:8443/webapp, the legacy Camunda webapps via https://localhost:8443/camunda/app/ and the REST API via https://localhost:8443/engine-rest/.</p>
+</span></span></span></code></pre></div><p>After starting CIB seven Run, you can access the CIB seven webapp via https://localhost:8443/webapp and the REST API via https://localhost:8443/engine-rest/.</p>
 
 <div class="note bg-info docs-info">
   <h3>Important:</h3>
@@ -5218,26 +5137,17 @@ Some of the properties are listed in the table below:</p>
       <th>Description</th>
   </tr>
     <tr>
-      <td>camunda.bpm.webapp</td>
+      <td rowspan="3">camunda.bpm.webapp</td>
       <td>.enabled</td>
-      <td>Specifies whether Camunda web applications REST API is enabled. <br />Default value: true</td>
+      <td>Specifies whether the CIB seven webclient is enabled. <br />Default value: true</td>
   </tr>
-    <tr>
-      <td rowspan="4">camunda.bpm.webapp</td>
+  <tr>
       <td>.applicationPath</td>
       <td>The deployment path of CIB seven web application (CIB seven webclient). <br />Default value: /webapp</td>
   </tr>
   <tr>
-      <td>.legacyApplicationPath</td>
-      <td>The deployment path of Camunda web applications. <br />Default value: /camunda</td>
-  </tr>
-  <tr>
       <td>.webjarClassPath</td>
       <td>The classpath of CIB seven web application (CIB seven webclient). <br />Default value: /META-INF/resources/webjars/webapp</td>
-  </tr>
-  <tr>
-      <td>.legacyWebjarClassPath</td>
-      <td>The classpath of Camunda web applications. <br />Default value: /META-INF/resources/webjars/camunda</td>
   </tr>
   <tr>
       <td rowspan="9">management</td>

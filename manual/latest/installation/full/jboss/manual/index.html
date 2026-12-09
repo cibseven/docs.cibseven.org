@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/latest/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/latest/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/latest/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/latest/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/latest/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/latest/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4508,10 +4427,6 @@
 
 
 <h3 id="setup">Setup</h3>
-<ul>
-<li>For <a href="https://artifacts.cibseven.org/service/rest/repository/browse/public/org/cibseven/bpm/webapp/cibseven-webapp-wildfly/3.0.0/">WildFly</a>, the name of the artifact is <code>cibseven-webapp-wildfly-3.0.0.war</code>.</li>
-<li>For <a href="https://artifacts.cibseven.org/service/rest/repository/browse/public/org/cibseven/bpm/webapp/cibseven-webapp-jboss/3.0.0/">JBoss EAP 8.1</a>, the name of the artifact is <code>cibseven-webapp-jboss-3.0.0.war</code>. Until CIB seven 2.x, this artifact was the variant for WildFly ≤26 and JBoss EAP 7.</li>
-</ul>
 
 <h4 id="copy-modules">Copy Modules</h4>
 <p>Copy the modules from the <code>modules/</code> folder of the CIB seven distribution, or extract the <code>cibseven-wildfly-modules</code> archive, to the <code>$WILDFLY_HOME/modules/</code> of your WildFly application server.</p>
@@ -4624,17 +4539,6 @@ Edit the file <code>WEB-INF/jboss-web.xml</code> in the war file and update the 
 <li>Access CIB seven web application via <code>/webapp</code> or under the context path you configured.</li>
 </ol>
 <p>The webclient WAR uses the CIB seven modules installed in <a href="#setup">Setup</a> and the datasource <code>java:jboss/datasources/ProcessEngine</code>. To run the webclient on a WildFly / JBoss EAP without them, for example next to an application with an embedded process engine, see <a href="/manual/latest/update/minor/21-to-22/#webclient-on-wildfly-without-cib-seven-modules">Webclient on WildFly without CIB seven modules</a>.</p>
-
-<h4 id="cockpit-tasklist-and-admin">Cockpit, Tasklist, and Admin</h4>
-<p>The following steps are required to deploy legacy Camunda web application:</p>
-<ol>
-<li>Download the Camunda web application that contains the web applications from our Maven Artifactory.</li>
-<li>Optionally, you may change the context path to which the application will be deployed (default is <code>/camunda</code>).
-Edit the file <code>WEB-INF/jboss-web.xml</code> in the war file and update the <code>context-root</code> element accordingly.</li>
-<li>Copy the war file to <code>$WILDFLY_HOME/standalone/deployments</code>.</li>
-<li>Startup WildFly.</li>
-<li>Access Cockpit, Tasklist, and Admin via <code>/camunda/app/cockpit</code>, <code>/camunda/app/tasklist</code> and <code>/camunda/app/admin</code>, or under the context path you configured.</li>
-</ol>
 
 <h4 id="rest-api">REST API</h4>
 <p>The following steps are required to deploy the REST API:</p>
@@ -4800,7 +4704,6 @@ The Spin plugin also comes into play when JSON variables are set or read by the 
         <li><a href="#optional-components">Optional Components</a>
           <ul>
             <li><a href="#cib-seven-web-application">CIB seven web application</a></li>
-            <li><a href="#cockpit-tasklist-and-admin">Cockpit, Tasklist, and Admin</a></li>
             <li><a href="#rest-api">REST API</a></li>
             <li><a href="#cib-seven-connect-plugin">CIB seven Connect Plugin</a></li>
             <li><a href="#spin">Spin</a></li>

@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/latest/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/latest/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/latest/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/latest/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/latest/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/latest/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4493,7 +4412,7 @@
     </div>
 
     <div class="col-xs-12 content-text">
-      <p>On the dashboard of Tasklist you see an overview of pending tasks. On the left side of the screen, an overview of the <a href="/manual/latest/webapps/tasklist/filters/">filters</a> is displayed. In the middle, the filtered tasks are shown and on the right the task view.</p>
+      <p>On the dashboard of Tasklist you see an overview of pending tasks. On the left side of the screen, the <a href="/manual/latest/webapps/tasklist/filters/">filters</a> are listed. In the middle, the tasks of the selected filter are shown, and on the right the task view.</p>
 <figure class="image">
   <span><img
       src="../img/tasklist-dashboard-detail.png"
@@ -4502,10 +4421,27 @@
        /></span>
 </figure>
 
-<!--On the upper right side of the screen, you can set a follow-up or due date, you can claim, unclaim and reassign tasks and you can add comments. Underneath that section, the embedded form is displayed (please note that external task forms cannot be displayed here), you can switch to the task history, you can see the diagram view or you can view the description of the user task. -->
 
 <h2 id="toggle-view">Toggle view</h2>
-<p>Tasklist offers you the option of toggling the view options on the dashboard. You can select to have a focus on the <a href="/manual/latest/webapps/tasklist/filters/">filters</a>, the <a href="#filter-results">filter results</a>, the <a href="#task-view">task view</a> or to display the full dashboard. To do so, hit the respective <em>toggle view</em> button. At any time, you can choose to instantly set full focus on the task view by hitting the <em>expand</em> button.</p>
+<p>You can give more space to the part of the dashboard you are working with. The buttons are highlighted in the following screenshot:</p>
+<ul>
+<li><button class="btn btn-xs">
+  <i class="glyphicon glyphicon-chevron-left" ></i>
+</button>
+ in the header of the <em>Filters</em> panel collapses the filter list into a vertical <em>Filters</em> tab. Click the tab to show the filters again.</li>
+<li><button class="btn btn-xs">
+  <i class="glyphicon glyphicon-chevron-left" ></i>
+</button>
+ (<em>Collapse</em>) in the header of the task list makes the task list narrower. If the task list already has its smallest width, the filters and the task list collapse into a vertical tab with the name of the selected filter and the number of its tasks. Click the tab to show them again.</li>
+<li><button class="btn btn-xs">
+  <i class="glyphicon glyphicon-chevron-right" ></i>
+</button>
+ (<em>Expand</em>) makes the task list wider, step by step. This leaves less space for the task view.</li>
+</ul>
+<p>The <button class="btn btn-xs">
+  <i class="glyphicon glyphicon-refresh" ></i>
+</button>
+ button between them reloads the task list.</p>
 <figure class="image">
   <span><img
       src="../img/tasklist-dashboard-detail-toggle.png"
@@ -4516,7 +4452,7 @@
 
 
 <h2 id="start-a-process">Start a process</h2>
-<p>To start a process instance via Tasklist, click on <em>Start process</em> in the header menu and select a process out of the displayed list of process definitions. If no process definitions are listed here, please verify that your process application is deployed correctly.</p>
+<p>To start a process instance from Tasklist, click <em>Start process</em> in the header. A dialog lists the process definitions that you can start. Type in the search field to narrow the list down, and click the name of a process to start it. If no process definitions are listed, check that your process application is deployed correctly and that you have the permissions to start a process.</p>
 <figure class="image">
   <span><img
       src="../img/tasklist-start-process.png"
@@ -4525,22 +4461,20 @@
        /></span>
 </figure>
 
-<p>Depending on whether you have defined a <a href="/manual/latest/user-guide/task-forms/">start form</a> for your process it will be displayed now. Otherwise you get a notification that no form has been defined for starting the process. In this case, a <a href="/manual/latest/user-guide/task-forms/#generic-task-forms">generic start form</a> will be displayed and Tasklist will offer the option of adding variables to the process instance.</p>
-
-<h2 id="create-a-standalone-task">Create a standalone task</h2>
-<p>Tasklist offers you the possibility of creating standalone tasks. To do so, click on the <em>Create task</em> button. In the screen that appears, you can define a name of the task, the assignee and you can add a description. Once you click on <em>Save</em>, the task is created.</p>
+<p>If the process has a <a href="/manual/latest/user-guide/task-forms/">start form</a>, the dialog shows it, and the process starts when you submit the form. A process without a start form starts at once. If the webclient property <a href="/manual/latest/webapps/configuration-options/core-configuration/#tr-cibseven-webclient-startprocess"><code>cibseven.webclient.startProcess.defaultFormEnabled</code></a> is set to <code>true</code>, a <a href="/manual/latest/user-guide/task-forms/#generic-task-forms">default start form</a> opens instead, where you can enter a business key and add variables before you click <em>Start process</em>.</p>
+<p>You can also start processes on a page of their own: select <strong>Start process</strong> in the Tasks menu of the header or on the Tasks tile of the start page. The page shows a card for each process definition that you can start. Hover over a card, or move to it with the Tab key, and click <em>Start</em> to start the process in the same way as described above. The search field filters the processes by name or key. Click the star of a card to mark the process as a favorite; the <em>Favorites</em> tab then lists only the favorites. With the menu on the right, you can switch the view between <em>Compact</em>, <em>Small</em> and <em>Large</em> cards and a <em>List</em>. The favorites, the selected tab and the view are stored in the browser. To open the start of a process directly, add its key to the URL, for example <code>#/seven/auth/start-process?key=invoice</code>.</p>
 <figure class="image">
   <span><img
-      src="../img/tasklist-start-task.png"
+      src="../img/tasklist-start-process-page.png"
       
-          title="Standalone Tasks"
+          title="Start Process Page"
        /></span>
 </figure>
 
-<p>Now the standalone task becomes visible in the filter results and can be handled. Variables can be added and the Task can be completed. Once the task has been completed, the data is flushed to the database and the task is no longer visible in Tasklist.</p>
 
 <h2 id="filter-results">Filter results</h2>
-<p>Here you can see an overview of all tasks for the selected <a href="/manual/latest/webapps/tasklist/filters/">filter</a>. The filter with the lowest priority is displayed first. After selecting the appropriate filter, you will see an overview of all tasks, sorted by a specified criteria (by default it is sorted by the creation date). You can change the sorting of the tasks by clicking on the name of the sorting property. You can toggle between ascending and descending order.</p>
+<p>The middle part of the dashboard lists the tasks of the selected <a href="/manual/latest/webapps/tasklist/filters/">filter</a>. Each task card shows the task name, the business key of the process instance, the process name, when the task was created and its assignee. If the filter defines variables, their values are shown at the bottom of the card. The filters themselves are listed by their priority, the lowest first.</p>
+<p>By default, the tasks are sorted by their creation date, the newest first. To sort them differently, open the <em>Sort by</em> menu and choose one of the properties <em>Created on</em>, <em>Task deadline</em>, <em>Reminder date</em>, <em>Task name</em>, <em>Assignee</em> or <em>Priority</em>. Click the arrow next to the property to switch between ascending and descending order. The tasks are sorted by one property at a time; tasks with the same value are sorted by their creation date, the newest first.</p>
 <figure class="image">
   <span><img
       src="../img/tasklist-filter-results.png"
@@ -4549,11 +4483,11 @@
        /></span>
 </figure>
 
-<p>You can sort by more than one property by adding additional properties with the <em>plus</em> button. The sorting is performed in a hierarchical manner (i.e., first by the property displayed first, then by the second, etc). You can also sort by the value of variables, which allows for use cases like sorting invoices by the value of their amount.</p>
-<p>To start working on the task, simply select the task.</p>
+<p>The properties of the <em>Sort by</em> menu and the default sorting are set in the <code>taskSorting</code> section of the <a href="/manual/latest/webapps/configuration-options/ui-configuration/"><code>config.json</code></a> file.</p>
+<p>To start working on a task, select it.</p>
 
 <h3 id="search-for-tasks">Search for tasks</h3>
-<p>Above the filtered results, you&rsquo;ll find a search bar that allows you to search for user tasks within the selected filter. You can search by task name, with the search being case-insensitive and supporting partial word matches.</p>
+<p>Above the task list, a search field lets you search the tasks of the selected filter. It finds the tasks whose name, assignee or process instance business key contains the text you enter. The search is not case-sensitive. If you enter several words, a task must match each of them. The matches are highlighted in the task list.</p>
 <figure class="image">
   <span><img
       src="../img/tasklist-task-search.png"
@@ -4562,63 +4496,28 @@
        /></span>
 </figure>
 
-<!--To do so, click in the search box and select the parameters to search for. You can also begin typing to find the required parameter faster. Depending on the selected property, you have to specify the value of the property. Some properties also allow operators other than equal, e.g., `'like'`, which allows to search for a task where the entered value is a substring of the property value. The `'in'` operator allows you to provide a comma-separated list of possible values.
+<p>The <em>Additional filters</em> button to the right of the <em>Sort by</em> menu opens the options <em>Show tasks with:</em> <em>Reminder date</em> and <em>Task deadline</em>. Select one of them to show only the tasks that have a reminder date or a deadline. If you select both, the list shows the tasks that have either of them.</p>
 
-If you are searching for variables, you also have to enter the variable name you want to search for. If the filter you have selected has defined labels for variables, you can select the label of the variable as variable name. Otherwise (if there is no label definition for a variable), you have to enter the variable name to search for it. If you change the filter selection, the search will be performed on the selected filter and the results will be updated accordingly.
-
-If you are searching for a variable of type string, which has a numeric, boolean or null value, you have to wrap the value in single quotes (e.g `'93288'` or `'NULL'`).
-
-Furthermore, you can copy a link to the current search query to your clipboard by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-link"></i></button> button and you can save search queries to your local browser storage by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-floppy-disk"></i></button> button and inserting a name in the drop down menu that appears. You can then retrieve the search query by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-floppy-disk"></i></button> button and selecting the chosen name in the drop down menu. -->
-<!--
-### Case insensitive search
+<h4 id="advanced-search">Advanced search</h4>
+<p>The advanced search finds tasks by the values of process variables. It is turned off by default. To turn it on, set <code>modalEnabled</code> to <code>true</code> in the <code>taskFilter.advancedSearch</code> section of the <a href="/manual/latest/webapps/configuration-options/ui-configuration/"><code>config.json</code></a> file. <code>criteriaKeys</code> must contain <code>processVariables</code>, which is the default:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="s2">&#34;taskFilter&#34;</span><span class="err">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;advancedSearch&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;modalEnabled&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;criteriaKeys&#34;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&#34;processVariables&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>Then the search field gets an <em>Advanced search</em> button. In the <em>Advanced search</em> dialog, enter the name of a process variable under <em>Property name</em>, choose an operator (<code>=</code>, <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>like</code> or <code>not like</code>), enter the value and click <em>Add criteria</em>. For <code>like</code> and <code>not like</code>, use <code>%</code> as a wildcard, for example <code>%Muster%</code>. The values are compared without regard to case. The switch <em>All of the criteria are met</em> is on by default, so a task must meet all criteria in the list. Turn it off to find the tasks that meet at least one of the criteria. Click <em>Apply</em> to search. While criteria are set, a red dot marks the <em>Advanced search</em> button.</p>
 <figure class="image">
   <span><img
-      src="../img/tasklist-case-insensitive.png"
+      src="../img/tasklist-advanced-search.png"
       
-          title="Task Search"
+          title="Advanced Search"
        /></span>
 </figure>
 
-
-Sometimes it is not relevant for your search whether the value is capitalized or not. For search queries for Process-, Task- and Case Variables, you can configure if the search should be performed case sensitive or case insensitive. A case insensitive search for `'Fruits Inc.'` will also return matches for values like `'fruits inc.'` or `'FRUITS Inc.'`.
-
-When your search contains one of the Variables mentioned above, two checkboxes appear. You can choose the case handling for the variable name and variable value independently. The option applies to all variable queries within the same search.
-
-### `IN` operator
-
-<figure class="image">
-  <span><img
-      src="../img/tasklist-in-operator.png"
-      
-          title="IN Operator"
-       /></span>
-</figure>
-
-
-Tasklist provides `IN` operator support for the following query criteria:
-
-* Tenant ID
-* Process instance ID
-
-By default, the criteria defined in the search are linked together with a logical `AND` ([conjunctive normal form](https://en.wikipedia.org/wiki/Conjunctive_normal_form)).
-Occasionally, you may search for multiple query criterion values. The `IN` operator allows searching for multiple values where any of the values match.
-
-To use the `IN` operator, select a query criterion that supports the `IN` operator, and provide the values as a comma-separated list. To adjust the comma-separated list of values,
-start editing by clicking on the value. You can expand the value in a modal dialog for easier editing by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-resize-full"></i></button> button.
-
-<figure class="image">
-  <span><img
-      src="../img/tasklist-in-operator-modal.png"
-      
-          title="IN Operator Modal"
-       /></span>
-</figure>
-
-
--->
 
 <h2 id="task-view">Task view</h2>
-<p>On the right section of the dashboard, you can see the task view. Here you can work on tasks and perform the following operational actions.</p>
+<p>The right part of the dashboard shows the selected task. Its header shows the task name, the assignee and the actions described below. Below the header, the task form is displayed (see <a href="/manual/latest/user-guide/task-forms/">Task Forms</a>). If the task has no form of its own, the generic form shows <em>Empty task</em>, a <em>Complete</em> button and an <em>Add task variables</em> button, with which you can edit the variables of the task or add new ones.</p>
 <figure class="image">
   <span><img
       src="../img/tasklist-task-view.png"
@@ -4627,49 +4526,34 @@ start editing by clicking on the value. You can expand the value in a modal dial
        /></span>
 </figure>
 
+<p>In an embedded form, <em>Complete</em> completes the task, and the process continues. <em>Save</em> keeps the values you have entered in the local storage of your browser without completing the task, so that you can continue later in the same browser.</p>
+<p>You can only work on the form of a task that is assigned to you. If the task is not assigned to you, the form is locked, and a hint explains how to assign the task to yourself. Select <em>Do not display again</em> to hide this hint.</p>
 
 <h3 id="set-due-dates-and-follow-up-dates">Set due dates and follow-up dates</h3>
-<p>In the upper section of a task, you can set a due date and a follow-up date for the selected task. The due date specifies when the task should be completed, while the follow-up date serves as a reminder or for monitoring purposes. When you hover over the task with your mouse, the clock icon for setting the due date and the calendar icon for setting the follow-up date will appear (see also the following screenshot).</p>
+<p>A task can have a deadline (due date), by which it should be completed, and a reminder date (follow-up date), from which on you want to work on it again. You set both on the task card in the task list: when you point at a card, two icons appear in its upper right corner. Click the alarm clock icon (<em>Set reminder</em>) to choose a reminder date, or the calendar icon (<em>Set deadline</em>) to choose the date and time of the deadline. A reminder date cannot be in the past.</p>
 <figure class="image">
   <span><img
       src="../img/tasklist-dashboard-duedate.png"
       
-          title="Task Detail View"
+          title="Set Reminder and Deadline"
        /></span>
 </figure>
 
+<p>Once a date is set, its icon stays visible on the card, and the tooltip of the icon shows the date. A deadline is shown in yellow when it is less than 48 hours away and in red when it has passed. The warning period is set in hours with <code>warnOnDueExpirationIn</code> in the <a href="/manual/latest/webapps/configuration-options/ui-configuration/"><code>config.json</code></a> file.</p>
+<p>To show only the tasks that have a reminder date or a deadline, use the <em>Additional filters</em> button of the task list, see <a href="#search-for-tasks">Search for tasks</a>.</p>
 
 <h3 id="claim-unclaim-and-reassign-tasks">Claim, unclaim, and reassign tasks</h3>
-<p>Within the task view, you can claim, unclaim and reassign tasks. To claim a task, simply select <em>Claim</em>. Unclaim a task by hitting the <button class="btn btn-xs">
+<p>The header of the task view shows who the task is assigned to:</p>
+<ul>
+<li>To claim a task, click <em>Assign to me</em>. The task cards of unassigned tasks in the task list have the same link.</li>
+<li>To assign an unassigned task to another user, type the name or the ID of the user in the <em>Assign to someone</em> field, press Enter and select the user.</li>
+<li>To unclaim a task, click <button class="btn btn-xs">
   <i class="glyphicon glyphicon-remove" ></i>
 </button>
- button next to the username of a claimed task and reassign a task to a different user by clicking on the username and inserting the username of the user you want to assign the task to. You can also assign tasks to user groups by clicking on <em>Add Groups</em>.</p>
-<!--
-## Comments
-
-In Tasklist you can add and view comments on specific tasks. After selecting a task from the [filter results][filter-results], click on *Add Comment* at the top of the [task view section][task-view] to add a comment to the selected task. The comments of a task can be viewed in the task history.
-
--->
-<!--
-# Task Detail Tabs
-
-<figure class="image">
-  <span><img
-      src="../img/tasklist-task-view-tabs.png"
-      
-          title="Detail Tabs"
-       /></span>
-</figure>
-
-
-In the lower section of the task view there are several tabs which can be selected to display both the task form itself and additional information related to this user task.
-
-* **Task form view** - The *Form* tab, which is selected by default, displays the task form (provided that the task form is an embedded, generated or generic task form). Here you can work on and complete the task.
-* **Task history** - The *History* tab displays the history of this user task. Here you can see detailed information, such as the assignment history, updates to the due date and follow-up dates and claiming and unclaiming of tasks. Comments are also displayed here.
-* **Diagram view** - The *Diagram* tab shows the diagram of the process definition. The current user task is highlighted in this diagram.
-* **Task description** - Open the *Description* tab to inspect the User Task description. Have a look at the [BPMN 2.0 reference](/manual/latest/reference/bpmn20/tasks/user-task/#description) for more information about descriptions of tasks.
-
--->
+ on the assignee. The task is then unassigned.</li>
+<li>To reassign a task, unclaim it first and then assign it to the other user.</li>
+<li><em>Add candidate groups</em> opens a dialog that lists the candidate groups of the task. Enter a group ID and click <em>Add</em> to add a group, or remove a group with its bin icon. The button is shown to users who have access to Cockpit.</li>
+</ul>
 
     </div>
   </div>
@@ -4681,10 +4565,13 @@ In the lower section of the task view there are several tabs which can be select
   <ul>
     <li><a href="#toggle-view">Toggle view</a></li>
     <li><a href="#start-a-process">Start a process</a></li>
-    <li><a href="#create-a-standalone-task">Create a standalone task</a></li>
     <li><a href="#filter-results">Filter results</a>
       <ul>
-        <li><a href="#search-for-tasks">Search for tasks</a></li>
+        <li><a href="#search-for-tasks">Search for tasks</a>
+          <ul>
+            <li><a href="#advanced-search">Advanced search</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
     <li><a href="#task-view">Task view</a>

@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4534,7 +4453,7 @@
     </tr>
     <tr>
       <td>Session cookie</td>
-      <td>Session cookies are <code>Secure</code> and <code>HttpOnly</code> by default. The webclient (<code>/webapp</code>) works with tokens and sets no session cookie; the applications under <code>/camunda</code> configure their own cookie (<code>HttpOnly</code>).</td>
+      <td>Session cookies are <code>Secure</code> and <code>HttpOnly</code> by default. The webclient (<code>/webapp</code>) works with tokens and sets no session cookie.</td>
       <td><code>wildfly.production.sessionCookie.secure: false</code>, <code>wildfly.production.sessionCookie.httpOnly: false</code></td>
     </tr>
     <tr>
@@ -4564,7 +4483,7 @@
 <li><code>composite</code> (default with the production profile; the same as <code>authentication: composite</code> in the <code>production.yml</code> of CIB seven Run): a request needs either the login token of the webclient (<code>Authorization: Bearer …</code>) or HTTP Basic credentials of an engine user. Requests without credentials get <code>401</code>. The <code>Context-User-ID</code> header alone is not accepted. See <a href="/manual/3.0/reference/rest/overview/authentication/#composite-authentication">Composite Authentication</a>.</li>
 <li><code>pseudo</code> (default of the image, and of the chart without the production profile): no authentication. Keep the REST API internal in this case.</li>
 </ul>
-<p>The webclient keeps working unchanged: it sends the token of the logged-in user, and the REST API checks it with the same JWT secret (<code>global.authentication.jwtSecret</code> or the environment variable <code>CIBSEVEN_WEBCLIENT_AUTHENTICATION_JWTSECRET</code>). The applications under <code>/camunda</code> use their own API and are not affected.</p>
+<p>The webclient keeps working unchanged: it sends the token of the logged-in user, and the REST API checks it with the same JWT secret (<code>global.authentication.jwtSecret</code> or the environment variable <code>CIBSEVEN_WEBCLIENT_AUTHENTICATION_JWTSECRET</code>).</p>
 <p>Your own REST clients, for example other applications or <a href="/manual/3.0/user-guide/ext-client/#basic-authentication">external task workers</a>, must send HTTP Basic credentials of a technical user. Authorization is enabled, so grant this user the <a href="/manual/3.0/user-guide/process-engine/authorization-service/">authorizations</a> it needs.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">curl -u &lt;user&gt;:&lt;password&gt; <span class="se">\
 </span></span></span><span class="line"><span class="cl">  https://&lt;release&gt;-cibseven-ee.&lt;namespace&gt;.svc:8443/engine-rest/engine/default/process-definition/count
@@ -4706,8 +4625,8 @@
 <p><code>wildfly.deployExamples: false</code> (default) removes the invoice example application of the image. Without it, no demo users exist. With <code>true</code> and without LDAP, the example creates demo users, including <code>demo/demo</code> with administrator rights; do not use this in production.</p>
 <p>Without LDAP, create the first administrator once while no user exists:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">kubectl -n cibseven port-forward svc/cibseven-cibseven-ee 8080:8080
-</span></span><span class="line"><span class="cl"><span class="c1"># open http://localhost:8080/camunda/app/admin/default/setup/ and create the user</span>
-</span></span></code></pre></div><p>The user becomes a member of <code>camunda-admin</code> and can log in at <code>/webapp/</code>. The setup page is refused as soon as a user exists. See also <a href="/manual/3.0/webapps/admin/user-management/#initial-user-setup">Initial User Setup</a>.</p>
+</span></span><span class="line"><span class="cl"><span class="c1"># open http://localhost:8080/webapp/ and create the user in the initial setup</span>
+</span></span></code></pre></div><p>The user becomes a member of <code>camunda-admin</code> and can log in at <code>/webapp/</code>. The webclient offers the initial setup only while the engine has no users, groups and authorizations. See also <a href="/manual/3.0/webapps/admin/user-management/#initial-user-setup">Initial User Setup</a>.</p>
 <p>With LDAP, grant administrator rights to a user of your directory with the Administrator Authorization Plugin, see <a href="#your-own-configuration-with-yaml-layers">Your Own Configuration with YAML Layers</a>.</p>
 
 <h2 id="behind-an-ingress-controller-or-router">Behind an Ingress Controller or Router</h2>

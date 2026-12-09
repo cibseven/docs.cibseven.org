@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4504,7 +4423,7 @@
        /></span>
 </figure>
 
-<p>This view allows you to check a single process instance and explore its running activities, as well as the variables, tasks, jobs, etc. <!--Beside the diagram view, the process will be displayed as an [activity instance tree view](#activity-instance-tree).--> The detailed information panel will be shown with the tabs <code>'Variables'</code>, <code>'Incidents'</code>, <code>'User tasks'</code>, <code>'Jobs'</code>, <code>'Called Process Instances'</code>, and <code>'External tasks'</code>.</p>
+<p>This view allows you to check a single process instance and explore its running activities, as well as the variables, tasks, jobs, etc. The <strong>Process details</strong> panel on the left shows the instance ID, start user, start time, tenant and business key, and the definition ID, key, name, version tag, version and deployment ID with links to the definition and the deployment. The detailed information panel will be shown with the tabs <code>'Variables'</code>, <code>'Incidents'</code>, <code>'User tasks'</code>, <code>'Jobs'</code>, <code>'Called process instances'</code>, and <code>'External tasks'</code>.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instances-view-detailed-pannel.png"
@@ -4515,7 +4434,7 @@
 
 
 <h3 id="information-panel">Information Panel</h3>
-<p>Variables that belong to the instance will be listed in a variables table of the <strong>Information Panel</strong> in the lower part. This view is marked with a orange frame in the next screenshot.</p>
+<p>Variables that belong to the instance will be listed in a variables table of the <strong>Information Panel</strong> in the lower part. This view is marked with an orange frame in the next screenshot.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instances-view-variables.png"
@@ -4524,28 +4443,14 @@
        /></span>
 </figure>
 
-<!--Now you can select single or multiple ('ctrl + click') flow nodes in the interactive BPMN 2.0 diagram or you can select an activity instance within the activity tree view. As diagram, tree view and variables table correspond with each other, the selected flow node will also be selected in the tree and the associated variables will be shown and vice versa.-->
-<p>Furthermore, you can maximize the bpmn diagram view by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-menu-down"></i></button> button, at the top left above the Information Panel.</p>
-<!--# Activity Instance Tree
-
-<figure class="image">
-  <span><img
-      src="../../img/cockpit-activity-instance-tree-view.png"
-      
-          title="Activity Instance Tree"
-       /></span>
-</figure>
-
-
-The activity instance tree contains a node for each activity that is currently active in the process instance. It allows you to select activity instances to explore their details. Concurrently, the selected instance will be marked in the rendered process diagram and the corresponding variables will be listed in the detailed information panel.
--->
-<p>In the detailed information panel to get an overview of the variables, incidents, called process instances, user tasks and external tasks that the process instance contains. In addition you can <a href="#edit-variables">edit variables</a> or change the assignees of user tasks.</p>
+<p>The diagram and the variables table correspond with each other: click a flow node in the diagram to list only the variables in the scope of this activity. Click the scope of a variable to select its activity in the diagram and to list the variables of this activity instance only. A selected activity is shown above the table and can be cleared there.</p>
+<p>Furthermore, you can collapse the diagram and enlarge the Information Panel by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-menu-down"></i></button> button on the right side of the diagram, below the zoom buttons.</p>
+<p>Use the tabs of the information panel to get an overview of the variables, incidents, user tasks, jobs, called process instances and external tasks that the process instance contains. In addition you can <a href="#edit-variables">edit variables</a> or change the assignees of user tasks.</p>
 
 <h3 id="variables-tab">Variables Tab</h3>
 
 <h4 id="sorting-variables">Sorting Variables</h4>
 <p>In the <strong>variables tab</strong>, you can sort variables by <code>'name'</code>, <code>'type'</code>, <code>'value'</code>, and <code>'scope'</code>. Click on the corresponding header titles to toggle between ascending and descending order. The header titles are highlighted in orange in the following screenshot.</p>
-<!--instance id and variable value by using search pills. You can filter variable values with the type `String`, `Number`, or `Boolean`. To do so, click in the empty search field and select a criterion. Next, fill in the respective values for the search pill. You can combine multiple search pills to narrow down the results.-->
 <figure class="image">
   <span><img
       src="../../img/variable-filter.png"
@@ -4554,13 +4459,12 @@ The activity instance tree contains a node for each activity that is currently a
        /></span>
 </figure>
 
-<!-- The total amount of results that suit the search query is displayed to the right. Furthermore, you can copy a link to the current search query to your clipboard by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-link"></i></button> button and you can save search queries to your local browser storage by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-floppy-disk"></i></button> button and inserting a name in the drop down menu that appears. You can then retrieve the search query by clicking on the <button class="btn btn-xs"><i class="glyphicon glyphicon-floppy-disk"></i></button> button and selecting the chosen name in the drop down menu. -->
 
 <h4 id="add-variables">Add Variables</h4>
 <p>Hit the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-plus" ></i>
 </button>
- button on the right side to add variables to a process instance. You can choose between different data types. Please note that variables will be overwritten if you add a new variable with an existing name.</p>
+ <code>'Add variable'</code> button above the table to add variables to a process instance. Enter the name, choose the data type (for example <code>String</code>, <code>Boolean</code>, <code>Date</code>, a number type, <code>Null</code>, <code>File</code>, <code>Object</code>, <code>Json</code> or <code>Xml</code>) and enter the value. Please note that variables will be overwritten if you add a new variable with an existing name.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-add-variables.png"
@@ -4574,7 +4478,7 @@ The activity instance tree contains a node for each activity that is currently a
 <p>Edit variables in the list of variables by using the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-pencil" ></i>
 </button>
- symbol. This feature allows you to change the value. The symbol is highlighted with an orange frame in the following screenshot.<!-- of variables as well as the type. A validation of the date format and for the value of integers happens on client side. If you enter NULL the variable will be converted to a string type. --></p>
+ symbol. This feature allows you to change the value and the type of the variable; the name cannot be changed. The symbol is highlighted with an orange frame in the following screenshot.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-edit-variables.png"
@@ -4590,7 +4494,7 @@ The activity instance tree contains a node for each activity that is currently a
 </button>. Use this icon to delete single variables. After deletion, these variables cannot be used in the running process.</p>
 
 <h4 id="call-activity">Call Activity</h4>
-<p>Call activity instances that call at least one process instance have a paperclip button <button class="btn btn-xs"><i class="glyphicon glyphicon-paperclip"></i></button> on the lower right corner that links to their called process instances (see next screenshot).</p>
+<p>Call activities have a blue link button <button class="btn btn-xs"><i class="glyphicon glyphicon-link"></i></button> below their lower right corner that links to their called process instances (see next screenshot).</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-call-activity-instance-drill-down.png"
@@ -4599,16 +4503,16 @@ The activity instance tree contains a node for each activity that is currently a
        /></span>
 </figure>
 
-<p>If the call activity instance calls exactly one process instance, then clicking the overlay redirects to the called process instance page. However, if the number of called process instances exceeds one, then clicking the overlay will show the called process instances tab containing only process instances called by the selected call activity instance.</p>
+<p>Clicking the button opens the process instance view of the called process instance; if the call activity called several process instances, the most recently started one is opened. The <code>'Called process instances'</code> tab lists all process instances that this instance called.</p>
 
 <h3 id="incidents-tab">Incidents Tab</h3>
-<p>In the <strong>Incidents Tab</strong> you can click on the incident message name, which will open the stacktrace of the selected incident. Furthermore, you can increment the number of retries for a failed job by hitting the <button class="btn btn-xs">
+<p>In the <strong>Incidents Tab</strong> you can click on the incident message, which will open the stacktrace of the selected incident. Furthermore, you can increment the number of retries for a failed job by hitting the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-repeat" ></i>
 </button>
  button and add an annotation by hitting the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-pencil" ></i>
 </button>
- button.</p>
+ button. These elements are highlighted in the following screenshot.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instance-incidents-tab.png"
@@ -4619,37 +4523,35 @@ The activity instance tree contains a node for each activity that is currently a
 
 
 <h3 id="user-tasks-tab">User Tasks Tab</h3>
-<p>The <strong>User Tasks Tab</strong> allows managing users and groups for selected user tasks. Hit the <button class="btn btn-xs">
+<p>The <strong>User Tasks Tab</strong> lists the open user tasks of the instance with their activity, assignee, owner, start time, due date, follow-up date and task ID. Hit the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-user" ></i>
 </button>
- <!--or <button class="btn btn-xs">
+ button (<code>'Manage assigned user'</code>) to change the assignee, or the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-th" ></i>
 </button>
---> button to open the corresponding menu.</p>
+ button (<code>'Manage users/groups'</code>) to manage the candidate users and groups of the task.</p>
 
 <h3 id="jobs-tab">Jobs Tab</h3>
-<p>The <strong>Jobs Tab</strong> gives you an overview of all currently active jobs.</p>
-<!--If the job has a duedate, you can edit the duedate by clicking on the <button class="btn btn-xs">
+<p>The <strong>Jobs Tab</strong> gives you an overview of all currently active jobs with their ID, due date, creation date, retries, activity and failed activity.</p>
+<p>You can edit the due date of a job by clicking on the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-time" ></i>
 </button>
- button. A dialogue will open where you can choose to recalculate the duedate based on the current time or its creation time. It is also possible to set a specific duedate. Furthermore, you can suspend or activate a job by pressing the <button class="btn btn-xs">
+ button (<code>'Change timer due date'</code>). A dialog will open where you can choose to recalculate the due date based on the creation time or the current time of the job. It is also possible to set a specific due date. Furthermore, you can suspend or activate a job by pressing the <button class="btn btn-xs">
   <i class="glyphicon glyphicon-pause" ></i>
 </button>
  or <button class="btn btn-xs">
   <i class="glyphicon glyphicon-play" ></i>
 </button>
- button respectively.-->
+ button respectively.</p>
 
 <h3 id="called-process-instances-tab">Called Process Instances Tab</h3>
 <p>The <strong>Called Process Instances Tab</strong> gives you information about all the called activities in the process in case the process uses call activities.</p>
-<!--
-## External Tasks Tab
 
-The **external tasks** tab displays various information about external tasks, such as the External Task Id, the activity, amount of retries, the Worker Id of the external task, lock expiration time, topic name and the set priority. See the Section [External Tasks](/manual/3.0/user-guide/process-engine/external-tasks/) of the user guide for more information about external tasks.
--->
+<h3 id="external-tasks-tab">External Tasks Tab</h3>
+<p>The <strong>External tasks</strong> tab displays the open external tasks of the instance with the external task ID, the activity, the number of retries, the worker ID, the lock expiration time, the topic name and the priority. See the Section <a href="/manual/3.0/user-guide/process-engine/external-tasks/">External Tasks</a> of the user guide for more information about external tasks.</p>
 
 <h2 id="enterprise-features">Enterprise Features</h2>
-<p>In the enterprise version, more features are visible. The enterprise features are marked in orange in the next screenshot.</p>
+<p>The Enterprise Edition adds the following features to the Process Instance View. They are highlighted in the following screenshot.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instances-view-enterprise.png"
@@ -4658,20 +4560,40 @@ The **external tasks** tab displays various information about external tasks, su
        /></span>
 </figure>
 
-<p>The features are:</p>
 <ul>
-<li>Audit Log</li>
-<li>Executed decision instances</li>
-<li>User operations</li>
-<li>Job log</li>
-<li>External tasks log</li>
-<li>Modify</li>
-<li>Documentation</li>
+<li>the tabs <strong>Audit Log</strong>, <strong>Agent Chat</strong>, <strong>Executed decision instances</strong>, <strong>User operations</strong>, <strong>Job log</strong>, <strong>External tasks log</strong>, <strong>Modify</strong> and <strong>Documentation</strong>,</li>
+<li>the <code>'Heatmap'</code> switch in the diagram, see <a href="/manual/3.0/webapps/cockpit/bpmn/process-definition-view/#heatmap">Heatmap</a>. The heatmap shows the activity counts of the whole process definition, not only of this instance,</li>
+<li>the search field above the variables table, see <a href="#search-for-variables">Search for Variables</a>,</li>
+<li>the <code>'Show variable logs'</code> button of each variable, see <a href="#variable-log">Variable Log</a>.</li>
 </ul>
-<p>See the next subsections to find more information to each of this point.</p>
+<p>See the next subsections for more information on each feature.</p>
+
+<h3 id="search-for-variables">Search for Variables</h3>
+<p>In the Enterprise Edition, a search field above the variables table replaces the scope filter of the Community Edition. Click in the field, select a criterion and enter its value. Several criteria are combined with AND. The following criteria are available:</p>
+<ul>
+<li><code>'Activity Instance ID In'</code>: only the variables of the given activity instances. Selecting a flow node in the diagram or clicking a scope link adds this criterion for you.</li>
+<li><code>'Variable Name'</code> and <code>'Variable Name Like'</code>: the exact name or a part of it.</li>
+<li><code>'Variable Value'</code>: the value compared with one of the operators <code>=</code>, <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code> or <code>like</code>.</li>
+<li><code>'Variable Names (ignore case)'</code> and <code>'Variable Values (ignore case)'</code>: compare names or values without regard to case.</li>
+</ul>
+<p>The number on the right of the field is the number of matching variables. <code>'Clear All'</code> removes all criteria, and <code>'Copy link to clipboard'</code> copies a link to the current search. With the save icon, you can save the current search under a name in the local storage of your browser and load it again later from the same menu.</p>
+
+<h3 id="variable-log">Variable Log</h3>
+<p>The <code>'Show variable logs'</code> button <button class="btn btn-xs">
+  <i class="glyphicon glyphicon-align-justify" ></i>
+</button>
+ in the actions of a variable opens the <strong>Variable Log</strong> dialog. It shows the changes of the variable over time, with the value, type, change time, activity and user of each change. The eye icon of an entry shows its details, for example the ID of the user operation that changed the value.</p>
+<figure class="image">
+  <span><img
+      src="../../img/cockpit-process-instance-variable-log.png"
+      
+          title="Process Instance View: Variable Log"
+       /></span>
+</figure>
+
 
 <h3 id="audit-log-tab">Audit Log Tab</h3>
-<p>In the Audit Log, you can find a detailed overview of the activities that took place within the process instance. The columns, from left to right, are <code>'state'</code>, <code>'activity'</code>, <code>'start time'</code>, <code>'end time'</code>, and <code>'activity instance ID'</code>.</p>
+<p>In the <strong>Audit Log</strong> tab, you can find a detailed overview of the activities that took place within the process instance. The columns, from left to right, are <code>'State'</code>, <code>'Activity'</code>, <code>'Start time'</code>, <code>'End time'</code> and <code>'Activity Instance ID'</code>. The state icon shows whether the activity instance is completed or still running. Clicking an activity highlights it in the diagram.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instance-view-audit-log.png"
@@ -4681,8 +4603,17 @@ The **external tasks** tab displays various information about external tasks, su
 </figure>
 
 
+<h3 id="agent-chat-tab">Agent Chat Tab</h3>
+<p>The <strong>Agent Chat</strong> tab shows the recorded history of the AI Agent Connector sessions of this process instance. See <a href="/manual/3.0/webapps/cockpit/bpmn/process-instance-chat/">Agent Chat</a>.</p>
+
 <h3 id="executed-decision-instances-tab">Executed Decision Instances Tab</h3>
-<p>In the <strong>Executed Decision Instances</strong> tab, you can find an overview of all decision instances that were evaluated in this process instance. From left to right, you will find the columns <code>'ID'</code>, <code>'evaluation time'</code>, <code>'decision definition key'</code>, <code>'decision requirements definition'</code>, and <code>'activity'</code>. Clicking on the <code>'ID'</code> of the decision instance will take you to the decision instance view page for this instance. Clicking on the <code>'decision definition key'</code> will take you to the decision definition view page for the definition of this decision instance.</p>
+<p>In the <strong>Executed decision instances</strong> tab, you can find an overview of all decision instances that were evaluated in this process instance. From left to right, you will find the columns <code>'ID'</code>, <code>'Evaluation time'</code>, <code>'Decision definition key'</code>, <code>'Decision requirements definition'</code> and <code>'Activity'</code>.</p>
+<ul>
+<li>Clicking the <code>'ID'</code> opens the <a href="/manual/3.0/webapps/cockpit/dmn/decision-instance-view/">Decision Instance View</a> of this decision instance.</li>
+<li>Clicking the <code>'Decision definition key'</code> opens the <a href="/manual/3.0/webapps/cockpit/dmn/decision-definition-view/">Decision Definition View</a> of its decision definition.</li>
+<li>Clicking the <code>'Decision requirements definition'</code> opens the <a href="/manual/3.0/webapps/cockpit/dmn/decision-requirements-definition-view/">Decision Requirements Definition View</a>.</li>
+<li>Clicking the <code>'Activity'</code> highlights the business rule task in the diagram.</li>
+</ul>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instance-view-executed-decision-instances.png"
@@ -4693,7 +4624,7 @@ The **external tasks** tab displays various information about external tasks, su
 
 
 <h3 id="user-operations-tab">User Operations Tab</h3>
-<p>In the <strong>User Operations</strong> tab, you can see the <code>'operation'</code>, <code>'process instance'</code>, <code>'user'</code>, <code>'change time'</code>, <code>'property'</code>, and <code>'new value'</code>.</p>
+<p>The <strong>User operations</strong> tab lists the operations that users performed on this process instance and on its jobs, variables and external tasks, for example suspending or activating the instance or changing a variable. The columns are <code>'Operation'</code>, <code>'User'</code>, <code>'Change Time'</code>, <code>'Property'</code> and <code>'New Value'</code>. For the operations of all process instances, see the <a href="/manual/3.0/webapps/cockpit/operation-log/">Operation Log</a>.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instance-view-user-operations.png"
@@ -4704,7 +4635,11 @@ The **external tasks** tab displays various information about external tasks, su
 
 
 <h3 id="job-log-tab">Job Log Tab</h3>
-<p>In the <strong>Job Log</strong> tab, you can find an overview of all job-related events of this process instance and the details of the specific jobs. From left to right, you will find the columns <code>'state'</code>, <code>'message'</code>, <code>'timestamp'</code>, <code>'due date'</code>, <code>'activity'</code>, <code>'failed activity'</code>, <code>'job ID'</code>, <code>'type'</code>, <code>'configuration retries'</code>, <code>'hostname'</code>, and <code>'priority'</code>. If you click on the <code>'activity'</code>, the diagram will jump to this selected activity.</p>
+<p>In the <strong>Job log</strong> tab, you can find an overview of all job-related events of this process instance and the details of the specific jobs. From left to right, you will find the columns <code>'State'</code>, <code>'Message'</code>, <code>'Timestamp'</code>, <code>'Due date'</code>, <code>'Activity'</code>, <code>'Failed activity'</code>, <code>'Job ID'</code>, <code>'Type'</code>, <code>'Configuration'</code>, <code>'Retries'</code>, <code>'Hostname'</code> and <code>'Priority'</code>.</p>
+<ul>
+<li>Clicking the <code>'Message'</code> of a failed job opens its stack trace.</li>
+<li>Clicking the <code>'Activity'</code> or the <code>'Failed activity'</code> highlights the activity in the diagram.</li>
+</ul>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instance-view-job-log.png"
@@ -4715,8 +4650,8 @@ The **external tasks** tab displays various information about external tasks, su
 
 
 <h3 id="external-tasks-log-tab">External Tasks Log Tab</h3>
-<p>In the <strong>External Tasks Log</strong>, you can find an overview of all external tasks of this process instance. This includes information about the <code>'external task ID'</code>, the <code>'state'</code> of the external task and the the <code>'timestamp'</code>. In case an external task has failed you will find the <code>'error message'</code>. Moreover, the <code>'activity name'</code>, the <code>'retries'</code>, the <code>'worker ID'</code>, the <code>'topic'</code>, and the <code>'priority'</code> can be seen.</p>
-<p>The <code>'state'</code> is one of <strong>Created</strong>, <strong>Fetched</strong>, <strong>Successful</strong>, <strong>Failed</strong> and <strong>Deleted</strong>. Since 3.0.0, a <strong>Fetched</strong> entry is shown every time a worker locked the external task, with the worker ID, topic, priority and retries at that moment. The time between the <strong>Created</strong> entry (or the previous <strong>Failed</strong> entry) and the <strong>Fetched</strong> entry is the time the task waited for a worker; the time between <strong>Fetched</strong> and <strong>Successful</strong> or <strong>Failed</strong> is the processing time of the worker. A task that was fetched several times, for example after its lock expired, has one <strong>Fetched</strong> entry per fetch. These entries are only written with history level <code>FULL</code>, see <a href="/manual/3.0/user-guide/process-engine/external-tasks/#history-of-fetches">History of fetches</a>.</p>
+<p>In the <strong>External tasks log</strong> tab, you can find an overview of all external task events of this process instance. The columns are <code>'External task ID'</code>, <code>'State'</code>, <code>'Timestamp'</code>, <code>'Error message'</code>, <code>'Activity'</code>, <code>'Retries'</code>, <code>'Worker ID'</code>, <code>'Topic'</code> and <code>'Priority'</code>. Clicking the <code>'Error message'</code> of a failed external task opens its error details; clicking the <code>'Activity'</code> highlights it in the diagram.</p>
+<p>The <code>'State'</code> is one of <strong>Created</strong>, <strong>Fetched</strong>, <strong>Successful</strong>, <strong>Failed</strong> and <strong>Deleted</strong>. Since 3.0.0, a <strong>Fetched</strong> entry is shown every time a worker locked the external task, with the worker ID, topic, priority and retries at that moment. The time between the <strong>Created</strong> entry (or the previous <strong>Failed</strong> entry) and the <strong>Fetched</strong> entry is the time the task waited for a worker; the time between <strong>Fetched</strong> and <strong>Successful</strong> or <strong>Failed</strong> is the processing time of the worker. A task that was fetched several times, for example after its lock expired, has one <strong>Fetched</strong> entry per fetch. These entries are only written with history level <code>FULL</code>, see <a href="/manual/3.0/user-guide/process-engine/external-tasks/#history-of-fetches">History of fetches</a>.</p>
 <figure class="image">
   <span><img
       src="../../img/cockpit-process-instance-view-external-task-log.png"
@@ -4756,11 +4691,15 @@ The **external tasks** tab displays various information about external tasks, su
         <li><a href="#user-tasks-tab">User Tasks Tab</a></li>
         <li><a href="#jobs-tab">Jobs Tab</a></li>
         <li><a href="#called-process-instances-tab">Called Process Instances Tab</a></li>
+        <li><a href="#external-tasks-tab">External Tasks Tab</a></li>
       </ul>
     </li>
     <li><a href="#enterprise-features">Enterprise Features</a>
       <ul>
+        <li><a href="#search-for-variables">Search for Variables</a></li>
+        <li><a href="#variable-log">Variable Log</a></li>
         <li><a href="#audit-log-tab">Audit Log Tab</a></li>
+        <li><a href="#agent-chat-tab">Agent Chat Tab</a></li>
         <li><a href="#executed-decision-instances-tab">Executed Decision Instances Tab</a></li>
         <li><a href="#user-operations-tab">User Operations Tab</a></li>
         <li><a href="#job-log-tab">Job Log Tab</a></li>

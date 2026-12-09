@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/latest/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/latest/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/latest/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/latest/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/latest/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/latest/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/latest/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4502,7 +4421,6 @@ To enable the <a href="/manual/latest/webapps/">webclient application</a> you ca
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/dependency&gt;</span>
 </span></span></code></pre></div><p>By default the application path is <code>/webapp</code>, so without any further configuration you can access
 the CIB seven webclient under <a href="http://localhost:8080/webapp">http://localhost:8080/webapp</a>.</p>
-<p><strong>Note:</strong> The previous Camunda web applications are still accessible at <a href="http://localhost:8080/camunda">http://localhost:8080/camunda</a>, however, this endpoint is deprecated and will be discontinued in the future releases.</p>
 
 <h3 id="enterprise-webapps">Enterprise webapps</h3>
 
@@ -4525,22 +4443,13 @@ for more details on how to add a License key to your CIB seven installation.</p>
 <h3 id="configurations">Configurations</h3>
 <p>You can change the application path for CIB seven webclient with the following configuration property in your <code>application.yaml</code> file:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-properties" data-lang="properties"><span class="line"><span class="cl"><span class="na">camunda.bpm.webapp.application-path</span><span class="o">=</span><span class="s">/my/application/path</span>
-</span></span></code></pre></div><p>The application path for the previous Camunda web applications is configured with this property:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-properties" data-lang="properties"><span class="line"><span class="cl"><span class="na">camunda.bpm.webapp.legacy-application-path</span><span class="o">=</span><span class="s">/my/legacy-application/path</span>
 </span></span></code></pre></div><p>By default, the starter registers a controller to redirect <code>/</code> to CIB seven&rsquo;s bundled <code>index.html</code>.
 To disable this, you have to add to your application properties:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-properties" data-lang="properties"><span class="line"><span class="cl"><span class="na">camunda.bpm.webapp.index-redirect-enabled</span><span class="o">=</span><span class="s">false</span>
 </span></span></code></pre></div><p>For more information about the configuration options for CIB seven webclient, please see here: <a href="/manual/latest/webapps/configuration-options/core-configuration/#all-core-configuration-options">CIB seven webclient properties</a></p>
 
 <h3 id="error-pages">Error Pages</h3>
-<p>The default error handling coming with the Spring Boot (&lsquo;whitelabel&rsquo; error page) is enabled in the starter. To switch to the Camunda error pages (<code>webjar/META-INF/resources/webjars/camunda/error-XYZ-page.html</code>), please put them to the application folder structure under <code>/src/main/resources/public/error/XYZ.html</code>.</p>
-
-<h3 id="building-custom-rest-apis">Building Custom REST APIs</h3>
-<p>The Camunda Web Applications use a <code>CSRF Prevention Filter</code> that expects a <code>CSRF Token</code> on any
-modifying request for paths beginning with <code>/camunda/api/</code> or <code>/camunda/app/</code>. Any modifying requests
-mapped to these paths will fail, and the current session will be ended if no CSRF Token is present.
-You can avoid this by registering your resources on different paths or add your resources to the
-CSRF Prevention Filter Whitelist (via the configuration property <code>camunda.bpm.webapp.csrf.entry-points</code>).</p>
+<p>The default error handling coming with the Spring Boot (&lsquo;whitelabel&rsquo; error page) is enabled in the starter. To use your own error pages, put them to the application folder structure under <code>/src/main/resources/public/error/XYZ.html</code>.</p>
 
     </div>
   </div>
@@ -4555,7 +4464,6 @@ CSRF Prevention Filter Whitelist (via the configuration property <code>camunda.b
         <li><a href="#enterprise-webapps">Enterprise webapps</a></li>
         <li><a href="#configurations">Configurations</a></li>
         <li><a href="#error-pages">Error Pages</a></li>
-        <li><a href="#building-custom-rest-apis">Building Custom REST APIs</a></li>
       </ul>
     </li>
   </ul>

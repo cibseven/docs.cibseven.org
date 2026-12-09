@@ -2943,17 +2943,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/welcome/" >Welcome</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/welcome/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
     
   </li>
 
@@ -3000,14 +2989,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/tasklist/task-lifecycle/" >Task Lifecycle</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/tasklist/configuration/" >Configuration</a>
     
   </li>
 
@@ -3232,25 +3213,6 @@
           
   <li>
     
-      <a href="/manual/3.0/webapps/cockpit/extend/" >Extending</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/cockpit/extend/configuration/" >Configuration</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/webapps/cockpit/reporting/" >Reports</a>
     
   </li>
@@ -3303,14 +3265,6 @@
   <li>
     
       <a href="/manual/3.0/webapps/admin/system-management/" >System</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/admin/configuration/" >Configuration</a>
     
   </li>
 
@@ -3605,49 +3559,6 @@
   </li>
 
         
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/" >Shared Configuration Options</a>
-      <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/authentication/" >Authentication</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/cookie-security/" >Cookie Security</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/csrf-prevention/" >CSRF Prevention</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/webapps/shared-options/header-security/" >HTTP Header Security</a>
-    
-  </li>
-
-        
-      </ul>
-    
-  </li>
-
-        
       </ul>
     
   </li>
@@ -3817,6 +3728,14 @@
     
       <a href="/manual/3.0/release-notes/" >Release Notes</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-schedule/" >Release Schedule</a>
+    
+  </li>
+
         
           
   <li>
@@ -4509,10 +4428,200 @@ for the JDBC settings.</p>
 
 <h2 id="which-database-the-tables-go-into">Which database the tables go into</h2>
 <p>By default the webclient stores its data in the application&rsquo;s own datasource, configured through
-<code>spring.datasource.*</code>. A standalone webclient needs nothing more.</p>
-<p>An application that embeds the webclient can put those tables somewhere else — typically in the
-engine database, next to the process data — by declaring a <code>DataSource</code> bean under the name the
-webclient looks for:</p>
+<code>spring.datasource.*</code>. In the CIB seven distributions that is the engine database: the engine
+creates the webclient tables there, next to its own, and updates them with its schema. Nothing has
+to be configured for this, and it stays the recommended setup when the tables may live in the engine
+database.</p>
+<p>From 3.1.0 the webclient tables can also have <strong>a database of their own</strong>, for example to keep them
+apart from the process data, to give them their own backup or retention rules, or to put them on
+another database server. The rest of this section describes that setup.</p>
+
+<h3 id="a-database-of-their-own">A database of their own</h3>
+<p>The webclient gets its own datasource from these properties:</p>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>cibseven.webclient.persistence.datasource.url</code></td>
+      <td>JDBC URL of the database holding the webclient tables. Setting it gives the webclient a datasource of its own; unset, nothing changes</td>
+    </tr>
+    <tr>
+      <td><code>cibseven.webclient.persistence.datasource.username</code></td>
+      <td>Database username</td>
+    </tr>
+    <tr>
+      <td><code>cibseven.webclient.persistence.datasource.password</code></td>
+      <td>Database password</td>
+    </tr>
+    <tr>
+      <td><code>cibseven.webclient.persistence.datasource.driver-class-name</code></td>
+      <td>JDBC driver class. Detected from the URL when not set</td>
+    </tr>
+  </tbody>
+</table>
+<p>The properties are optional, and without them the webclient behaves exactly as before. With <code>url</code>
+set, all webclient tables move together, because they share one persistence unit: the modeler
+(<code>MOD_</code>), the enterprise chat (<code>CHAT_</code>) and the enterprise notifications (<code>NOTIF_</code>). Splitting them
+over several databases is not possible.</p>
+<p>The database may be of another type than the engine&rsquo;s, as long as it is a supported database.</p>
+
+<h4 id="step-1-create-the-tables">Step 1: create the tables</h4>
+<p>The engine creates the webclient tables only in its own database, so in a database of their own
+they have to be created by hand, with the same script the engine uses:</p>
+<ol>
+<li>Take <code>$DATABASENAME_extensions_$PLATFORM_VERSION.sql</code> from the <code>sql/create</code> folder of the
+distribution, or from the SQL scripts download, see
+<a href="/manual/3.0/installation/database-schema/#manual-installation">Manual installation</a>.</li>
+<li>Remove the <code>INSERT INTO ACT_GE_PROPERTY</code> statement at the end of the script. It records the
+version of the webclient tables in a table of the engine, which a database of their own does not
+have. The webclient does not need that record, see
+<a href="#how-the-webclient-behaves">How the webclient behaves</a>.</li>
+<li>Run the script against the new database.</li>
+</ol>
+<p>The Liquibase changelog of the engine cannot be used for this database, as it creates the engine
+tables as well. The database user of the webclient only needs to read and write the tables, not to
+create or change them: the webclient never changes the schema (<code>hibernate.hbm2ddl.auto=none</code>).</p>
+<p>To move existing data, stop the webclient and copy the contents of the <code>MOD_</code>, <code>CHAT_</code> and <code>NOTIF_</code>
+tables from the engine database with the tools of your database. The webclient does not move data
+itself.</p>
+
+<h4 id="step-2-make-the-jdbc-driver-available">Step 2: make the JDBC driver available</h4>
+<p>The webclient opens this datasource itself, so the JDBC driver has to be on its classpath. The
+webclient bundles only the H2 driver.</p>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Distribution</th>
+      <th>Where the driver goes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CIB seven Run</td>
+      <td><code>configuration/userlib</code>, like the driver of the engine database, see <a href="/manual/3.0/user-guide/cibseven-run/#connect-to-a-database">Connect to a Database</a></td>
+    </tr>
+    <tr>
+      <td>Tomcat</td>
+      <td>The <code>lib</code> folder of Tomcat, where the driver of the engine datasource usually is already</td>
+    </tr>
+    <tr>
+      <td>WildFly / JBoss EAP</td>
+      <td>The webclient WAR does not see the driver modules of the server. Add the module of the driver to the <code>global-modules</code> of the <code>ee</code> subsystem, the same way as the configuration module in <a href="/manual/3.0/installation/full/jboss/configuration/#composite-authentication-for-rest-api-and-cib-seven-webapp">Composite authentication</a></td>
+    </tr>
+    <tr>
+      <td>Webclient on its own</td>
+      <td>A dependency of the application, or the classpath of the server it runs on</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="step-3-configure-the-properties">Step 3: configure the properties</h4>
+<p>Set the properties where the webclient configuration lives:</p>
+<ul>
+<li>CIB seven Run: in <code>configuration/default.yml</code> or <code>configuration/production.yml</code>, see
+<a href="/manual/3.0/user-guide/cibseven-run/#choose-between-default-and-production-configuration">Choose between default and production configuration</a>.</li>
+<li>Tomcat: in <code>cibseven-webclient.yaml</code> or <code>cibseven-webclient.properties</code> in the <code>lib</code> folder of
+Tomcat, or as <code>-D</code> options, see
+<a href="/manual/3.0/installation/full/tomcat/configuration/#cib-seven-webapp-fine-tuning">CIB seven Webapp fine-tuning</a>.</li>
+<li>WildFly / JBoss EAP: as system properties in <code>standalone.xml</code>, see
+<a href="/manual/3.0/installation/full/jboss/configuration/#cib-seven-webapp-fine-tuning">CIB seven Webapp fine-tuning</a>.</li>
+<li>Webclient on its own: in its <code>application.yaml</code> or <code>cibseven-webclient.yaml</code>.</li>
+</ul>
+<p>For example in CIB seven Run, where <code>spring.datasource</code> is the engine database:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">spring</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">datasource</span><span class="p">:</span><span class="w">            </span><span class="c"># the engine, unchanged</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l">jdbc:postgresql://db-host:5432/engine</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l">engine</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l">${ENGINE_DB_PASSWORD}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">cibseven</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">webclient</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">persistence</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">datasource</span><span class="p">:</span><span class="w">        </span><span class="c"># the webclient tables</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l">jdbc:postgresql://db-host:5432/webclient</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l">webclient</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l">${WEBCLIENT_DB_PASSWORD}</span><span class="w">
+</span></span></span></code></pre></div><p>Like every Spring property, the password can also come from the environment variable
+<code>CIBSEVEN_WEBCLIENT_PERSISTENCE_DATASOURCE_PASSWORD</code>, so it does not have to be written into a file.</p>
+
+<h4 id="step-4-check-the-start">Step 4: check the start</h4>
+<p>At startup the webclient logs:</p>
+<pre tabindex="0"><code>The webclient tables have a database of their own, so the engine is not asked whether they are there
+</code></pre><p>If the tables are missing in the new database, the webclient still starts, but logs
+<code>Table MOD_ELEMENT_TEMPLATES not ready yet (attempt 1/30)</code> and retries for a minute, and every
+modeler, chat or notification request fails with an error such as <code>Table &quot;MOD_FOLDERS&quot; not found</code>.
+Create the tables (step 1) and restart the webclient.</p>
+
+<h4 id="do-i-still-need-springdatasource">Do I still need spring.datasource?</h4>
+<p>The webclient itself no longer uses <code>spring.datasource</code> once it has a database of its own. Whether
+it stays depends on what else in the application uses it:</p>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Deployment</th>
+      <th><code>spring.datasource</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CIB seven Run, or a Spring Boot application with an embedded engine</td>
+      <td>Keep it: it is the database of the engine</td>
+    </tr>
+    <tr>
+      <td>Tomcat and WildFly distributions</td>
+      <td>Not needed by the webclient. The engine takes its database from the server (<code>bpm-platform.xml</code>, <code>standalone.xml</code>), also with the direct provider. The <code>spring.datasource.jndi-name</code> of the WildFly distribution can stay; it is simply no longer used for the webclient tables</td>
+    </tr>
+    <tr>
+      <td>Webclient on its own, talking to the engine over its REST API</td>
+      <td>Not needed. Without it the webclient leaves Spring Boot&rsquo;s datasource out, so no embedded database is created</td>
+    </tr>
+  </tbody>
+</table>
+<p>From 3.1.0 the webclient on its own (jar or war) leaves Spring Boot&rsquo;s datasource
+auto-configuration out (<code>spring.autoconfigure.exclude</code>, merged with the application&rsquo;s own
+exclusions) when nothing needs it: no webclient feature stores its data in the application&rsquo;s
+datasource (the modeler and the enterprise chat and notifications are disabled, or the tables have a
+database of their own), and the application configures no datasource: no <code>url</code>, <code>jdbc-url</code> or <code>jndi-name</code>
+under <code>spring.datasource</code> has a value, for whichever connection pool, environment variables included.
+Empty values, as a deployment template may set by default, count as unset, and so do a username,
+password or driver without a url. Before, Spring Boot created an
+unused embedded in-memory H2 database in that case.</p>
+<p>Embedded into another application, for example through the Spring Boot starter next to the process
+engine, the webclient leaves Spring Boot&rsquo;s datasource alone: it cannot know what else in the
+application needs it.</p>
+<p>Pointing the new properties at the engine database is possible, but brings nothing: it opens a
+second connection pool to the same database, and the webclient stops asking the engine whether the
+tables are there. For tables in the engine database, keep the default setup.</p>
+
+<h4 id="how-the-webclient-behaves">How the webclient behaves</h4>
+<p>With a database of its own:</p>
+<ul>
+<li>Feature check: the webclient no longer asks the engine whether its tables are there. The
+webclient properties alone decide whether the modeler, the chat and the notifications are on, see
+<a href="/manual/3.0/webapps/modeler/configuration/enable-disable/">Enable / Disable</a>. The
+<code>webclientExtensionsEnabled</code> setting of the engine no longer affects the webclient. If it stays
+on, the engine still creates the webclient tables in its own database, where they stay empty;
+switch it off to avoid them.</li>
+<li>Updates: the update of the engine schema does not reach this database. On every update of
+CIB seven, apply the <code>$DATABASENAME_extensions_$X_to_$Y.sql</code> scripts to it as well, without their
+statements on <code>ACT_GE_PROPERTY</code>, before the new webclient starts, see
+<a href="/manual/3.0/installation/database-schema/#manual-update">Manual update</a>.</li>
+<li>Connection pool: the datasource is a Hikari pool with its default settings, at most ten
+connections. To tune the pool, declare the datasource in code instead, see below.</li>
+<li>Hibernate settings: <code>cibseven.webclient.persistence.properties</code>, such as
+<code>hibernate.default_schema</code>, apply to this database. The <code>spring.jpa.*</code> settings of the application
+do not reach it, as they are meant for the application&rsquo;s own database.</li>
+</ul>
+
+<h3 id="choosing-the-datasource-in-code">Choosing the datasource in code</h3>
+<p>An application that embeds the webclient can also declare a <code>DataSource</code> bean under the name the
+webclient looks for, instead of setting the properties above. That is the way to reuse a datasource
+the application already has, or to tune the connection pool. To keep the tables in the engine
+database while the application&rsquo;s primary datasource is another one:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.cibseven.persistence.CibsevenJpa</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nd">@Configuration</span><span class="w">
@@ -4524,9 +4633,24 @@ webclient looks for:</p>
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dataSource</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
-</span></span></span></code></pre></div><p>Without such a bean the webclient follows the application&rsquo;s primary <code>DataSource</code>, where its tables
-may not exist. The application&rsquo;s own <code>entityManagerFactory</code> and <code>transactionManager</code> stay untouched
-either way.</p>
+</span></span></span></code></pre></div><p>A bean that opens a new database has to be declared with <code>defaultCandidate = false</code>. Otherwise
+Spring Boot takes it for the application&rsquo;s datasource and no longer creates the one configured
+through <code>spring.datasource</code>:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@Bean</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CibsevenJpa</span><span class="p">.</span><span class="na">DATA_SOURCE</span><span class="p">,</span><span class="w"> </span><span class="n">defaultCandidate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nd">@ConfigurationProperties</span><span class="p">(</span><span class="s">&#34;my-app.webclient-datasource&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="n">HikariDataSource</span><span class="w"> </span><span class="nf">cibsevenDataSource</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">DataSourceBuilder</span><span class="p">.</span><span class="na">create</span><span class="p">().</span><span class="na">type</span><span class="p">(</span><span class="n">HikariDataSource</span><span class="p">.</span><span class="na">class</span><span class="p">).</span><span class="na">build</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></div><p>The prefix <code>my-app.webclient-datasource</code> is the application&rsquo;s own choice, with Hikari&rsquo;s <code>jdbc-url</code>,
+<code>username</code> and <code>password</code> below it; the webclient only looks for the bean name.</p>
+<p>Unlike the properties, a bean keeps the application&rsquo;s <code>spring.jpa.*</code> settings for the webclient
+tables, as it did before the properties existed.</p>
+<p>Use either the bean or the properties above, not both. Both define <code>cibsevenDataSource</code>, so together
+they stop the application at startup, or, where the application allows bean definition overriding
+(<code>spring.main.allow-bean-definition-overriding</code>), one of them silently replaces the other.</p>
+<p>Without a datasource of its own the webclient follows the application&rsquo;s primary <code>DataSource</code>, where
+its tables may not exist. The application&rsquo;s own <code>entityManagerFactory</code> and <code>transactionManager</code> stay
+untouched either way.</p>
 <table class="table-2col">
   <thead>
     <tr>
@@ -4537,7 +4661,7 @@ either way.</p>
   <tbody>
     <tr>
       <td><code>cibsevenDataSource</code></td>
-      <td>Optional. The datasource the webclient&rsquo;s tables live in</td>
+      <td>Optional. The datasource the webclient&rsquo;s tables live in, declared by the application or created from <code>cibseven.webclient.persistence.datasource.*</code></td>
     </tr>
     <tr>
       <td><code>cibsevenEntityManagerFactory</code></td>
@@ -4590,7 +4714,21 @@ explicitly, rather than the application&rsquo;s.</li>
   <h3>On this Page:</h3>
   <nav id="TableOfContents">
   <ul>
-    <li><a href="#which-database-the-tables-go-into">Which database the tables go into</a></li>
+    <li><a href="#which-database-the-tables-go-into">Which database the tables go into</a>
+      <ul>
+        <li><a href="#a-database-of-their-own">A database of their own</a>
+          <ul>
+            <li><a href="#step-1-create-the-tables">Step 1: create the tables</a></li>
+            <li><a href="#step-2-make-the-jdbc-driver-available">Step 2: make the JDBC driver available</a></li>
+            <li><a href="#step-3-configure-the-properties">Step 3: configure the properties</a></li>
+            <li><a href="#step-4-check-the-start">Step 4: check the start</a></li>
+            <li><a href="#do-i-still-need-springdatasource">Do I still need spring.datasource?</a></li>
+            <li><a href="#how-the-webclient-behaves">How the webclient behaves</a></li>
+          </ul>
+        </li>
+        <li><a href="#choosing-the-datasource-in-code">Choosing the datasource in code</a></li>
+      </ul>
+    </li>
     <li><a href="#storing-data-in-the-unit-from-your-own-code">Storing data in the unit from your own code</a></li>
   </ul>
 </nav>
