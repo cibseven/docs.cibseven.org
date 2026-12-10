@@ -21,7 +21,7 @@
 
   
 
-  <link rel="stylesheet" href="/manual/2.2/css/docs.0ac9000d0b136618d757f7e65b9f2c6ec7a0207018614b8f3045bb04ec8e66b3.css" integrity="sha256-CskADQsTZhjXV/fmW58sbsegIHAYYUuPMEW7BOyOZrM=">
+  <link rel="stylesheet" href="/manual/2.2/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.2/webapps/modeler/reference/rest-api/" />
 </head>
 <body class="">
@@ -3425,14 +3425,6 @@
     
   <li>
     
-      <a href="/manual/2.2/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.2/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3872,35 +3864,35 @@
 </code></pre><p>Returns a paginated, reduced list of diagram metadata (excludes raw XML bytes).</p>
 <p><strong>Query Parameters:</strong></p>
 <table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Required</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>firstResult</code></td>
-					<td>Yes</td>
-					<td>Zero-based offset for pagination</td>
-			</tr>
-			<tr>
-					<td><code>maxResults</code></td>
-					<td>Yes</td>
-					<td>Maximum number of results to return</td>
-			</tr>
-			<tr>
-					<td><code>diagramType</code></td>
-					<td>No</td>
-					<td>Filter by type: <code>bpmn-c7</code>, <code>dmn</code>, etc.</td>
-			</tr>
-			<tr>
-					<td><code>keyword</code></td>
-					<td>No</td>
-					<td>Filter by name (case-insensitive substring)</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>firstResult</code></td>
+      <td>Yes</td>
+      <td>Zero-based offset for pagination</td>
+    </tr>
+    <tr>
+      <td><code>maxResults</code></td>
+      <td>Yes</td>
+      <td>Maximum number of results to return</td>
+    </tr>
+    <tr>
+      <td><code>diagramType</code></td>
+      <td>No</td>
+      <td>Filter by type: <code>bpmn-c7</code>, <code>dmn</code>, etc.</td>
+    </tr>
+    <tr>
+      <td><code>keyword</code></td>
+      <td>No</td>
+      <td>Filter by name (case-insensitive substring)</td>
+    </tr>
+  </tbody>
 </table>
 <p><strong>Response:</strong> <code>200 OK</code> — Array of <code>ProcessDiagramReduce</code> objects.</p>
 <hr>
@@ -3910,35 +3902,35 @@
 </code></pre><p>Returns a combined list of BPMN diagrams and forms in a unified format.</p>
 <p><strong>Query Parameters:</strong></p>
 <table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Required</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>firstResult</code></td>
-					<td>Yes</td>
-					<td>Pagination offset</td>
-			</tr>
-			<tr>
-					<td><code>maxResults</code></td>
-					<td>Yes</td>
-					<td>Maximum results</td>
-			</tr>
-			<tr>
-					<td><code>keyword</code></td>
-					<td>No</td>
-					<td>Name filter</td>
-			</tr>
-			<tr>
-					<td><code>type</code></td>
-					<td>No</td>
-					<td><code>diagram</code> or <code>form</code></td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>firstResult</code></td>
+      <td>Yes</td>
+      <td>Pagination offset</td>
+    </tr>
+    <tr>
+      <td><code>maxResults</code></td>
+      <td>Yes</td>
+      <td>Maximum results</td>
+    </tr>
+    <tr>
+      <td><code>keyword</code></td>
+      <td>No</td>
+      <td>Name filter</td>
+    </tr>
+    <tr>
+      <td><code>type</code></td>
+      <td>No</td>
+      <td><code>diagram</code> or <code>form</code></td>
+    </tr>
+  </tbody>
 </table>
 <hr>
 
@@ -3957,25 +3949,25 @@
 </code></pre><p>Uploads a <code>.bpmn</code> or <code>.dmn</code> file and saves it as a new diagram.</p>
 <p><strong>Form Parameters:</strong></p>
 <table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Required</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>file</code></td>
-					<td>Yes</td>
-					<td>Multipart file upload (<code>.bpmn</code> or <code>.dmn</code>)</td>
-			</tr>
-			<tr>
-					<td><code>overwrite</code></td>
-					<td>Yes</td>
-					<td><code>true</code> to overwrite an existing diagram with the same name</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>file</code></td>
+      <td>Yes</td>
+      <td>Multipart file upload (<code>.bpmn</code> or <code>.dmn</code>)</td>
+    </tr>
+    <tr>
+      <td><code>overwrite</code></td>
+      <td>Yes</td>
+      <td><code>true</code> to overwrite an existing diagram with the same name</td>
+    </tr>
+  </tbody>
 </table>
 <hr>
 
@@ -4065,27 +4057,27 @@
 </code></pre><p>Checks whether another user currently has the diagram open.</p>
 <p><strong>Path Parameters:</strong> <code>id</code> (diagram ID)</p>
 <p><strong>Response:</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th><code>message</code> value</th>
-					<th>Meaning</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>NO_SESSION</code></td>
-					<td>No one else has this diagram open</td>
-			</tr>
-			<tr>
-					<td><code>SAME_USER</code></td>
-					<td>The current user already has it open</td>
-			</tr>
-			<tr>
-					<td><code>SESSION_FOUND</code></td>
-					<td>Another user has it open — response includes <code>userId</code> and <code>openedAt</code></td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th><code>message</code> value</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>NO_SESSION</code></td>
+      <td>No one else has this diagram open</td>
+    </tr>
+    <tr>
+      <td><code>SAME_USER</code></td>
+      <td>The current user already has it open</td>
+    </tr>
+    <tr>
+      <td><code>SESSION_FOUND</code></td>
+      <td>Another user has it open — response includes <code>userId</code> and <code>openedAt</code></td>
+    </tr>
+  </tbody>
 </table>
 <hr>
 
@@ -4138,50 +4130,50 @@
 <pre tabindex="0"><code>GET /chat/{roomId}/history
 </code></pre><p>Returns chat messages for a room in reverse chronological order (newest first).</p>
 <p><strong>Path Parameters:</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>roomId</code></td>
-					<td>Composite room identifier — see <a href="/manual/2.2/webapps/modeler/user-guide/chat/">Real-time Chat</a></td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>roomId</code></td>
+      <td>Composite room identifier — see <a href="/manual/2.2/webapps/modeler/user-guide/chat/">Real-time Chat</a></td>
+    </tr>
+  </tbody>
 </table>
 <p><strong>Query Parameters:</strong></p>
 <table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Required</th>
-					<th>Default</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>limit</code></td>
-					<td>No</td>
-					<td><code>100</code></td>
-					<td>Maximum number of messages to return</td>
-			</tr>
-			<tr>
-					<td><code>before</code></td>
-					<td>No</td>
-					<td>—</td>
-					<td>ISO-8601 datetime — return only messages created before this timestamp (for pagination)</td>
-			</tr>
-			<tr>
-					<td><code>elementId</code></td>
-					<td>No</td>
-					<td>—</td>
-					<td>Filter messages by the BPMN element ID they are attached to</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Required</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>limit</code></td>
+      <td>No</td>
+      <td><code>100</code></td>
+      <td>Maximum number of messages to return</td>
+    </tr>
+    <tr>
+      <td><code>before</code></td>
+      <td>No</td>
+      <td>—</td>
+      <td>ISO-8601 datetime — return only messages created before this timestamp (for pagination)</td>
+    </tr>
+    <tr>
+      <td><code>elementId</code></td>
+      <td>No</td>
+      <td>—</td>
+      <td>Filter messages by the BPMN element ID they are attached to</td>
+    </tr>
+  </tbody>
 </table>
 <p><strong>Response:</strong> <code>200 OK</code> — Array of message objects including <code>id</code>, <code>roomId</code>, <code>userId</code>, <code>displayName</code>, <code>content</code>, <code>createdAt</code>, <code>editedAt</code>, and optionally <code>elementId</code>. Soft-deleted messages are excluded.</p>
 <hr>
@@ -4190,41 +4182,41 @@
 <pre tabindex="0"><code>POST /chat/{roomId}
 </code></pre><p>Creates a new message in the room. This endpoint is the primary way to send messages in the long-polling transport. In WebSocket mode, messages can also be published over STOMP (see <a href="/manual/2.2/webapps/modeler/user-guide/chat/">Real-time Chat</a>).</p>
 <p><strong>Path Parameters:</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>roomId</code></td>
-					<td>Composite room identifier</td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>roomId</code></td>
+      <td>Composite room identifier</td>
+    </tr>
+  </tbody>
 </table>
 <p><strong>Request Body:</strong></p>
 <table>
-	<thead>
-			<tr>
-					<th>Field</th>
-					<th>Required</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>content</code></td>
-					<td>Yes</td>
-					<td>Message text (must not be blank)</td>
-			</tr>
-			<tr>
-					<td><code>elementId</code></td>
-					<td>No</td>
-					<td>BPMN element ID to attach the message to a specific element</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>content</code></td>
+      <td>Yes</td>
+      <td>Message text (must not be blank)</td>
+    </tr>
+    <tr>
+      <td><code>elementId</code></td>
+      <td>No</td>
+      <td>BPMN element ID to attach the message to a specific element</td>
+    </tr>
+  </tbody>
 </table>
 <p><strong>Response:</strong> <code>200 OK</code> — The created message object.</p>
 <hr>
@@ -4233,38 +4225,38 @@
 <pre tabindex="0"><code>GET /chat/{roomId}/presence
 </code></pre><p>Returns the set of users currently active in the room. In the long-polling transport, presence is backed by the database and reflects users who have polled within the last ~60 seconds. In the WebSocket transport, it reflects users currently subscribed to the room&rsquo;s WebSocket topic.</p>
 <p><strong>Path Parameters:</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>roomId</code></td>
-					<td>Composite room identifier</td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>roomId</code></td>
+      <td>Composite room identifier</td>
+    </tr>
+  </tbody>
 </table>
 <p><strong>Response:</strong> <code>200 OK</code> — Array of presence objects:</p>
-<table>
-	<thead>
-			<tr>
-					<th>Field</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>userId</code></td>
-					<td>Authenticated user ID</td>
-			</tr>
-			<tr>
-					<td><code>displayName</code></td>
-					<td>User&rsquo;s display name</td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>userId</code></td>
+      <td>Authenticated user ID</td>
+    </tr>
+    <tr>
+      <td><code>displayName</code></td>
+      <td>User&rsquo;s display name</td>
+    </tr>
+  </tbody>
 </table>
 <hr>
 
@@ -4273,59 +4265,59 @@
 </code></pre><p>Long-polling endpoint used by the <code>longpolling</code> transport. The server holds the request for up to ~25 seconds and returns early when new events are available. The client immediately re-polls after each response.</p>
 <p>Calling this endpoint also records a presence heartbeat for the authenticated user.</p>
 <p><strong>Path Parameters:</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>roomId</code></td>
-					<td>Composite room identifier</td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>roomId</code></td>
+      <td>Composite room identifier</td>
+    </tr>
+  </tbody>
 </table>
 <p><strong>Query Parameters:</strong></p>
 <table>
-	<thead>
-			<tr>
-					<th>Parameter</th>
-					<th>Required</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>since</code></td>
-					<td>No</td>
-					<td>Opaque cursor returned by the previous poll. Omit on the first poll to establish a baseline — the server returns an empty event list and the current cursor.</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>since</code></td>
+      <td>No</td>
+      <td>Opaque cursor returned by the previous poll. Omit on the first poll to establish a baseline — the server returns an empty event list and the current cursor.</td>
+    </tr>
+  </tbody>
 </table>
 <p><strong>Response:</strong> <code>200 OK</code></p>
-<table>
-	<thead>
-			<tr>
-					<th>Field</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>cursor</code></td>
-					<td>Opaque server-owned timestamp. Pass back as <code>since</code> on the next poll.</td>
-			</tr>
-			<tr>
-					<td><code>events</code></td>
-					<td>Array of change events since the cursor. Empty if nothing changed during the hold. Each event has an <code>op</code> field (<code>create</code>, <code>update</code>, or <code>delete</code>) and a <code>message</code> object.</td>
-			</tr>
-			<tr>
-					<td><code>presence</code></td>
-					<td>Current presence snapshot for the room — same format as <a href="#get-room-presence">Get Room Presence</a>.</td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>cursor</code></td>
+      <td>Opaque server-owned timestamp. Pass back as <code>since</code> on the next poll.</td>
+    </tr>
+    <tr>
+      <td><code>events</code></td>
+      <td>Array of change events since the cursor. Empty if nothing changed during the hold. Each event has an <code>op</code> field (<code>create</code>, <code>update</code>, or <code>delete</code>) and a <code>message</code> object.</td>
+    </tr>
+    <tr>
+      <td><code>presence</code></td>
+      <td>Current presence snapshot for the room — same format as <a href="#get-room-presence">Get Room Presence</a>.</td>
+    </tr>
+  </tbody>
 </table>
 
     </div>
@@ -4418,7 +4410,7 @@
 
   
 
-  <script type="text/javascript" src="/manual/2.2/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.2/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

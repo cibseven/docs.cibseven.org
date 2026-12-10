@@ -21,7 +21,7 @@
 
   
 
-  <link rel="stylesheet" href="/manual/2.2/css/docs.0ac9000d0b136618d757f7e65b9f2c6ec7a0207018614b8f3045bb04ec8e66b3.css" integrity="sha256-CskADQsTZhjXV/fmW58sbsegIHAYYUuPMEW7BOyOZrM=">
+  <link rel="stylesheet" href="/manual/2.2/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.2/webapps/modeler/installation/database-schema/" />
 </head>
 <body class="">
@@ -3425,14 +3425,6 @@
     
   <li>
     
-      <a href="/manual/2.2/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.2/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3865,47 +3857,47 @@
 <p>Schema creation is the responsibility of the <strong>parent application</strong> (e.g. <code>cibseven-bpm-run</code>). Refer to the parent application&rsquo;s documentation for the DDL scripts and migration tooling it provides.</p>
 
 <h2 id="database-tables">Database Tables</h2>
-<table>
-	<thead>
-			<tr>
-					<th>Table</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>mod_processes_diagrams</code></td>
-					<td>Stores BPMN and DMN diagram metadata and the raw XML</td>
-			</tr>
-			<tr>
-					<td><code>mod_forms</code></td>
-					<td>Stores form schemas as JSON</td>
-			</tr>
-			<tr>
-					<td><code>mod_user_sessions</code></td>
-					<td>Tracks open editing sessions per user</td>
-			</tr>
-			<tr>
-					<td><code>mod_diagram_usage</code></td>
-					<td>Associates a user session with a specific diagram</td>
-			</tr>
-			<tr>
-					<td><code>mod_form_usage</code></td>
-					<td>Associates a user session with a specific form</td>
-			</tr>
-			<tr>
-					<td><code>mod_element_templates</code></td>
-					<td>Stores reusable element template definitions</td>
-			</tr>
-			<tr>
-					<td><code>chat_messages</code></td>
-					<td>Stores real-time chat messages per room. Deleted messages are soft-deleted (content cleared, row retained as a tombstone). Enterprise Edition only.</td>
-			</tr>
-			<tr>
-					<td><code>chat_presence</code></td>
-					<td>Tracks active users per chat room for the long-polling transport. Each row is a heartbeat record refreshed on every poll; stale entries are purged automatically. Enterprise Edition only.</td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Table</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>mod_processes_diagrams</code></td>
+      <td>Stores BPMN and DMN diagram metadata and the raw XML</td>
+    </tr>
+    <tr>
+      <td><code>mod_forms</code></td>
+      <td>Stores form schemas as JSON</td>
+    </tr>
+    <tr>
+      <td><code>mod_user_sessions</code></td>
+      <td>Tracks open editing sessions per user</td>
+    </tr>
+    <tr>
+      <td><code>mod_diagram_usage</code></td>
+      <td>Associates a user session with a specific diagram</td>
+    </tr>
+    <tr>
+      <td><code>mod_form_usage</code></td>
+      <td>Associates a user session with a specific form</td>
+    </tr>
+    <tr>
+      <td><code>mod_element_templates</code></td>
+      <td>Stores reusable element template definitions</td>
+    </tr>
+    <tr>
+      <td><code>chat_messages</code></td>
+      <td>Stores real-time chat messages per room. Deleted messages are soft-deleted (content cleared, row retained as a tombstone). Enterprise Edition only.</td>
+    </tr>
+    <tr>
+      <td><code>chat_presence</code></td>
+      <td>Tracks active users per chat room for the long-polling transport. Each row is a heartbeat record refreshed on every poll; stale entries are purged automatically. Enterprise Edition only.</td>
+    </tr>
+  </tbody>
 </table>
 
 <div class="note bg-info docs-info">
@@ -3960,7 +3952,7 @@
 
   
 
-  <script type="text/javascript" src="/manual/2.2/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.2/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

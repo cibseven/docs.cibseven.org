@@ -21,7 +21,7 @@
 
   
 
-  <link rel="stylesheet" href="/manual/2.2/css/docs.0ac9000d0b136618d757f7e65b9f2c6ec7a0207018614b8f3045bb04ec8e66b3.css" integrity="sha256-CskADQsTZhjXV/fmW58sbsegIHAYYUuPMEW7BOyOZrM=">
+  <link rel="stylesheet" href="/manual/2.2/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.2/reference/connect/ai-agent-connector/installation/" />
 </head>
 <body class="">
@@ -3425,14 +3425,6 @@
     
   <li>
     
-      <a href="/manual/2.2/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.2/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3915,23 +3907,23 @@ sets <code>-XX:MaxMetaspaceSize=1024m</code>).</p>
 
 <h2 id="setting-the-default-model">Setting the default model</h2>
 <p>Operators set the organisation-wide default model (used when a task leaves <strong>Model</strong> empty) via:</p>
-<table>
-	<thead>
-			<tr>
-					<th></th>
-					<th></th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>JVM system property</td>
-					<td><code>-Dcibseven.connect.ai-agent.defaultModel=&lt;provider-model&gt;</code></td>
-			</tr>
-			<tr>
-					<td>Environment variable</td>
-					<td><code>CIBSEVEN_CONNECT_AI_AGENT_DEFAULT_MODEL=&lt;provider-model&gt;</code></td>
-			</tr>
-	</tbody>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>JVM system property</td>
+      <td><code>-Dcibseven.connect.ai-agent.defaultModel=&lt;provider-model&gt;</code></td>
+    </tr>
+    <tr>
+      <td>Environment variable</td>
+      <td><code>CIBSEVEN_CONNECT_AI_AGENT_DEFAULT_MODEL=&lt;provider-model&gt;</code></td>
+    </tr>
+  </tbody>
 </table>
 <p>Resolution is <strong>property → env → built-in fallback (<code>gpt-5.4-nano</code>)</strong>. The run distro&rsquo;s <code>default.yml</code>
 documents this stanza. See also <a href="/manual/2.2/reference/connect/ai-agent-connector/configuration-reference/">Configuration Reference</a>.
@@ -3963,34 +3955,34 @@ Ingestor</strong> appear in the template picker automatically. Operators can dro
 </span></span></code></pre></div>
 <h2 id="enable--disable-at-a-glance">Enable / disable at a glance</h2>
 <table>
-	<thead>
-			<tr>
-					<th>Distribution</th>
-					<th>Overlay location</th>
-					<th>Default</th>
-					<th>Disable</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>run / run4</td>
-					<td><code>configuration/userlib-ai/</code></td>
-					<td>on (dev) / <strong>off (<code>--production</code>)</strong></td>
-					<td><code>--production</code> without <code>--ai</code>, or <code>AI_AGENT_ENABLED=false</code></td>
-			</tr>
-			<tr>
-					<td>Tomcat</td>
-					<td><code>lib-ai/</code> on <code>common.loader</code></td>
-					<td>on</td>
-					<td>delete <code>lib-ai/</code> or strip the <code>common.loader</code> entries (Docker: <code>AI_AGENT_ENABLED=false</code>)</td>
-			</tr>
-			<tr>
-					<td>WildFly</td>
-					<td>JBoss module + import</td>
-					<td>on</td>
-					<td>remove the module dir / import (Docker: <code>AI_AGENT_ENABLED=false</code>)</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Distribution</th>
+      <th>Overlay location</th>
+      <th>Default</th>
+      <th>Disable</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>run / run4</td>
+      <td><code>configuration/userlib-ai/</code></td>
+      <td>on (dev) / <strong>off (<code>--production</code>)</strong></td>
+      <td><code>--production</code> without <code>--ai</code>, or <code>AI_AGENT_ENABLED=false</code></td>
+    </tr>
+    <tr>
+      <td>Tomcat</td>
+      <td><code>lib-ai/</code> on <code>common.loader</code></td>
+      <td>on</td>
+      <td>delete <code>lib-ai/</code> or strip the <code>common.loader</code> entries (Docker: <code>AI_AGENT_ENABLED=false</code>)</td>
+    </tr>
+    <tr>
+      <td>WildFly</td>
+      <td>JBoss module + import</td>
+      <td>on</td>
+      <td>remove the module dir / import (Docker: <code>AI_AGENT_ENABLED=false</code>)</td>
+    </tr>
+  </tbody>
 </table>
 
 <h2 id="footprint-sizing--egress">Footprint, sizing &amp; egress</h2>
@@ -4063,7 +4055,7 @@ that egress is permitted, or route it through an approved proxy/gateway. Full da
 
   
 
-  <script type="text/javascript" src="/manual/2.2/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.2/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 
