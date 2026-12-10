@@ -16,12 +16,12 @@
 
   <title>Mapping JSON | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1-ee/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1-ee/css/docs.a0477a0dd0fc479d343e1a56c04891f34a958a869a1b12d6bd14347ea39c6b64.css" integrity="sha256-oEd6DdD8R500PhpWwEiR80qVioaaGxLWvRQ0fqOca2Q=">
+  <link rel="stylesheet" href="/manual/2.1-ee/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1-ee/reference/spin/json/04-mapping-json/" />
 </head>
 <body class="">
@@ -3159,14 +3159,6 @@
     
   <li>
     
-      <a href="/manual/2.1-ee/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1-ee/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3275,28 +3267,28 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setName</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div>
 <h3 id="mapping-json-to-java">Mapping JSON to Java:</h3>
 <p>We can map a JSON object <code>{&quot;name&quot; : &quot;Kermit&quot;}</code> to an instance of <code>Customer</code> as follows:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.JSON</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Customer</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JSON</span><span class="p">(</span><span class="s">&#34;{\&#34;customer\&#34;: \&#34;Kermit\&#34;}&#34;</span><span class="p">).</span><span class="na">mapTo</span><span class="p">(</span><span class="n">Customer</span><span class="p">.</span><span class="na">class</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">Customer</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JSON</span><span class="p">(</span><span class="s">&#34;{\&#34;customer\&#34;: \&#34;Kermit\&#34;}&#34;</span><span class="p">).</span><span class="na">mapTo</span><span class="p">(</span><span class="n">Customer</span><span class="p">.</span><span class="na">class</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div>
 <h3 id="mapping-java-to-json">Mapping Java to JSON:</h3>
 <p>We can map the <code>customer</code> back to JSON as follows:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.JSON</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JSON</span><span class="p">(</span><span class="n">customer</span><span class="p">).</span><span class="na">toString</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JSON</span><span class="p">(</span><span class="n">customer</span><span class="p">).</span><span class="na">toString</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div><p>You can also map Java primitives like boolean or number values to the corresponding JSON values. For example, <code>JSON(true)</code> maps to the JSON constant of the boolean value <code>true</code>. However, note that String values are not converted but are interpreted as JSON input (see <a href="/manual/2.1-ee/reference/spin/json/01-reading-json/">Reading JSON</a>. For example, <code>JSON(&quot;a String&quot;)</code> raises an exception because <code>&quot;a String&quot;</code> lacks additional escaped quotes and is no valid JSON. Nevertheless, a list of String values is properly converted to a JSON array of String values.</p>
 
 <h2 id="mapping-to-generic-types">Mapping to Generic Types:</h2>
 <p>Assume we have a list of customers that we would declare as <code>List&lt;Customer&gt;</code> in Java. For mapping a JSON array <code>[{&quot;name&quot; : &quot;Kermit&quot;}, {&quot;name&quot; : &quot;Hugo&quot;}]</code> to such a list, calling <code>mapTo(ArrayList.class)</code> is not sufficient as Jackson cannot tell of which type the array&rsquo;s elements are. This case can be handled by providing <code>mapTo</code> with a canonical type string, following Jackson&rsquo;s conventions:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.JSON</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;[{\&#34;customer\&#34;: \&#34;Kermit\&#34;}, {\&#34;customer\&#34;: \&#34;Kermit\&#34;}]&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;[{\&#34;customer\&#34;: \&#34;Kermit\&#34;}, {\&#34;customer\&#34;: \&#34;Kermit\&#34;}]&#34;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">List</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JSON</span><span class="p">(</span><span class="n">json</span><span class="p">).</span><span class="na">mapTo</span><span class="p">(</span><span class="s">&#34;java.util.ArrayList&lt;somepackage.Customer&gt;&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">List</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JSON</span><span class="p">(</span><span class="n">json</span><span class="p">).</span><span class="na">mapTo</span><span class="p">(</span><span class="s">&#34;java.util.ArrayList&lt;somepackage.Customer&gt;&#34;</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="mapping-to-polymorphic-types">Mapping to Polymorphic Types:</h2>
 <p>Mapping JSON to Java objects is particularly tricky as JSON does not contain type information which is required to deserialize it to Java objects. In the above examples, we have explicitly told Spin to map the JSON object to a <code>Customer</code> object using the <code>mapTo</code> method. For nested JSON objects, Jackson is able to infer the desired deserialization type by inspecting the declared fields of the supplied class. However, this does not work for polymorphic types. Consider the following example, where the <code>Customer</code> has a reference to a <code>Car</code>.</p>
@@ -3320,7 +3312,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setCar</span><span class="p">(</span><span class="n">Car</span><span class="w"> </span><span class="n">car</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">car</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">car</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>Assuming that <code>Car</code> is an interface with various implementations, such as <code>StationWagon</code> or <code>Van</code>, Jackson cannot tell which implementation to use based solely on the static structure of <code>Customer</code>. In these cases, Jackson relies on type information that is part of the JSON. See the <a href="https://github.com/FasterXML/jackson-docs/wiki/JacksonPolymorphicDeserialization">Jackson documentation</a> for the various options Jackson offers to configure type serialization and deserialization. You can configure these options in Spin as described in the <a href="/manual/2.1-ee/reference/spin/json/05-configuring-json/">configuration section</a>.</p>
 
     </div>
@@ -3372,7 +3364,7 @@
 
   
 
-  <script type="text/javascript" src="/manual/2.1-ee/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1-ee/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

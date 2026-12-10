@@ -16,12 +16,12 @@
 
   <title>Bootstrapping | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1-ee/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1-ee/css/docs.a0477a0dd0fc479d343e1a56c04891f34a958a869a1b12d6bd14347ea39c6b64.css" integrity="sha256-oEd6DdD8R500PhpWwEiR80qVioaaGxLWvRQ0fqOca2Q=">
+  <link rel="stylesheet" href="/manual/2.1-ee/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1-ee/reference/forms/embedded-forms/integrate/bootstrapping/" />
 </head>
 <body class="">
@@ -3159,14 +3159,6 @@
     
   <li>
     
-      <a href="/manual/2.1-ee/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1-ee/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3272,7 +3264,7 @@
 <p>In order to create a form, you need to create an instance of <code>CamSDK.Form</code>:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="k">new</span> <span class="nx">CamSDK</span><span class="p">.</span><span class="nx">Form</span><span class="p">({</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// ...
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">});</span>
+</span></span></span><span class="line"><span class="cl"><span class="p">});</span>
 </span></span></code></pre></div>
 <h3 id="providing-a-task-id">Providing a Task Id</h3>
 <p>In case the form is a task form (i.e., the submission of the form should trigger the completing of a task), you need to provide a <code>taskId</code>:</p>
@@ -3280,10 +3272,10 @@
 </span></span><span class="line"><span class="cl">  <span class="nx">client</span><span class="o">:</span> <span class="nx">camClient</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">// the task ID
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">taskId</span><span class="o">:</span> <span class="s1">&#39;someTaskId&#39;</span><span class="p">,</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">taskId</span><span class="o">:</span> <span class="s1">&#39;someTaskId&#39;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">//...
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">});</span>
+</span></span></span><span class="line"><span class="cl"><span class="p">});</span>
 </span></span></code></pre></div>
 <h3 id="providing-a-process-definition-id">Providing a Process Definition Id</h3>
 <p>In case the form is a start form (i.e., the submission of the form should trigger a new process instance to start), you need to provide a <code>processDefinitionId</code>:</p>
@@ -3291,10 +3283,10 @@
 </span></span><span class="line"><span class="cl">  <span class="nx">client</span><span class="o">:</span> <span class="nx">camClient</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">// the process definition ID
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">processDefinitionId</span><span class="o">:</span> <span class="s1">&#39;someProcessDefinitionId&#39;</span><span class="p">,</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">processDefinitionId</span><span class="o">:</span> <span class="s1">&#39;someProcessDefinitionId&#39;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">//...
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="p">});</span>
+</span></span></span><span class="line"><span class="cl"><span class="p">});</span>
 </span></span></code></pre></div>
 <h3 id="loading-a-form-from-a-url">Loading a Form from a URL</h3>
 <p>The Forms SDK can automatically load forms from a URL.
@@ -3307,17 +3299,17 @@ The URL from which the form should be loaded is referenced using the <code>formE
 </span></span><span class="line"><span class="cl">  <span class="nx">client</span><span class="o">:</span> <span class="nx">camClient</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">// URL to the form
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">formUrl</span><span class="o">:</span> <span class="s1">&#39;/url/to/form.html&#39;</span><span class="p">,</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">formUrl</span><span class="o">:</span> <span class="s1">&#39;/url/to/form.html&#39;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">// the task ID
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">taskId</span><span class="o">:</span> <span class="s1">&#39;someTaskId&#39;</span><span class="p">,</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">taskId</span><span class="o">:</span> <span class="s1">&#39;someTaskId&#39;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">// the container to which the form should be appended. Can be a DOM element or a jQuery wrapper
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">containerElement</span><span class="o">:</span> <span class="nx">$</span><span class="p">(</span><span class="s1">&#39;#formContainer&#39;</span><span class="p">),</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">containerElement</span><span class="o">:</span> <span class="nx">$</span><span class="p">(</span><span class="s1">&#39;#formContainer&#39;</span><span class="p">),</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="nx">done</span><span class="o">:</span> <span class="kd">function</span><span class="p">(</span><span class="nx">error</span><span class="p">,</span> <span class="nx">camFormInstance</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="c1">// ..
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">});</span>
 </span></span></code></pre></div>
 <h3 id="using-a-form-existing-in-the-dom">Using a form existing in the DOM</h3>
@@ -3331,14 +3323,14 @@ The URL from which the form should be loaded is referenced using the <code>formE
 </span></span><span class="line"><span class="cl">  <span class="nx">client</span><span class="o">:</span> <span class="nx">camClient</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">// the task ID
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">taskId</span><span class="o">:</span> <span class="s1">&#39;someTaskId&#39;</span><span class="p">,</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">taskId</span><span class="o">:</span> <span class="s1">&#39;someTaskId&#39;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="c1">// the form element. Can be a DOM element or a jQuery wrapper
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">formElement</span><span class="o">:</span> <span class="nx">$</span><span class="p">(</span><span class="s1">&#39;#myForm&#39;</span><span class="p">),</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">formElement</span><span class="o">:</span> <span class="nx">$</span><span class="p">(</span><span class="s1">&#39;#myForm&#39;</span><span class="p">),</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="nx">done</span><span class="o">:</span> <span class="kd">function</span><span class="p">(</span><span class="nx">error</span><span class="p">,</span> <span class="nx">camFormInstance</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="c1">// ..
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">});</span>
 </span></span></code></pre></div>
     </div>
@@ -3391,7 +3383,7 @@ The URL from which the form should be loaded is referenced using the <code>formE
 
   
 
-  <script type="text/javascript" src="/manual/2.1-ee/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1-ee/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

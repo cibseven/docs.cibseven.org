@@ -16,12 +16,12 @@
 
   <title>Configuration | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1-ee/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1-ee/css/docs.a0477a0dd0fc479d343e1a56c04891f34a958a869a1b12d6bd14347ea39c6b64.css" integrity="sha256-oEd6DdD8R500PhpWwEiR80qVioaaGxLWvRQ0fqOca2Q=">
+  <link rel="stylesheet" href="/manual/2.1-ee/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1-ee/webapps/cockpit/extend/configuration/" />
 </head>
 <body class="">
@@ -3159,14 +3159,6 @@
     
   <li>
     
-      <a href="/manual/2.1-ee/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1-ee/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3297,7 +3289,7 @@ and can override the standard styles.</p>
 by changing the <code>app/cockpit/scripts/config.js</code> configuration file as follow:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-js" data-lang="js"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">app</span><span class="o">:</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">app</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nx">name</span><span class="o">:</span> <span class="s1">&#39;Operations&#39;</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">    <span class="nx">vendor</span><span class="o">:</span> <span class="s1">&#39;Company&#39;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">},</span>
@@ -3317,7 +3309,7 @@ directory with the corresponding language code.</p>
 defined via the <code>fallbackLocale</code> property in the configuration file:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="s2">&#34;locales&#34;</span><span class="o">:</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">  <span class="s2">&#34;locales&#34;</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="s2">&#34;availableLocales&#34;</span><span class="o">:</span> <span class="p">[</span><span class="s2">&#34;en&#34;</span><span class="p">,</span> <span class="s2">&#34;de&#34;</span><span class="p">],</span>
 </span></span><span class="line"><span class="cl">    <span class="s2">&#34;fallbackLocale&#34;</span><span class="o">:</span> <span class="s2">&#34;en&#34;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
@@ -3332,7 +3324,7 @@ custom frontend module as described in <a href="/manual/2.1-ee/webapps/cockpit/e
 <p>Add your files to the <code>customScripts</code> property of the <code>app/cockpit/scripts/config.js</code> file:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">customScripts</span><span class="o">:</span> 
+</span></span></span><span class="line"><span class="cl">  <span class="nx">customScripts</span><span class="o">:</span> 
 </span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="s1">&#39;custom-module/module.js&#39;</span><span class="p">]</span>
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></div><p>This includes a <code>custom-module/module.js</code> file. The path is relative to the <code>app/cockpit</code> folder in the CIB seven webapp .war file.</p>
@@ -3342,16 +3334,16 @@ custom frontend module as described in <a href="/manual/2.1-ee/webapps/cockpit/e
 <p>Custom Scripts created for Camunda 7.13 or earlier can be included using the <code>requireJsConfig</code> property to the <code>app/cockpit/scripts/config.js</code>. You can include these custom scripts using the custom <a href="https://requirejs.org/docs/api.html#config">requireJS configuration</a>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-Javascript" data-lang="Javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">requireJsConfig</span><span class="o">:</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">requireJsConfig</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="c1">// names of angular modules defined in your custom script files.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="c1">// will be added to the &#39;cam.cockpit.custom&#39; as dependencies
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nx">ngDeps</span><span class="o">:</span> <span class="p">[</span><span class="s1">&#39;my.custom.module&#39;</span><span class="p">],</span>
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// will be added to the &#39;cam.cockpit.custom&#39; as dependencies
+</span></span></span><span class="line"><span class="cl">    <span class="nx">ngDeps</span><span class="o">:</span> <span class="p">[</span><span class="s1">&#39;my.custom.module&#39;</span><span class="p">],</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// RequireJS modules to load.
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nx">deps</span><span class="o">:</span> <span class="p">[</span><span class="s1">&#39;custom-ng-module&#39;</span><span class="p">],</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nx">deps</span><span class="o">:</span> <span class="p">[</span><span class="s1">&#39;custom-ng-module&#39;</span><span class="p">],</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">    <span class="c1">// RequreJS path definitions
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nx">paths</span><span class="o">:</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nx">paths</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">      <span class="s1">&#39;custom-ng-module&#39;</span><span class="o">:</span> <span class="s1">&#39;../custom-ng-module/script&#39;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
@@ -3367,7 +3359,7 @@ of Cockpit, a <code>bpmnJs</code> property must be added to the <code>app/cockpi
 <p>To add modules, the <code>additionalModules</code> property needs to be specified, where each module is registered with its path. The path is relative to the <code>app/cockpit</code> folder in the .war file of the CIB seven Webapp.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">bpmnJs</span><span class="o">:</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">bpmnJs</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="nx">additionalModules</span><span class="o">:</span> <span class="p">[</span>
 </span></span><span class="line"><span class="cl">      <span class="s1">&#39;my-custom-module/module&#39;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">]</span>
@@ -3381,7 +3373,7 @@ and a path (value) to the JSON file of the moddle extension. The path is relativ
 .war file of the CIB seven Webapp. The suffix <code>.json</code> of the file is added automatically and must not be specified.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-JSON" data-lang="JSON"><span class="line"><span class="cl"><span class="err">export</span> <span class="err">default</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="err">bpmnJs:</span> <span class="err">{</span>
+</span></span></span><span class="line"><span class="cl">  <span class="err">bpmnJs:</span> <span class="err">{</span>
 </span></span><span class="line"><span class="cl">    <span class="err">moddleExtensions:</span> <span class="err">{</span>
 </span></span><span class="line"><span class="cl">      <span class="err">camunda:</span> <span class="err">&#39;my-custom-moddle/camunda&#39;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
@@ -3393,12 +3385,12 @@ and a path (value) to the JSON file of the moddle extension. The path is relativ
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">skipCustomListeners</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">default</span><span class="o">:</span> <span class="kc">true</span><span class="p">,</span> <span class="c1">// default value for skipCustomListeners is true
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nx">hidden</span><span class="o">:</span> <span class="kc">false</span>  <span class="c1">// skipCustomListeners checkbox is not hidden
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="p">},</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nx">hidden</span><span class="o">:</span> <span class="kc">false</span>  <span class="c1">// skipCustomListeners checkbox is not hidden
+</span></span></span><span class="line"><span class="cl">  <span class="p">},</span>
 </span></span><span class="line"><span class="cl">  <span class="nx">skipIoMappings</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="k">default</span><span class="o">:</span> <span class="kc">true</span><span class="p">,</span> <span class="c1">// default value for skipIoMappings is true
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="nx">hidden</span><span class="o">:</span> <span class="kc">false</span>  <span class="c1">// skipIoMappings checkbox is not hidden
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="p">}</span>
+</span></span></span><span class="line"><span class="cl">    <span class="nx">hidden</span><span class="o">:</span> <span class="kc">false</span>  <span class="c1">// skipIoMappings checkbox is not hidden
+</span></span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></div><p>By default (if not configured), the flag value is <code>true</code>. However, you can set the default value of the flag (<code>true | false</code>)
 in the <code>default</code> property in the configuration.</p>
@@ -3430,7 +3422,7 @@ In any case does the toggle button allow to display/remove the statistics on dem
 </span></span><span class="line"><span class="cl">   <span class="nx">historicActivityInstanceMetrics</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">     <span class="nx">adjustablePeriod</span><span class="o">:</span> <span class="kc">true</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">     <span class="c1">//select from the default time period: day, week, month, complete
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>     <span class="nx">period</span><span class="o">:</span> <span class="p">{</span>
+</span></span></span><span class="line"><span class="cl">     <span class="nx">period</span><span class="o">:</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">       <span class="nx">unit</span><span class="o">:</span> <span class="s1">&#39;day&#39;</span>
 </span></span><span class="line"><span class="cl">     <span class="p">}</span>
 </span></span><span class="line"><span class="cl">   <span class="p">}</span>
@@ -3462,7 +3454,7 @@ same-origin, the CSRF mechanisms could interfere with each other. To avoid the n
 can change the name of the CSRF cookie in the <code>config.js</code> file as follows:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="o">=</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">csrfCookieName</span><span class="o">:</span> <span class="s1">&#39;MY-XSRF-TOKEN&#39;</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">csrfCookieName</span><span class="o">:</span> <span class="s1">&#39;MY-XSRF-TOKEN&#39;</span>
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></div><p><strong>Note:</strong> Please make sure to change the CSRF cookie name also on <a href="/manual/2.1-ee/webapps/shared-options/csrf-prevention/#cookie-name">server-side</a>.</p>
 
@@ -3471,7 +3463,7 @@ can change the name of the CSRF cookie in the <code>config.js</code> file as fol
 not want this message to be shown, you can disable it by adjusting the <code>config.js</code> as follows:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="o">=</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">disableWelcomeMessage</span><span class="o">:</span> <span class="kc">true</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">disableWelcomeMessage</span><span class="o">:</span> <span class="kc">true</span>
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></div><p><strong>Note:</strong> This does only affect the Cockpit login page. For other webapps, you need to adjust the corresponding config file as well.</p>
 
@@ -3479,7 +3471,7 @@ not want this message to be shown, you can disable it by adjusting the <code>con
 <p>The default maximum length of a User Operation Log annotation is 4000 characters. Some databases have smaller limits. You can change the maximum allowed input length in the <code>config.js</code> file as follows:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="o">=</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">userOperationLogAnnotationLength</span><span class="o">:</span> <span class="mi">4000</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">userOperationLogAnnotationLength</span><span class="o">:</span> <span class="mi">4000</span>
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></div><p><strong>Note:</strong> This does only affect the Cockpit Operation Log. For the Admin Operation Log, check out the <a href="/manual/2.1-ee/webapps/admin/configuration/#user-operation-log-annotation-length">Admin Configuration</a>.</p>
 
@@ -3487,7 +3479,7 @@ not want this message to be shown, you can disable it by adjusting the <code>con
 <p>You can view a preview of embedded forms and other HTML files in the Cockpit deployment view. If the HTML has embedded <code>&lt;script&gt;</code> tags, they will be executed, which may have unintended side-effects. You can disable this feature if you don&rsquo;t trust your deployed HTML files in the <code>config.js</code> file as follows:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">export</span> <span class="k">default</span> <span class="o">=</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// …
-</span></span></span><span class="line"><span class="cl"><span class="c1"></span>  <span class="nx">previewHtml</span><span class="o">:</span> <span class="kc">false</span>
+</span></span></span><span class="line"><span class="cl">  <span class="nx">previewHtml</span><span class="o">:</span> <span class="kc">false</span>
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></div>
     </div>
@@ -3553,7 +3545,7 @@ not want this message to be shown, you can disable it by adjusting the <code>con
 
   
 
-  <script type="text/javascript" src="/manual/2.1-ee/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1-ee/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 
