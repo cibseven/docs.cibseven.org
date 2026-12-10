@@ -16,12 +16,12 @@
 
   <title>Read a Model | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1/css/docs.4514ad9d3348b03834bdeeb55c9ba0c48ac8456db7fba0ef125ec832d89ed339.css" integrity="sha256-RRStnTNIsDg0ve61XJugxIrIRW23&#43;6DvEl7IMtie0zk=">
+  <link rel="stylesheet" href="/manual/2.1/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1/user-guide/model-api/dmn-model-api/read-a-model/" />
 </head>
 <body class="">
@@ -103,7 +103,7 @@
     <span class="number">2.1</span>
 </div>
 
-
+<br />
 <ul class="site-menu-items">
   
     
@@ -3151,14 +3151,6 @@
     
   <li>
     
-      <a href="/manual/2.1/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3247,41 +3239,41 @@
       <p>If you already created a DMN model and want to process it through the DMN model API, you can import it with the
 following methods:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// read a model from a file</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">File</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">&#34;PATH/TO/MODEL.dmn&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">DmnModelInstance</span><span class="w"> </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dmn</span><span class="p">.</span><span class="na">readModelFromFile</span><span class="p">(</span><span class="n">file</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">File</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">&#34;PATH/TO/MODEL.dmn&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">DmnModelInstance</span><span class="w"> </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dmn</span><span class="p">.</span><span class="na">readModelFromFile</span><span class="p">(</span><span class="n">file</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// read a model from a stream</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">InputStream</span><span class="w"> </span><span class="n">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="p">...</span><span class="o">]</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">DmnModelInstance</span><span class="w"> </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dmn</span><span class="p">.</span><span class="na">readModelFromStream</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// read a model from a stream</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">InputStream</span><span class="w"> </span><span class="n">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="p">...</span><span class="o">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">DmnModelInstance</span><span class="w"> </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dmn</span><span class="p">.</span><span class="na">readModelFromStream</span><span class="p">(</span><span class="n">stream</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div><p>After you imported your model, you can search for elements by their id or by the type of element.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// find element instance by ID</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">DecisionTable</span><span class="w"> </span><span class="n">decisionTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelInstance</span><span class="p">.</span><span class="na">getModelElementById</span><span class="p">(</span><span class="s">&#34;decisionTable1&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">DecisionTable</span><span class="w"> </span><span class="n">decisionTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelInstance</span><span class="p">.</span><span class="na">getModelElementById</span><span class="p">(</span><span class="s">&#34;decisionTable1&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// find all elements of the type DecisionTable</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">ModelElementType</span><span class="w"> </span><span class="n">decisionTableType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelInstance</span><span class="p">.</span><span class="na">getModel</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// find all elements of the type DecisionTable</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">ModelElementType</span><span class="w"> </span><span class="n">decisionTableType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelInstance</span><span class="p">.</span><span class="na">getModel</span><span class="p">()</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">.</span><span class="na">getType</span><span class="p">(</span><span class="n">DecisionTable</span><span class="p">.</span><span class="na">class</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Collection</span><span class="o">&lt;</span><span class="n">ModelElementInstance</span><span class="o">&gt;</span><span class="w"> </span><span class="n">decisionTableInstances</span><span class="w"> </span><span class="o">=</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="n">Collection</span><span class="o">&lt;</span><span class="n">ModelElementInstance</span><span class="o">&gt;</span><span class="w"> </span><span class="n">decisionTableInstances</span><span class="w"> </span><span class="o">=</span><span class="w"> 
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">modelInstance</span><span class="p">.</span><span class="na">getModelElementsByType</span><span class="p">(</span><span class="n">decisionTableType</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div><p>For every element instance you can now read and edit the attribute values. You can do this by either using the provided
 helper methods or the generic XML model API. If you added custom attributes to the DMN elements, you can
 always access them with the generic XML model API.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">DecisionTable</span><span class="w"> </span><span class="n">decisionTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelInstance</span><span class="p">.</span><span class="na">getModelElementById</span><span class="p">(</span><span class="s">&#34;decisionTable1&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// read attributes by helper methods</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">outputLabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getOutputLabel</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Collection</span><span class="o">&lt;</span><span class="n">Input</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getInputs</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// read attributes by helper methods</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">outputLabel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getOutputLabel</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">Collection</span><span class="o">&lt;</span><span class="n">Input</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getInputs</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// edit attributes by helper methods</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">decisionTable</span><span class="p">.</span><span class="na">setOutputLabel</span><span class="p">(</span><span class="s">&#34;new-label&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// edit attributes by helper methods</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">decisionTable</span><span class="p">.</span><span class="na">setOutputLabel</span><span class="p">(</span><span class="s">&#34;new-label&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// read attributes by generic XML model API (with optional namespace)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">custom1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getAttributeValue</span><span class="p">(</span><span class="s">&#34;custom-attribute&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">custom2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getAttributeValueNs</span><span class="p">(</span><span class="s">&#34;custom-attribute-2&#34;</span><span class="p">,</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="c1">// read attributes by generic XML model API (with optional namespace)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">custom1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getAttributeValue</span><span class="p">(</span><span class="s">&#34;custom-attribute&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">custom2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getAttributeValueNs</span><span class="p">(</span><span class="s">&#34;custom-attribute-2&#34;</span><span class="p">,</span><span class="w"> 
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="s">&#34;http://camunda.org/custom&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// edit attributes by generic XML model API (with optional namespace)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">decisionTable</span><span class="p">.</span><span class="na">setAttributeValue</span><span class="p">(</span><span class="s">&#34;custom-attribute&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;new value&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">decisionTable</span><span class="p">.</span><span class="na">setAttributeValueNs</span><span class="p">(</span><span class="s">&#34;custom-attribute&#34;</span><span class="p">,</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="c1">// edit attributes by generic XML model API (with optional namespace)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">decisionTable</span><span class="p">.</span><span class="na">setAttributeValue</span><span class="p">(</span><span class="s">&#34;custom-attribute&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;new value&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">decisionTable</span><span class="p">.</span><span class="na">setAttributeValueNs</span><span class="p">(</span><span class="s">&#34;custom-attribute&#34;</span><span class="p">,</span><span class="w"> 
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="s">&#34;http://camunda.org/custom&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;new value&#34;</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div><p>You can also access the child elements of an element or references to other elements. For example,
 a decision has a required decision which it depends on.
@@ -3337,24 +3329,24 @@ A required decision is represented by a <code>requiredDecision</code> element in
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/definitions&gt;</span>
 </span></span></code></pre></div><p>You can now use the DMN model API to get the input elements of the required decisions.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// read dmn model from file</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">File</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">&#34;PATH/TO/MODEL.dmn&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">DmnModelInstance</span><span class="w"> </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dmn</span><span class="p">.</span><span class="na">readModelFromFile</span><span class="p">(</span><span class="n">file</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">File</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">&#34;PATH/TO/MODEL.dmn&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">DmnModelInstance</span><span class="w"> </span><span class="n">modelInstance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dmn</span><span class="p">.</span><span class="na">readModelFromFile</span><span class="p">(</span><span class="n">file</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// find the main decision by ID</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Decision</span><span class="w"> </span><span class="n">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelInstance</span><span class="p">.</span><span class="na">getModelElementById</span><span class="p">(</span><span class="s">&#34;dish-decision&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// find the main decision by ID</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">Decision</span><span class="w"> </span><span class="n">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelInstance</span><span class="p">.</span><span class="na">getModelElementById</span><span class="p">(</span><span class="s">&#34;dish-decision&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// get the information requirements</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Collection</span><span class="o">&lt;</span><span class="n">InformationRequirement</span><span class="o">&gt;</span><span class="w"> </span><span class="n">informationRequirements</span><span class="w"> </span><span class="o">=</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// get the information requirements</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">Collection</span><span class="o">&lt;</span><span class="n">InformationRequirement</span><span class="o">&gt;</span><span class="w"> </span><span class="n">informationRequirements</span><span class="w"> </span><span class="o">=</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">decision</span><span class="p">.</span><span class="na">getInformationRequirements</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// get the input of the required decisions</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">InformationRequirement</span><span class="w"> </span><span class="n">informationRequirement</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">informationRequirements</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// get the input of the required decisions</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">InformationRequirement</span><span class="w"> </span><span class="n">informationRequirement</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">informationRequirements</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">Decision</span><span class="w"> </span><span class="n">requiredDecision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">informationRequirement</span><span class="p">.</span><span class="na">getRequiredDecision</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">DecisionTable</span><span class="w"> </span><span class="n">decisionTable</span><span class="w"> </span><span class="o">=</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">requiredDecision</span><span class="p">.</span><span class="na">getUniqueChildElementByType</span><span class="p">(</span><span class="n">DecisionTable</span><span class="p">.</span><span class="na">class</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">Collection</span><span class="o">&lt;</span><span class="n">Input</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decisionTable</span><span class="p">.</span><span class="na">getInputs</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">...</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div>
     </div>
   </div>
@@ -3394,7 +3386,7 @@ A required decision is represented by a <code>requiredDecision</code> element in
 
   
 
-  <script type="text/javascript" src="/manual/2.1/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

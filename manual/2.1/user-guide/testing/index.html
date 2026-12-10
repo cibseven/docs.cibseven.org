@@ -16,12 +16,12 @@
 
   <title>Testing | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1/css/docs.4514ad9d3348b03834bdeeb55c9ba0c48ac8456db7fba0ef125ec832d89ed339.css" integrity="sha256-RRStnTNIsDg0ve61XJugxIrIRW23&#43;6DvEl7IMtie0zk=">
+  <link rel="stylesheet" href="/manual/2.1/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1/user-guide/testing/" />
 </head>
 <body class="">
@@ -103,7 +103,7 @@
     <span class="number">2.1</span>
 </div>
 
-
+<br />
 <ul class="site-menu-items">
   
     
@@ -3151,14 +3151,6 @@
     
   <li>
     
-      <a href="/manual/2.1/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3264,7 +3256,7 @@ This section explains how to write unit tests and integration tests with CIB sev
 </span></span></code></pre></div><p>The following code snippets show examples of how to use the extension.</p>
 <p>Use the <code>@ExtendWith</code> annotation to inject a process engine into a provided field automatically.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@ExtendWith</span><span class="p">(</span><span class="n">ProcessEngineExtension</span><span class="p">.</span><span class="na">class</span><span class="p">)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyBusinessProcessTest</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyBusinessProcessTest</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="c1">// provide a field where the process engine gets injected</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">ProcessEngine</span><span class="w"> </span><span class="n">processEngine</span><span class="p">;</span><span class="w">
@@ -3283,7 +3275,7 @@ This section explains how to write unit tests and integration tests with CIB sev
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">runtimeService</span><span class="p">.</span><span class="na">createProcessInstanceQuery</span><span class="p">().</span><span class="na">count</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">0</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>Use the <code>@RegisterExtension</code> to create a referenceable ProcessEngineExtension object which gives you access to more configuration options.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyBusinessProcessTest</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
@@ -3306,7 +3298,7 @@ This section explains how to write unit tests and integration tests with CIB sev
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">runtimeService</span><span class="p">.</span><span class="na">createProcessInstanceQuery</span><span class="p">().</span><span class="na">count</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">0</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>If you don&rsquo;t want to create a configuration file, you can configure a process engine programmatically.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyBusinessProcessTest</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
@@ -3321,7 +3313,7 @@ This section explains how to write unit tests and integration tests with CIB sev
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="p">.</span><span class="na">useProcessEngine</span><span class="p">(</span><span class="n">myProcessEngine</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="p">.</span><span class="na">build</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div>
 <h3 id="junit-4">JUnit 4</h3>
 <p>Using the JUnit 4 style of writing unit tests, the <a href="/javadoc/cibseven/2.1/org/cibseven/bpm/engine/test/ProcessEngineRule.html">ProcessEngineRule</a>
@@ -3346,7 +3338,7 @@ This section explains how to write unit tests and integration tests with CIB sev
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">taskService</span><span class="p">.</span><span class="na">complete</span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">getId</span><span class="p">());</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">assertThat</span><span class="p">(</span><span class="n">runtimeService</span><span class="p">.</span><span class="na">createProcessInstanceQuery</span><span class="p">().</span><span class="na">count</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">0</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div>
 <div class="note bg-info docs-info">
   <h3></h3>
@@ -3370,7 +3362,7 @@ This section explains how to write unit tests and integration tests with CIB sev
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">taskService</span><span class="p">.</span><span class="na">complete</span><span class="p">(</span><span class="n">task</span><span class="p">.</span><span class="na">getId</span><span class="p">());</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">assertThat</span><span class="p">(</span><span class="n">runtimeService</span><span class="p">.</span><span class="na">createProcessInstanceQuery</span><span class="p">().</span><span class="na">count</span><span class="p">()).</span><span class="na">isEqualTo</span><span class="p">(</span><span class="n">0</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div>
 <h3 id="deploy-test-resources">Deploy Test Resources</h3>
 <p>You can annotate test classes and methods with <a href="/javadoc/cibseven/2.1/org/cibseven/bpm/engine/test/Deployment.html">@Deployment</a>
@@ -3405,7 +3397,7 @@ more details.</p>
 </span></span></span><span class="line"><span class="cl"><span class="w">      
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">assertEquals</span><span class="p">(</span><span class="s">&#34;value&#34;</span><span class="p">,</span><span class="w"> </span><span class="n">variable</span><span class="p">.</span><span class="na">getValue</span><span class="p">());</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>The annotation is supported for <a href="#junit-3">JUnit 3</a> and <a href="#junit-4">JUnit 4</a> style of testing. Note that a skipped test is marked as passed for JUnit 3 style tests since JUnit 3 doesn&rsquo;t support skipping of tests.</p>
 
 <h3 id="debug-unit-tests">Debug Unit Tests</h3>
@@ -3468,7 +3460,7 @@ more details.</p>
 <h2 id="cib-seven-assertions">CIB seven Assertions</h2>
 <p>Additional to normal JUnit assertions, <a href="https://github.com/cibseven/cibseven/tree/v2.1.0/test-utils/assert">CIB seven Assert</a> adds a fluent API for asserting typical scenarios in a process integrating with <a href="https://joel-costigliola.github.io/assertj/">AssertJ</a>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">assertThat</span><span class="p">(</span><span class="n">processInstance</span><span class="p">).</span><span class="na">isWaitingAt</span><span class="p">(</span><span class="s">&#34;UserTask_InformCustomer&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">assertThat</span><span class="p">(</span><span class="n">task</span><span class="p">()).</span><span class="na">hasCandidateGroup</span><span class="p">(</span><span class="s">&#34;Sales&#34;</span><span class="p">).</span><span class="na">isNotAssigned</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">assertThat</span><span class="p">(</span><span class="n">task</span><span class="p">()).</span><span class="na">hasCandidateGroup</span><span class="p">(</span><span class="s">&#34;Sales&#34;</span><span class="p">).</span><span class="na">isNotAssigned</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div><p>You can find a more extensive guide with examples under <a href="/manual/2.1/user-guide/testing/assert-examples/">Assert Examples</a>.</p>
 <p>To use CIB seven Assert, add the following dependency to your <code>pom.xml</code>:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;dependency&gt;</span>
@@ -3533,7 +3525,7 @@ If you&rsquo;re interested in contributing, whether by migrating existing projec
 <h3 id="camunda-scenario-tests">Camunda Scenario Tests</h3>
 <p><a href="https://github.com/camunda/camunda-bpm-assert-scenario/">Camunda-bpm-assert-scenario</a> enables you to write more robust test suites. The idea is, that you only have to adapt your tests if your process models changes in a way that affects the tested behavior. It concentrates much less on the concrete path through a given process model, but on the external effects the path through the model has.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@Test</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">testHappyPath</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">testHappyPath</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="c1">// &#34;given&#34; part of the test</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">when</span><span class="p">(</span><span class="n">process</span><span class="p">.</span><span class="na">waitsAtUserTask</span><span class="p">(</span><span class="s">&#34;CompleteWork&#34;</span><span class="p">)).</span><span class="na">thenReturn</span><span class="p">(</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">(</span><span class="n">task</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">task</span><span class="p">.</span><span class="na">complete</span><span class="p">()</span><span class="w">
@@ -3542,7 +3534,7 @@ If you&rsquo;re interested in contributing, whether by migrating existing projec
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">run</span><span class="p">(</span><span class="n">process</span><span class="p">).</span><span class="na">startByKey</span><span class="p">(</span><span class="s">&#34;ReadmeProcess&#34;</span><span class="p">).</span><span class="na">execute</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="c1">// &#34;then&#34; part of the test</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">verify</span><span class="p">(</span><span class="n">process</span><span class="p">).</span><span class="na">hasFinished</span><span class="p">(</span><span class="s">&#34;WorkFinished&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>The Camunda Scenario Tests extension is available within the <a href="https://github.com/camunda/camunda-bpm-assert-scenario/">Camunda-bpm-assert-scenario</a> repository.
 If you find this extension useful and are interested in migrating or contributing it to <a href="https://github.com/cibseven-community-hub/">CIB seven Community Hub</a>, feel free to contact us: <a href="https://github.com/orgs/cibseven-community-hub/discussions">GitHub Discussions</a>, <a href="https://cibseven.org/en/contact/">Contact Form</a>, <a href="mailto:community@cibseven.org">Email</a>.</p>
 
@@ -3663,7 +3655,7 @@ and chained before <code>ProcessEngineRule</code>.</p>
 
   
 
-  <script type="text/javascript" src="/manual/2.1/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

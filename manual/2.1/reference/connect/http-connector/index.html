@@ -16,12 +16,12 @@
 
   <title>HTTP Connector | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1/css/docs.4514ad9d3348b03834bdeeb55c9ba0c48ac8456db7fba0ef125ec832d89ed339.css" integrity="sha256-RRStnTNIsDg0ve61XJugxIrIRW23&#43;6DvEl7IMtie0zk=">
+  <link rel="stylesheet" href="/manual/2.1/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1/reference/connect/http-connector/" />
 </head>
 <body class="">
@@ -103,7 +103,7 @@
     <span class="number">2.1</span>
 </div>
 
-
+<br />
 <ul class="site-menu-items">
   
     
@@ -3151,14 +3151,6 @@
     
   <li>
     
-      <a href="/manual/2.1/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3260,14 +3252,14 @@ instance by its connector ID, which is <code>http-connector</code>.</p>
 a new connector configurator.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nn">org.cibseven.connect.example</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.hc.client5.http.impl.classic.CloseableHttpClient</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.hc.client5.http.impl.classic.HttpClients</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kn">import</span><span class="w"> </span><span class="nn">org.cibseven.connect.httpclient.HttpConnector</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kn">import</span><span class="w"> </span><span class="nn">org.cibseven.connect.httpclient.impl.AbstractHttpConnector</span><span class="p">;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kn">import</span><span class="w"> </span><span class="nn">org.cibseven.connect.spi.ConnectorConfigurator</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.hc.client5.http.impl.classic.CloseableHttpClient</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.hc.client5.http.impl.classic.HttpClients</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.cibseven.connect.httpclient.HttpConnector</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.cibseven.connect.httpclient.impl.AbstractHttpConnector</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.cibseven.connect.spi.ConnectorConfigurator</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">HttpConnectorConfigurator</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">ConnectorConfigurator</span><span class="o">&lt;</span><span class="n">HttpConnector</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">HttpConnectorConfigurator</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">ConnectorConfigurator</span><span class="o">&lt;</span><span class="n">HttpConnector</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">Class</span><span class="o">&lt;</span><span class="n">HttpConnector</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">getConnectorClass</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">HttpConnector</span><span class="p">.</span><span class="na">class</span><span class="p">;</span><span class="w">
@@ -3285,7 +3277,7 @@ a new connector configurator.</p>
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">((</span><span class="n">AbstractHttpConnector</span><span class="p">)</span><span class="w"> </span><span class="n">connector</span><span class="p">).</span><span class="na">setHttpClient</span><span class="p">(</span><span class="n">client</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></div><p>To enable auto detection of your new configurator please add a file called
 <code>org.cibseven.connect.spi.ConnectorConfigurator</code> to your
 <code>resources/META-INF/services</code> directory with class name as content. For more
@@ -3364,15 +3356,15 @@ available:</p>
 </table>
 <p>This can be used as follows:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">HttpRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">http</span><span class="p">.</span><span class="na">createRequest</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">request</span><span class="p">.</span><span class="na">setRequestParameter</span><span class="p">(</span><span class="s">&#34;method&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;GET&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">request</span><span class="p">.</span><span class="na">setRequestParameter</span><span class="p">(</span><span class="s">&#34;url&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;http://camunda.org&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">request</span><span class="p">.</span><span class="na">setRequestParameter</span><span class="p">(</span><span class="s">&#34;payload&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;hello world!&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">request</span><span class="p">.</span><span class="na">setRequestParameter</span><span class="p">(</span><span class="s">&#34;method&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;GET&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">request</span><span class="p">.</span><span class="na">setRequestParameter</span><span class="p">(</span><span class="s">&#34;url&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;http://camunda.org&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">request</span><span class="p">.</span><span class="na">setRequestParameter</span><span class="p">(</span><span class="s">&#34;payload&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;hello world!&#34;</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="response">Response</h2>
 <p>A response contains the status code, response headers and body.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">Integer</span><span class="w"> </span><span class="n">statusCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="na">getStatusCode</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">contentTypeHeader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="na">getHeader</span><span class="p">(</span><span class="s">&#34;Content-Type&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="na">getResponse</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">contentTypeHeader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="na">getHeader</span><span class="p">(</span><span class="s">&#34;Content-Type&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="na">getResponse</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div><p>After the response was processed it should be closed.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">response</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w">
 </span></span></span></code></pre></div>
@@ -3400,8 +3392,8 @@ are available:</p>
 </table>
 <p>This can be used as follows:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">response</span><span class="p">.</span><span class="na">getResponseParameter</span><span class="p">(</span><span class="s">&#34;statusCode&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">response</span><span class="p">.</span><span class="na">getResponseParameter</span><span class="p">(</span><span class="s">&#34;headers&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">response</span><span class="p">.</span><span class="na">getResponseParameter</span><span class="p">(</span><span class="s">&#34;response&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">response</span><span class="p">.</span><span class="na">getResponseParameter</span><span class="p">(</span><span class="s">&#34;headers&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">response</span><span class="p">.</span><span class="na">getResponseParameter</span><span class="p">(</span><span class="s">&#34;response&#34;</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div>
     </div>
   </div>
@@ -3463,7 +3455,7 @@ are available:</p>
 
   
 
-  <script type="text/javascript" src="/manual/2.1/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

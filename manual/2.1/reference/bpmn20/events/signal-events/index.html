@@ -16,12 +16,12 @@
 
   <title>Signal Events | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1/css/docs.4514ad9d3348b03834bdeeb55c9ba0c48ac8456db7fba0ef125ec832d89ed339.css" integrity="sha256-RRStnTNIsDg0ve61XJugxIrIRW23&#43;6DvEl7IMtie0zk=">
+  <link rel="stylesheet" href="/manual/2.1/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1/reference/bpmn20/events/signal-events/" />
 </head>
 <body class="">
@@ -103,7 +103,7 @@
     <span class="number">2.1</span>
 </div>
 
-
+<br />
 <ul class="site-menu-items">
   
     
@@ -3151,14 +3151,6 @@
     
   <li>
     
-      <a href="/manual/2.1/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3282,20 +3274,20 @@
 <h3 id="triggering-throwing-signals">Triggering (Throwing) Signals</h3>
 <p>A signal can either be thrown by a process instance using a BPMN construct or programmatically using Java API. The <code>RuntimeService</code> provides a fluent API to throw a signal programmatically:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// broadcast signal</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">runtimeService</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">runtimeService</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">.</span><span class="na">createSignalEvent</span><span class="p">(</span><span class="s">&#34;signalName&#34;</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">.</span><span class="na">setVariables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">.</span><span class="na">send</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// deliver a signal to a single execution</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">runtimeService</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// deliver a signal to a single execution</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">runtimeService</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">.</span><span class="na">createSignalEvent</span><span class="p">(</span><span class="s">&#34;signalName&#34;</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">.</span><span class="na">executionId</span><span class="p">(</span><span class="n">executionId</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">.</span><span class="na">setVariables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">.</span><span class="na">send</span><span class="p">();</span><span class="w">  
 </span></span></span></code></pre></div><p>Additionally, you can use one of the following methods offered by the <code>RuntimeService</code>:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="n">RuntimeService</span><span class="p">.</span><span class="na">signalEventReceived</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">signalName</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">RuntimeService</span><span class="p">.</span><span class="na">signalEventReceived</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">signalName</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">executionId</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">RuntimeService</span><span class="p">.</span><span class="na">signalEventReceived</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">signalName</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">executionId</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div><p>If an execution id is specified then the signal is only delivered to the specific execution. Otherwise, the signal is thrown globally to all subscribed handlers (broadcast semantics).</p>
 <p>Note: The signal event does not perform any kind of correlation to a specific process instance. On the contrary, it is broadcast to all process instances. If you need to exclusively deliver a signal to a specific process instance, do not use the throwing signal event. Instead, perform the correlation manually using the appropriate query mechanisms and deliver the signal to a specific execution programmatically.</p>
 
@@ -3320,7 +3312,7 @@
 </ul>
 <p>A process instance of a process definition with one or more signal start events will be started, when a signal with the proper name is thrown. The signal can either be thrown by a process instance (i.e., on intermediate throwing signal event or signal end event) or using the following methods on the RuntimeService:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">signalEventReceived</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">signalName</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="kt">void</span><span class="w"> </span><span class="nf">signalEventReceived</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">signalName</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">processVariables</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kt">void</span><span class="w"> </span><span class="nf">signalEventReceived</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">signalName</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">processVariables</span><span class="p">);</span><span class="w">
 </span></span></span></code></pre></div><p>Note: A thrown signal can start multiple process instances when multiple process definitions have a signal start event with the same signal name.</p>
 <p>The XML representation of a signal start event is the normal start event declaration with a signalEventDefinition child-element:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;startEvent</span> <span class="na">id=</span><span class="s">&#34;signalStart&#34;</span> <span class="nt">&gt;</span>
@@ -3533,7 +3525,7 @@
 
   
 
-  <script type="text/javascript" src="/manual/2.1/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

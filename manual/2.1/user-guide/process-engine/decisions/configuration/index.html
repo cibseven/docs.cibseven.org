@@ -16,12 +16,12 @@
 
   <title>Configure the DMN engine | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1/css/docs.4514ad9d3348b03834bdeeb55c9ba0c48ac8456db7fba0ef125ec832d89ed339.css" integrity="sha256-RRStnTNIsDg0ve61XJugxIrIRW23&#43;6DvEl7IMtie0zk=">
+  <link rel="stylesheet" href="/manual/2.1/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1/user-guide/process-engine/decisions/configuration/" />
 </head>
 <body class="">
@@ -103,7 +103,7 @@
     <span class="number">2.1</span>
 </div>
 
-
+<br />
 <ul class="site-menu-items">
   
     
@@ -3151,14 +3151,6 @@
     
   <li>
     
-      <a href="/manual/2.1/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3255,21 +3247,21 @@
 <h2 id="configure-the-dmn-engine-using-java-api">Configure the DMN Engine using Java API</h2>
 <p>First, you need to create a <a href="/manual/2.1/user-guide/process-engine/process-engine-bootstrapping/#bootstrap-a-process-engine-using-the-java-api">ProcessEngineConfiguration</a> object for the process engine and a <code>DmnEngineConfiguration</code> object for the DMN engine. Now you can configure the DMN engine using the <code>DmnEngineConfiguration</code> object. When you are done, set the object on the <code>ProcessEngineConfiguration</code> and call <code>buildProcessEngine()</code> to create the process engine.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// create the process engine configuration</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">ProcessEngineConfigurationImpl</span><span class="w"> </span><span class="n">processEngineConfiguration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="c1">// ...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">ProcessEngineConfigurationImpl</span><span class="w"> </span><span class="n">processEngineConfiguration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="c1">// ...</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// create the DMN engine configuration    </span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">DefaultDmnEngineConfiguration</span><span class="w"> </span><span class="n">dmnEngineConfiguration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">DefaultDmnEngineConfiguration</span><span class="p">)</span><span class="w"> 
+</span></span></span><span class="line"><span class="cl"><span class="c1">// create the DMN engine configuration    </span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">DefaultDmnEngineConfiguration</span><span class="w"> </span><span class="n">dmnEngineConfiguration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">DefaultDmnEngineConfiguration</span><span class="p">)</span><span class="w"> 
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="n">DmnEngineConfiguration</span><span class="p">.</span><span class="na">createDefaultDmnEngineConfiguration</span><span class="p">();</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// configure the DMN engine ...</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// e.g. set the default expression language for input expressions to `groovy`</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">dmnEngineConfiguration</span><span class="p">.</span><span class="na">setDefaultInputExpressionExpressionLanguage</span><span class="p">(</span><span class="s">&#34;groovy&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// configure the DMN engine ...</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// e.g. set the default expression language for input expressions to `groovy`</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">dmnEngineConfiguration</span><span class="p">.</span><span class="na">setDefaultInputExpressionExpressionLanguage</span><span class="p">(</span><span class="s">&#34;groovy&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// set the DMN engine configuration on the process engine configuration</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">processEngineConfiguration</span><span class="p">.</span><span class="na">setDmnEngineConfiguration</span><span class="p">(</span><span class="n">dmnEngineConfiguration</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// set the DMN engine configuration on the process engine configuration</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">processEngineConfiguration</span><span class="p">.</span><span class="na">setDmnEngineConfiguration</span><span class="p">(</span><span class="n">dmnEngineConfiguration</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// build the process engine which includes the DMN engine</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">processEngineConfiguration</span><span class="p">.</span><span class="na">buildProcessEngine</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="c1">// build the process engine which includes the DMN engine</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">processEngineConfiguration</span><span class="p">.</span><span class="na">buildProcessEngine</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="configure-the-dmn-engine-using-spring-xml">Configure the DMN Engine using Spring XML</h2>
 <p>Follow the <a href="/manual/2.1/user-guide/process-engine/process-engine-bootstrapping/#configure-process-engine-using-spring-xml">instructions</a> to create a base <code>camunda.cfg.xml</code> XML configuration for the process engine.</p>
@@ -3337,7 +3329,7 @@
 
   
 
-  <script type="text/javascript" src="/manual/2.1/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

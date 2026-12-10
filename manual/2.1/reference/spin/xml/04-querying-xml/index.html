@@ -16,12 +16,12 @@
 
   <title>Querying XML | docs.cibseven.org</title>
 
-  <meta name="generator" content="Hugo 0.136.4">
+  <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/2.1/img/favicon.ico" type="image/x-icon" />
 
   
 
-  <link rel="stylesheet" href="/manual/2.1/css/docs.4514ad9d3348b03834bdeeb55c9ba0c48ac8456db7fba0ef125ec832d89ed339.css" integrity="sha256-RRStnTNIsDg0ve61XJugxIrIRW23&#43;6DvEl7IMtie0zk=">
+  <link rel="stylesheet" href="/manual/2.1/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
   <link rel="canonical" href="https://docs.cibseven.org/manual/2.1/reference/spin/xml/04-querying-xml/" />
 </head>
 <body class="">
@@ -103,7 +103,7 @@
     <span class="number">2.1</span>
 </div>
 
-
+<br />
 <ul class="site-menu-items">
   
     
@@ -3151,14 +3151,6 @@
     
   <li>
     
-      <a href="/manual/2.1/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.1/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -3249,51 +3241,51 @@
 <h2 id="querying-an-element">Querying an Element</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SpinXmlTreeElement</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/child&#34;</span><span class="p">).</span><span class="na">element</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">SpinXmlTreeElement</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/child&#34;</span><span class="p">).</span><span class="na">element</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="querying-an-element-list">Querying an Element List</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SpinList</span><span class="o">&lt;</span><span class="n">SpinXmlTreeElement</span><span class="o">&gt;</span><span class="w"> </span><span class="n">childs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/child/a&#34;</span><span class="p">).</span><span class="na">elementList</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">SpinList</span><span class="o">&lt;</span><span class="n">SpinXmlTreeElement</span><span class="o">&gt;</span><span class="w"> </span><span class="n">childs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/child/a&#34;</span><span class="p">).</span><span class="na">elementList</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="querying-an-attribute">Querying an Attribute</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SpinXmlTreeAttribute</span><span class="w"> </span><span class="n">attribute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/child/@id&#34;</span><span class="p">).</span><span class="na">attribute</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">SpinXmlTreeAttribute</span><span class="w"> </span><span class="n">attribute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/child/@id&#34;</span><span class="p">).</span><span class="na">attribute</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="querying-an-attribute-list">Querying an Attribute List</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SpinList</span><span class="o">&lt;</span><span class="n">SpinXmlTreeAttribute</span><span class="o">&gt;</span><span class="w"> </span><span class="n">attributes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/child/a/@id&#34;</span><span class="p">).</span><span class="na">attributeList</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">SpinList</span><span class="o">&lt;</span><span class="n">SpinXmlTreeAttribute</span><span class="o">&gt;</span><span class="w"> </span><span class="n">attributes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/child/a/@id&#34;</span><span class="p">).</span><span class="na">attributeList</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="querying-a-string">Querying a String</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;string(/root/child/@id)&#34;</span><span class="p">).</span><span class="na">string</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;string(/root/child/@id)&#34;</span><span class="p">).</span><span class="na">string</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="querying-a-number">Querying a Number</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Double</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;count(/root/child/a)&#34;</span><span class="p">).</span><span class="na">number</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">Double</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;count(/root/child/a)&#34;</span><span class="p">).</span><span class="na">number</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="querying-a-boolean">Querying a Boolean</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root&gt;&lt;child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;a id=\&#34;b\&#34;/&gt;&lt;/child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Boolean</span><span class="w"> </span><span class="n">exists</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;boolean(/root/child)&#34;</span><span class="p">).</span><span class="na">bool</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">Boolean</span><span class="w"> </span><span class="n">exists</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;boolean(/root/child)&#34;</span><span class="p">).</span><span class="na">bool</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h2 id="querying-with-namespaces">Querying with Namespaces</h2>
 <p>To use namespaces in spin with XML, you can choose one of the following methods or combine both of them.</p>
@@ -3301,22 +3293,22 @@
 <h3 id="1-using-a-single-prefix---uri-pair">1. Using a Single Prefix - URI Pair</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root xmlns:t=\&#34;http://camunda.org\&#34;&gt;&lt;t:child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;/t:child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root xmlns:t=\&#34;http://camunda.org\&#34;&gt;&lt;t:child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;/t:child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SpinXmlTreeElement</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/t:child&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">SpinXmlTreeElement</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/t:child&#34;</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                                   </span><span class="p">.</span><span class="na">ns</span><span class="p">(</span><span class="s">&#34;t&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;http://camunda.org&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                                   </span><span class="p">.</span><span class="na">element</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
 <h3 id="2-using-a-map-of-prefix---uri-pairs">2. Using a Map of Prefix - URI Pairs</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import static</span><span class="w"> </span><span class="nn">org.cibseven.spin.Spin.XML</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root xmlns:t=\&#34;http://camunda.org\&#34;&gt;&lt;t:child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;/t:child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">String</span><span class="w"> </span><span class="n">xml</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#34;&lt;root xmlns:t=\&#34;http://camunda.org\&#34;&gt;&lt;t:child id=\&#34;child\&#34;&gt;&lt;a id=\&#34;a\&#34;/&gt;&lt;/t:child&gt;&lt;/root&gt;&#34;</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">namespaceMap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashMap</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="p">();</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">namespaceMap</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&#34;t&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;http://camunda.org&#34;</span><span class="p">);</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">namespaceMap</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&#34;s&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;http://camunda.com&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">namespaceMap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashMap</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="p">();</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">namespaceMap</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&#34;t&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;http://camunda.org&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">namespaceMap</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">&#34;s&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;http://camunda.com&#34;</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">SpinXmlTreeElement</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/t:child&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="n">SpinXmlTreeElement</span><span class="w"> </span><span class="n">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XML</span><span class="p">(</span><span class="n">xml</span><span class="p">).</span><span class="na">xPath</span><span class="p">(</span><span class="s">&#34;/root/t:child&#34;</span><span class="p">)</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                                   </span><span class="p">.</span><span class="na">ns</span><span class="p">(</span><span class="n">namespaceMap</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">                                   </span><span class="p">.</span><span class="na">element</span><span class="p">();</span><span class="w">
 </span></span></span></code></pre></div>
@@ -3382,7 +3374,7 @@ to use <code>XML(xml).xPath(&quot;/DEFAULT:root&quot;)</code> to fetch the corre
 
   
 
-  <script type="text/javascript" src="/manual/2.1/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.1/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 
