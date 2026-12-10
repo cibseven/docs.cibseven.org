@@ -3613,14 +3613,6 @@
     
   <li>
     
-      <a href="/manual/2.2-ee/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.2-ee/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -4355,7 +4347,7 @@
 <li><strong>Security</strong> Task filter JUEL expressions are now restricted to a safe whitelist, enabled by default</li>
 <li><strong>Security</strong> The initial setup that creates the first administrator is now only offered on an unconfigured engine</li>
 <li><strong>Security</strong> Process names and warning messages are now rendered as text instead of HTML, closing a stored cross-site scripting (XSS) issue</li>
-<li><strong>Security</strong> 10 CVEs (1 Critical, 6 High, 3 Medium) and Camunda Security Notice 157 resolved: <code>CVE-2026-77226</code> and Notice 157 by the setup and task filter fixes below, the others by the <code>jackson</code> (<code>jackson-core</code>, <code>jackson-databind</code>), <code>freemarker</code>, and <code>zlib</code> updates</li>
+<li><strong>Security</strong> 10 CVEs (1 Critical, 7 High, 2 Medium) and Camunda Security Notice 157 resolved: <code>CVE-2026-77226</code> and Notice 157 by the setup and task filter fixes below, the others by the <code>jackson</code> (<code>jackson-core</code>, <code>jackson-databind</code>), <code>freemarker</code>, and <code>zlib</code> updates</li>
 <li><strong>LDAP</strong> Fixed <code>LdapUserProvider</code> leaking LDAP connections, which could exhaust container memory</li>
 <li><strong><a href="/manual/2.2-ee/webapps/cockpit/tasks-dashboard/#search-tasks">Human Task Search</a></strong> <em>(EE exclusive)</em> Fixed the search showing only the number of hits but no result list</li>
 <li><strong><a href="/manual/2.2-ee/webapps/cockpit/bpmn/dashboard/#process-instance-search">Process Instance Search</a></strong> <em>(EE exclusive)</em> The &ldquo;With incidents&rdquo; criterion in the history search now only matches instances with a currently open incident</li>
@@ -4425,6 +4417,7 @@
 <ul>
 <li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-68497">CVE-2026-68497</a></strong> - An unauthenticated attacker can send a request of a few megabytes with an oversized <code>Duration</code> value (e.g. <code>P</code> followed by several million digits and <code>Y</code>) to force tens of seconds to several minutes of single-threaded CPU work per request, so a handful of concurrent requests can saturate the server. Affects <code>com.fasterxml.jackson.core:jackson-databind</code>. - CVSS 7.5.</li>
 <li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-77226">CVE-2026-77226</a></strong> - Incorrect authorization in the first-run setup (<a href="https://docs.camunda.org/security/notices/#notice-171">Camunda Security Notice 171</a>): on an engine that was already administered but had an empty or missing <code>camunda-admin</code> group, an unauthenticated attacker could create a new administrator account, leading to account takeover. Affects the Admin web application and the engine REST setup endpoint. - CVSS 8.1.</li>
+<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85091">CVE-2026-85091</a></strong> - Heap buffer overflow in <code>gz_vacate()</code> when processing non-blocking <code>gzwrite()</code> operations with stale external buffer pointers (zlib <code>1.3.1.2</code> through <code>1.3.2</code>). Affects <code>zlib</code>.</li>
 <li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89407">CVE-2026-89407</a></strong> - Attacker-supplied JSON deserialized into a numeric type (<code>BigDecimal</code>, <code>BigInteger</code>, <code>Double</code>, <code>Float</code>) reaches a vulnerable number-parsing method through jackson-databind&rsquo;s default String-to-number coercion. Affects <code>com.fasterxml.jackson.core:jackson-core</code>. - CVSS 7.5.</li>
 <li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89425">CVE-2026-89425</a></strong> - <code>UTF8DataInputJsonParser._reportInvalidToken()</code> builds the offending-token text for its error message in a loop with no upper bound. Affects <code>com.fasterxml.jackson.core:jackson-core</code>. - CVSS 7.5.</li>
 <li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-91776">CVE-2026-91776</a></strong> - <code>TypeDeserializerBase._findDeserializer()</code> caches resolved deserializers under the raw, attacker-supplied type ID. Affects <code>com.fasterxml.jackson.core:jackson-databind</code>. - CVSS 7.5.</li>
@@ -4435,7 +4428,6 @@
 <ul>
 <li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19032">CVE-2026-19032</a></strong> - The deserializer for <code>java.nio.file.Path</code> resolves an attacker-supplied URI without restricting the URI scheme. Affects <code>com.fasterxml.jackson.core:jackson-databind</code>. - CVSS 5.3.</li>
 <li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-83557">CVE-2026-83557</a></strong> - Attacker-controlled input can instantiate objects, e.g. a <code>java.io.File</code> for an arbitrary path, which becomes path-traversal-adjacent if the application then calls path-sensitive methods on the value. Affects <code>com.fasterxml.jackson.core:jackson-databind</code>. - CVSS 5.6.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-85091">CVE-2026-85091</a></strong> - Heap buffer overflow in <code>gz_vacate()</code> when processing non-blocking <code>gzwrite()</code> operations with stale external buffer pointers (zlib <code>1.3.1.2</code> through <code>1.3.2</code>). Affects <code>zlib</code>.</li>
 <li><strong><a href="https://docs.camunda.org/security/notices/#notice-157">Camunda Security Notice 157</a></strong> - Authenticated users could inject JUEL expressions into task queries (stored filters or ad-hoc queries) that the engine evaluated, allowing remote code execution and privilege escalation. Task filter expressions are now restricted to a <a href="/manual/2.2-ee/user-guide/process-engine/securing-custom-code/#task-filter-expression-whitelist">whitelist</a>. Affects the process engine.</li>
 </ul>
 
@@ -4502,7 +4494,7 @@
 
   
 
-  <script type="text/javascript" src="/manual/2.2-ee/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.2-ee/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 

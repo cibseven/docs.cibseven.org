@@ -3613,14 +3613,6 @@
     
   <li>
     
-      <a href="/manual/2.2-ee/notices/" >Notices</a>
-    
-  </li>
-
-  
-    
-  <li>
-    
       <a href="/manual/2.2-ee/update/" >Update &amp; Migration</a>
       <ul>
         
@@ -4471,11 +4463,14 @@ must allow that egress (or route it through an approved proxy/gateway). See
 
 <h2 id="secrets--credentials">Secrets &amp; credentials</h2>
 <ul>
-<li><strong>Do not hardcode secrets into element-template fields.</strong> Any value typed into an input parameter
-(<code>apiKey</code>, <code>pgPassword</code>, <code>customHeaders</code>) is <strong>persisted as a process variable and in history</strong>,
-and is visible in Cockpit and to anyone with variable access. Reference a securely-provided
-variable (<code>${apiKey}</code>) or, preferably, the <strong><code>OPENAI_API_KEY</code> environment variable</strong> at
-deployment level.</li>
+<li><strong>Keep secrets out of the BPMN XML and out of process variables.</strong> A value typed into a field
+(<code>apiKey</code>, <code>pgPassword</code>, <code>customHeaders</code>) is stored in the <strong>BPMN XML of the deployment</strong>; an
+expression such as
+<code>${apiKey}</code> reads a <strong>process variable</strong>, which is stored in the runtime tables and, with history
+level <code>audit</code> or <code>full</code> (CIB seven Run: <code>full</code>), in the <strong>history</strong>. Leave <strong>API key</strong> empty and set
+the <strong><code>OPENAI_API_KEY</code> environment variable</strong> of the engine&rsquo;s JVM: it is stored nowhere in the engine.
+HTTP headers, MCP server headers and the PostgreSQL password have no server-side setting yet: the field
+is the only place for them, and a value set there is stored as described above.</li>
 <li><strong>Secrets in <code>message</code>/<code>instruction</code> are recorded.</strong> The chat-log timeline stores <code>messages[]</code>
 content, so anything you put in the prompt is in the audit variable (unless redaction is on). Keep
 credentials out of prompts.</li>
@@ -4597,7 +4592,7 @@ what&rsquo;s recorded automatically vs. what&rsquo;s a process-design decision.<
 
   
 
-  <script type="text/javascript" src="/manual/2.2-ee/js/docs.39f584f7385fbb9e5e3c39b5e3aa08ef6edc341004893361450d669a3dab2ffd.js" integrity="sha256-OfWE9zhfu55ePDm146oI727cNBAEiTNhRQ1mmj2rL/0="></script>
+  <script type="text/javascript" src="/manual/2.2-ee/js/docs.35d2a8abac6820e986f8d1f3d2449c2e299a6a8151ddfa8faec3966145ecca9b.js" integrity="sha256-NdKoq6xoIOmG&#43;NHz0kScLimaaoFR3fqPrsOWYUXsyps="></script>
 </body>
 </html>
 
