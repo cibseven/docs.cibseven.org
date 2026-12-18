@@ -3738,6 +3738,22 @@
           
   <li>
     
+      <a href="/manual/latest/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3761,6 +3777,22 @@
     
       <a href="/manual/latest/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
+    
+  </li>
+
         
           
   <li>
@@ -3884,6 +3916,22 @@
     
       <a href="/manual/latest/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
+    
+  </li>
+
         
           
   <li>
@@ -4454,6 +4502,10 @@ another database server. The rest of this section describes that setup.</p>
       <td><code>cibseven.webclient.persistence.datasource.driver-class-name</code></td>
       <td>JDBC driver class. Detected from the URL when not set</td>
     </tr>
+    <tr>
+      <td><code>cibseven.webclient.persistence.datasource.hikari.*</code></td>
+      <td>Settings of the connection pool, see <a href="#connection-pool">Connection pool</a></td>
+    </tr>
   </tbody>
 </table>
 <p>The properties are optional, and without them the webclient behaves exactly as before. With <code>url</code>
@@ -4548,6 +4600,39 @@ Tomcat, or as <code>-D</code> options, see
 modeler, chat or notification request fails with an error such as <code>Table &quot;MOD_FOLDERS&quot; not found</code>.
 Create the tables (step 1) and restart the webclient.</p>
 
+<h4 id="connection-pool">Connection pool</h4>
+<p>The datasource is a Hikari pool. Without further settings it has Hikari&rsquo;s defaults, at most ten
+connections. Its settings go under <code>cibseven.webclient.persistence.datasource.hikari.*</code>, with the
+same names as Spring Boot&rsquo;s <code>spring.datasource.hikari.*</code>, for example:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">cibseven</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">webclient</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">persistence</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">datasource</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l">jdbc:postgresql://db-host:5432/webclient</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l">webclient</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l">${WEBCLIENT_DB_PASSWORD}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">hikari</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">maximum-pool-size</span><span class="p">:</span><span class="w"> </span><span class="m">20</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">minimum-idle</span><span class="p">:</span><span class="w"> </span><span class="m">5</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">connection-timeout</span><span class="p">:</span><span class="w"> </span><span class="m">30000</span><span class="w">   </span><span class="c"># ms to wait for a free connection</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">idle-timeout</span><span class="p">:</span><span class="w"> </span><span class="m">600000</span><span class="w">        </span><span class="c"># ms before an idle connection above minimum-idle is closed</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">max-lifetime</span><span class="p">:</span><span class="w"> </span><span class="m">1800000</span><span class="w">       </span><span class="c"># ms before a connection is replaced</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">pool-name</span><span class="p">:</span><span class="w"> </span><span class="l">webclient</span><span class="w">
+</span></span></span></code></pre></div><p>Every setting of Hikari can be used, see the
+<a href="https://github.com/brettwooldridge/HikariCP#gear-configuration-knobs-baby">HikariCP configuration</a>.
+Properties of the JDBC driver go under <code>hikari.data-source-properties</code>. Set the connection itself
+through <code>url</code>, <code>username</code> and <code>password</code> above.</p>
+<ul>
+<li>The settings apply only with <code>url</code> set.</li>
+<li>They need HikariCP, which the CIB seven distributions include. An application that embeds the
+webclient without HikariCP gets the pool it has instead, with that pool&rsquo;s defaults.</li>
+<li>They are separate from the application&rsquo;s <code>spring.datasource.hikari.*</code>: neither reaches the other
+pool.</li>
+<li>A value the pool cannot take, such as text for a number, stops the startup.</li>
+<li>As environment variables, the names are written in capitals without dashes, for example
+<code>CIBSEVEN_WEBCLIENT_PERSISTENCE_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE</code>.</li>
+</ul>
+
 <h4 id="do-i-still-need-springdatasource">Do I still need spring.datasource?</h4>
 <p>The webclient itself no longer uses <code>spring.datasource</code> once it has a database of its own. Whether
 it stays depends on what else in the application uses it:</p>
@@ -4602,8 +4687,8 @@ switch it off to avoid them.</li>
 CIB seven, apply the <code>$DATABASENAME_extensions_$X_to_$Y.sql</code> scripts to it as well, without their
 statements on <code>ACT_GE_PROPERTY</code>, before the new webclient starts, see
 <a href="/manual/latest/installation/database-schema/#manual-update">Manual update</a>.</li>
-<li>Connection pool: the datasource is a Hikari pool with its default settings, at most ten
-connections. To tune the pool, declare the datasource in code instead, see below.</li>
+<li>Connection pool: the datasource is a Hikari pool of its own, configured through
+<code>cibseven.webclient.persistence.datasource.hikari.*</code>, see <a href="#connection-pool">Connection pool</a>.</li>
 <li>Hibernate settings: <code>cibseven.webclient.persistence.properties</code>, such as
 <code>hibernate.default_schema</code>, apply to this database. The <code>spring.jpa.*</code> settings of the application
 do not reach it, as they are meant for the application&rsquo;s own database.</li>
@@ -4612,7 +4697,7 @@ do not reach it, as they are meant for the application&rsquo;s own database.</li
 <h3 id="choosing-the-datasource-in-code">Choosing the datasource in code</h3>
 <p>An application that embeds the webclient can also declare a <code>DataSource</code> bean under the name the
 webclient looks for, instead of setting the properties above. That is the way to reuse a datasource
-the application already has, or to tune the connection pool. To keep the tables in the engine
+the application already has. To keep the tables in the engine
 database while the application&rsquo;s primary datasource is another one:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="nn">org.cibseven.persistence.CibsevenJpa</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
@@ -4714,6 +4799,7 @@ explicitly, rather than the application&rsquo;s.</li>
             <li><a href="#step-2-make-the-jdbc-driver-available">Step 2: make the JDBC driver available</a></li>
             <li><a href="#step-3-configure-the-properties">Step 3: configure the properties</a></li>
             <li><a href="#step-4-check-the-start">Step 4: check the start</a></li>
+            <li><a href="#connection-pool">Connection pool</a></li>
             <li><a href="#do-i-still-need-springdatasource">Do I still need spring.datasource?</a></li>
             <li><a href="#how-the-webclient-behaves">How the webclient behaves</a></li>
           </ul>

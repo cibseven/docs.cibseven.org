@@ -3738,6 +3738,22 @@
           
   <li>
     
+      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3761,6 +3777,22 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
+    
+  </li>
+
         
           
   <li>
@@ -3884,6 +3916,22 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
+    
+  </li>
+
         
           
   <li>
@@ -4520,6 +4568,11 @@ Additional engines can be optionally specified via the <code>additionalEngineRes
       <td>.trustServerAuthentication</td>
       <td>Lets the browser request licensed EE frontend chunks even when the webclient holds no auth token to attach to them, leaving authentication of those requests to the server. Set this to <code>true</code> only if your deployment authenticates requests itself — a custom <code>IUserProvider</code> backed by a SAML session, a reverse proxy, or a gateway — so that a chunk request without an <code>Authorization</code> header can still be authenticated. The server-side license check is unaffected: a request the user provider cannot authenticate is still rejected. See <a href="/manual/3.0/user-guide/license-use/#authenticating-licensed-frontend-chunks">Authenticating Licensed Frontend Chunks</a>. <br />Default value: false</td>
   </tr>
+  <tr id="tr-cibseven-webclient-license-file">
+      <td>cibseven.webclient.license.file</td>
+      <td>.path</td>
+      <td>Enterprise Edition. Path of the license file, not a URL. A valid key in the file is used when the engine database holds no key the webclient can use (starting with <code>3.0.1</code> and <code>2.2.6</code>, also when the stored key has expired or is invalid), and saved in the database when a user who may set the license opens the webclient. See <a href="/manual/3.0/user-guide/license-use/#through-a-license-file">Through a License File</a>. <br />Default value: <code>${user.home}/.cibseven/cibseven-license.txt</code></td>
+  </tr>
   <tr id="tr-cibseven-webclient-license-expirywarningdays">
       <td>cibseven.webclient.license</td>
       <td>.expiryWarningDays</td>
@@ -4584,6 +4637,10 @@ Additional engines can be optionally specified via the <code>additionalEngineRes
   <tr>
       <td>.persistence.datasource.driverClassName</td>
       <td>JDBC driver class of the webclient database. <br />Default value: detected from the URL</td>
+  </tr>
+  <tr id="tr-cibseven-webclient-persistence-datasource-hikari">
+      <td>.persistence.datasource.hikari.*</td>
+      <td>From 3.1.0. Settings of the connection pool of the webclient database, with the names of Spring Boot's <code>spring.datasource.hikari.*</code>, for example <code>maximum-pool-size</code>, <code>minimum-idle</code>, <code>connection-timeout</code>, <code>idle-timeout</code>, <code>max-lifetime</code> and <code>pool-name</code>. They apply only with <code>.persistence.datasource.url</code> set, see <a href="/manual/3.0/webapps/database/#connection-pool">Database</a>. <br />Default value: Hikari's defaults, at most ten connections</td>
   </tr>
   <tr>
       <td>.services.basePath</td>

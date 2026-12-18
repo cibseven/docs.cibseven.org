@@ -3738,6 +3738,22 @@
           
   <li>
     
+      <a href="/manual/latest/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3761,6 +3777,22 @@
     
       <a href="/manual/latest/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
+    
+  </li>
+
         
           
   <li>
@@ -3884,6 +3916,22 @@
     
       <a href="/manual/latest/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
+    
+  </li>
+
         
           
   <li>
@@ -4493,7 +4541,7 @@ configure <code>dependencyManagement</code> in your application, e.g. add the fo
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;version&gt;</span>2.2.x<span class="nt">&lt;/version&gt;</span> <span class="c">&lt;!-- set correct version here --&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/dependency&gt;</span>
 </span></span></code></pre></div><p>The same version applies to the enterprise artifacts by using the <code>-ee</code> classifier or edition-specific coordinates, depending on your setup.</p>
-<p>**** Starting with CIB seven <code>3.0.0</code>, Spring Boot 4 is the only supported line, and the artifacts without suffix (for example, <code>cibseven-bpm-spring-boot-starter</code>) use it. The artifacts with the <code>-4</code> suffix are relocations to them. CIB seven 3.0 supports Spring Boot 4.1 together with the Jackson 3 version that Spring Boot 4.1 manages (<code>3.1.x</code>; CIB seven 3.0.0 is tested with <code>3.1.7</code>). Do not raise Jackson 3 to <code>3.2</code> in your application: Spring Boot 4.2 and Jackson 3.2 are not supported with CIB seven 3.0, for example, the REST API loses the resource type of filters with Jackson 3.2. Support for them is planned for CIB seven 3.1.</p>
+<p>**** Starting with CIB seven <code>3.0.0</code>, Spring Boot 4 is the only supported line, and the artifacts without suffix (for example, <code>cibseven-bpm-spring-boot-starter</code>) use it. The artifacts with the <code>-4</code> suffix are relocations to them. CIB seven 3.0 supports Spring Boot 4.1 together with the Jackson 3 version that Spring Boot 4.1 manages (<code>3.1.x</code>; CIB seven 3.0.0 is tested with <code>3.1.7</code>, 3.0.1 with <code>3.1.8</code>). Do not raise Jackson 3 to <code>3.2</code> in your application: Spring Boot 4.2 and Jackson 3.2 are not supported with CIB seven 3.0, for example, the REST API cannot read process instance modification instructions with Jackson 3.2, and in 3.0.0 it also loses the resource type of filters. Support for them is planned for CIB seven 3.1.</p>
 
     </div>
   </div>

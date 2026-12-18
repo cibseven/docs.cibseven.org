@@ -3738,6 +3738,22 @@
           
   <li>
     
+      <a href="/manual/latest/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3761,6 +3777,22 @@
     
       <a href="/manual/latest/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
+    
+  </li>
+
         
           
   <li>
@@ -3884,6 +3916,22 @@
     
       <a href="/manual/latest/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
+    
+  </li>
+
         
           
   <li>
@@ -4407,6 +4455,49 @@
       <p>All modeler REST endpoints are mounted under the base path configured by <code>cibseven.webclient.services.basePath</code> (default: <code>/services/v1</code>), appended with <code>/modeler</code>.</p>
 <p><strong>Base URL:</strong> <code>{basePath}/modeler</code></p>
 <p>All endpoints require an authenticated user who holds the application <code>ACCESS</code> permission for the <code>modeler</code> resource — the same permission that decides whether the modeler is shown in the UI. See <a href="/manual/latest/webapps/modeler/configuration/authentication/">Authentication</a>. <strong>Changed in 3.0.0.</strong></p>
+<hr>
+
+<h2 id="calling-the-api-from-another-system">Calling the API from Another System</h2>
+<p>Another system, for example a process management that keeps the models of its process applications in the modeler, calls the same endpoints as the modeler UI. It needs a user of its own.</p>
+
+<h3 id="authentication">Authentication</h3>
+<p>The system sends the user&rsquo;s credentials with every request as HTTP Basic authentication, so it does not need to log in first or keep a session:</p>
+<pre tabindex="0"><code>Authorization: Basic &lt;base64 of user:password&gt;
+</code></pre><p>The credentials are checked the same way as on the login page. This works when users log in with a user name and password. It does not work when users sign in through OAuth2 (OpenID Connect). Wrong credentials are answered with <code>401 Unauthorized</code>.</p>
+
+<h3 id="the-user">The User</h3>
+<p>The user needs the application <code>ACCESS</code> permission for the <code>modeler</code> resource, see <a href="/manual/latest/webapps/modeler/configuration/authentication/">Authentication</a>. In the community edition that is all, since every project is open to everyone who can use the modeler.</p>
+<p>In the enterprise edition the project rights apply to the user as to anybody else, see <a href="/manual/latest/webapps/modeler/user-guide/project-members/">Project Members</a>:</p>
+<ul>
+<li>A project the user creates gets the user as its Project Admin, and from then on only its members and administrators see it. Add the users or groups who work with the project through <a href="#add-member">Add Member</a> right after creating it, or nobody else finds it.</li>
+<li>To save into a project that already has members, the user must be one of them, as Editor or Project Admin.</li>
+<li>A project the user may not see is left out of <a href="#list-folders">List Folders</a>. Creating a project with its name is answered with <code>400 Bad Request</code>, as the name is taken.</li>
+</ul>
+
+<h3 id="importing-a-process-application">Importing a Process Application</h3>
+<p>To store the BPMN and DMN files of a process application in a project named after it:</p>
+<ol>
+<li>Look for the project: <a href="#list-folders">List Folders</a> and take the <code>id</code> of the folder whose <code>parentId</code> is <code>null</code> and whose <code>name</code> is the project&rsquo;s name.</li>
+<li>When there is none, create it: <a href="#create-folder">Create Folder</a> with only a <code>name</code>. The response carries the new folder&rsquo;s <code>id</code>. In the enterprise edition, add the members now.</li>
+<li>Optionally, find or create folders inside the project in the same way: a folder inside it has the project&rsquo;s <code>id</code> as <code>parentId</code>, and is created with <code>name</code> and <code>parentId</code>.</li>
+<li>Save each file with <a href="#create-diagram-from-file-upload">Create Diagram from File Upload</a>, with <code>overwrite=true</code> and the <code>id</code> of the project or folder as <code>folderId</code>.</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">BASE</span><span class="o">=</span>https://cibseven.example.com/services/v1/modeler
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 1. Look for the project</span>
+</span></span><span class="line"><span class="cl">curl -u process-management:secret <span class="s2">&#34;</span><span class="nv">$BASE</span><span class="s2">/folders&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 2. Create it when it is not there</span>
+</span></span><span class="line"><span class="cl">curl -u process-management:secret -H <span class="s2">&#34;Content-Type: application/json&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  -d <span class="s1">&#39;{ &#34;name&#34;: &#34;invoice&#34; }&#39;</span> <span class="s2">&#34;</span><span class="nv">$BASE</span><span class="s2">/folders&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 4. Save the files into it</span>
+</span></span><span class="line"><span class="cl">curl -u process-management:secret -F <span class="nv">file</span><span class="o">=</span>@invoice.bpmn <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="s2">&#34;</span><span class="nv">$BASE</span><span class="s2">/process/create?folderId=&lt;project id&gt;&amp;overwrite=true&#34;</span>
+</span></span><span class="line"><span class="cl">curl -u process-management:secret -F <span class="nv">file</span><span class="o">=</span>@invoice-approval.dmn <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="s2">&#34;</span><span class="nv">$BASE</span><span class="s2">/process/create?folderId=&lt;project id&gt;&amp;overwrite=true&#34;</span>
+</span></span></code></pre></div><p>The key of a model is the <code>id</code> of the first <code>process</code> in a BPMN file, or of the first <code>decision</code> in a DMN file; its name is that element&rsquo;s <code>name</code>. A file whose name ends in <code>.dmn</code> is stored as DMN, any other as BPMN. With <code>overwrite=true</code> a file whose key is already in the folder replaces that model&rsquo;s diagram, keeping its id and name, so importing a process application again updates its models instead of adding copies. With <code>overwrite=false</code> it is answered with <code>400 Bad Request</code>.</p>
+<p>An update does not wait for a user who has the model open in the modeler: when that user saves, their version replaces the imported one.</p>
 <hr>
 
 <h2 id="diagrams-bpmn--dmn">Diagrams (BPMN / DMN)</h2>
@@ -5448,7 +5539,7 @@
   <p>The agent endpoints exist only in the enterprise edition with <code>cibseven.webclient.modeler.ai.enabled: true</code>. See <a href="/manual/latest/webapps/modeler/user-guide/bpmn-ai-chat/">BPMN AI Agent</a>.</p>
 </div>
 
-<p>The agent endpoints are mounted under <code>{basePath}/agent</code>. They are the interface between the agent panels of the modeler and the server; they need an authenticated user and a valid license.</p>
+<p>The agent endpoints are mounted under <code>{basePath}/agent</code>. They are the interface between the agent panels of the modeler and the server; they need an authenticated user, a valid license and, from 3.0.1, the application <code>ACCESS</code> permission for the <code>modeler</code> resource, like the other endpoints of this page. Without it, they answer <code>403 Forbidden</code>, see <a href="/manual/latest/webapps/modeler/configuration/authentication/">Authentication</a>.</p>
 <p><strong>Base URL:</strong> <code>{basePath}/agent</code></p>
 <table class="table-2col">
   <thead>
@@ -5525,6 +5616,13 @@
   <h3>On this Page:</h3>
   <nav id="TableOfContents">
   <ul>
+    <li><a href="#calling-the-api-from-another-system">Calling the API from Another System</a>
+      <ul>
+        <li><a href="#authentication">Authentication</a></li>
+        <li><a href="#the-user">The User</a></li>
+        <li><a href="#importing-a-process-application">Importing a Process Application</a></li>
+      </ul>
+    </li>
     <li><a href="#diagrams-bpmn--dmn">Diagrams (BPMN / DMN)</a>
       <ul>
         <li><a href="#list-diagrams">List Diagrams</a></li>
