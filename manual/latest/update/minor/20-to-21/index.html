@@ -4464,6 +4464,8 @@
 <li>For developers: <a href="#quarkus-3-27-extension-update">Quarkus 3.27 extension update</a></li>
 <li>For developers: <a href="#spring-boot-3-5-update">Spring Boot 3.5 update</a></li>
 <li>For administrators and developers: <a href="#authorization-configuration">Authorization configuration</a></li>
+<li>For administrators: <a href="#process-instance-modification-and-restart-permissions">Process instance modification and restart permissions</a></li>
+<li>For administrators: <a href="#process-definition-view-needs-read-on-deployment">Process definition view needs READ on Deployment</a></li>
 </ol>
 <p>This guide covers mandatory migration steps and optional considerations for the initial configuration of new functionality included in CIB seven 2.1.</p>
 
@@ -4621,8 +4623,59 @@ Information about process migration could be found in this section: <a href="/ma
 
 <h2 id="authorization-configuration">Authorization configuration</h2>
 <p><strong>Important note:</strong> when upgrading to CIB seven versions 2.0.4, 2.0.5, 2.1.0 or 2.1.1, adjust the authorization settings in the CIB seven webclient configuration to match the engine authorization settings.
-If the authorization is enabled for the engine REST, ensure that the <code>camunda.bpmn.authorization.enabled</code> property is also added to the <a href="/manual/latest/user-guide/cibseven-run/#cib-seven-webclient-properties">webclient configuration</a> and is set to true.</p>
-<p>This duplication is necessary for the correct display of user resources in the webclient, and it might be eliminated in future versions.</p>
+If the authorization is enabled for the engine REST, ensure that the <code>camunda.bpm.authorization.enabled</code> property is also added to the <a href="/manual/latest/user-guide/cibseven-run/#cib-seven-webclient-properties">webclient configuration</a> and is set to true.</p>
+<p>This duplication is necessary for the correct display of user resources in the webclient up to <code>2.1.x</code>. Starting with <code>2.2.0</code>, the webclient reads this setting from the engine, see <a href="/manual/latest/update/minor/21-to-22/#webclient-takes-authorizationenabled-from-the-engine">Webclient takes authorizationEnabled from the engine</a>.</p>
+
+<h2 id="process-instance-modification-and-restart-permissions">Process instance modification and restart permissions</h2>
+<p><strong>Note:</strong> This section is relevant for the Enterprise Edition only, where process instance modification and restart are available in the webclient.</p>
+<p>Up to <code>2.1.2</code>, the webclient sent process instance modifications and process instance restarts to the engine without the context of the logged-in user, so the engine did not check that user&rsquo;s permissions for these actions. Starting with <code>2.1.3</code>, these requests are sent as the logged-in user, and the engine checks the configured authorizations.</p>
+
+<h3 id="user-impact">User impact</h3>
+<p>This change affects installations with authorization enabled in the engine, when users who are not administrators modify or restart process instances in the webclient. Without the permissions listed below, the action fails, and the webclient shows the generic dialog &ldquo;An unexpected technical error occurred&rdquo;. This also applies to an update from <code>2.1.0</code>, <code>2.1.1</code> or <code>2.1.2</code> to a later <code>2.1.x</code> release.</p>
+
+<h3 id="migration-steps-2">Migration steps</h3>
+<p>Before the update, grant the groups that modify or restart process instances the following permissions:</p>
+<table class="table-2col">
+  <thead>
+    <tr>
+      <th>Action</th>
+      <th>Required permissions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Modify a process instance</td>
+      <td><code>UPDATE</code> on <em>Process Instance</em>, or <code>UPDATE_INSTANCE</code> on <em>Process Definition</em></td>
+    </tr>
+    <tr>
+      <td>Modify a process instance so that all its activities are canceled</td>
+      <td>in addition, <code>DELETE</code> on <em>Process Instance</em>, or <code>DELETE_INSTANCE</code> on <em>Process Definition</em></td>
+    </tr>
+    <tr>
+      <td>Modify asynchronously (batch)</td>
+      <td>the permissions above, and <code>CREATE</code> or <code>CREATE_BATCH_MODIFY_PROCESS_INSTANCES</code> on <em>Batch</em></td>
+    </tr>
+    <tr>
+      <td>Restart process instances</td>
+      <td><code>READ_HISTORY</code> on <em>Process Definition</em>, <code>CREATE</code> on <em>Process Instance</em> and <code>CREATE_INSTANCE</code> on <em>Process Definition</em></td>
+    </tr>
+    <tr>
+      <td>Restart asynchronously (batch)</td>
+      <td>the permissions above, and <code>CREATE</code> or <code>CREATE_BATCH_RESTART_PROCESS_INSTANCES</code> on <em>Batch</em></td>
+    </tr>
+  </tbody>
+</table>
+<p>Configure these permissions as group authorizations rather than user authorizations, so that new users get them with their group. See <a href="/manual/latest/user-guide/process-engine/authorization-service/#permissions-by-resource">Permissions by Resource</a>.</p>
+
+<h2 id="process-definition-view-needs-read-on-deployment">Process definition view needs READ on Deployment</h2>
+<p>Starting with <code>2.1.0</code>, the version sidebar of the process definition view shows the deployment date. To show it, the webclient loads the deployment of the selected version as the logged-in user.</p>
+
+<h3 id="user-impact-1">User impact</h3>
+<p>This change affects installations with authorization enabled in the engine. Users without <code>READ</code> on the <em>Deployment</em> resource get the dialog &ldquo;No deployment could not be found for this Id.&rdquo; when they open a process definition, although the process definition itself is shown. Up to <code>2.0.x</code>, the deployment was not loaded, so this permission was not needed.</p>
+<p>Starting with <code>2.2.2</code>, the webclient loads the deployment only if the user has <code>READ</code> on it and leaves the deployment date empty otherwise.</p>
+
+<h3 id="migration-steps-3">Migration steps</h3>
+<p>Grant the users who open process definitions <code>READ</code> on the <em>Deployment</em> resource, either with resource ID <code>*</code> or with the IDs of the deployments they need. Configure it as a group authorization.</p>
 
     </div>
   </div>
@@ -4664,6 +4717,18 @@ If the authorization is enabled for the engine REST, ensure that the <code>camun
     <li><a href="#spring-boot-35-update">Spring Boot 3.5 update</a></li>
     <li><a href="#quarkus-327-extension-update">Quarkus 3.27 extension update</a></li>
     <li><a href="#authorization-configuration">Authorization configuration</a></li>
+    <li><a href="#process-instance-modification-and-restart-permissions">Process instance modification and restart permissions</a>
+      <ul>
+        <li><a href="#user-impact">User impact</a></li>
+        <li><a href="#migration-steps-2">Migration steps</a></li>
+      </ul>
+    </li>
+    <li><a href="#process-definition-view-needs-read-on-deployment">Process definition view needs READ on Deployment</a>
+      <ul>
+        <li><a href="#user-impact-1">User impact</a></li>
+        <li><a href="#migration-steps-3">Migration steps</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
   <div class="docs-banner" style="display:none">
