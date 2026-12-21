@@ -3872,6 +3872,7 @@
 <li>For administrators: <a href="#keycloak-user-provider-renaming">Keycloak User provider renaming</a></li>
 <li>For administrators: <a href="#direct-provider">Direct Provider</a></li>
 <li>For administrators: <a href="#scim2-identity-provider">SCIM2 Identity Provider</a></li>
+<li>For administrators: <a href="#webclient-takes-authorizationenabled-from-the-engine">Webclient takes authorizationEnabled from the engine</a></li>
 <li>For administrators: <a href="#new-configuration-options">New Configuration Options</a></li>
 </ol>
 <p>This guide covers mandatory migration steps and optional considerations for the initial configuration of new functionality included in CIB seven 2.2.</p>
@@ -4052,6 +4053,25 @@ It allows CIB seven to integrate with a SCIM-compliant service and provides conf
 <h3 id="migration-steps-8">Migration steps</h3>
 <p>If you want to use this feature, <a href="/manual/2.2/user-guide/process-engine/identity-service/#activate-the-scim2-plugin">activate the plugin</a> in the engine configuration and <a href="/manual/2.2/user-guide/process-engine/identity-service/#scim2-plugin-configuration-properties">configure</a> the plugin accordingly.</p>
 
+<h2 id="webclient-takes-authorizationenabled-from-the-engine">Webclient takes authorizationEnabled from the engine</h2>
+<p>Up to <code>2.1.x</code>, the webclient property <code>camunda.bpm.authorization.enabled</code> decided whether the webclient shows tiles, menus and buttons only to users who have the matching authorizations, see <a href="/manual/2.2/update/minor/20-to-21/#authorization-configuration">Authorization configuration</a>. Starting with <code>2.2.0</code>, the webclient reads <code>authorizationEnabled</code> from the configuration endpoint of the engine. <code>camunda.bpm.authorization.enabled</code> is used only as a fallback for engines older than <code>2.2.0</code>, which do not provide this endpoint.</p>
+<p>In addition, the permission checks in the webclient backend are deprecated and turned off by default (<code>cibseven.webclient.deprecated.authorization.enabled</code>, default <code>false</code>). The engine alone decides whether a user may perform an action. These checks are removed in <code>3.0.0</code>.</p>
+
+<h3 id="user-impact-8">User impact</h3>
+<p>This change affects installations that ran <code>2.1.x</code> with authorization enabled in the engine and <code>camunda.bpm.authorization.enabled</code> set to <code>false</code> in the webclient. In that setup, the webclient did not evaluate the authorizations of the users, and they saw all tiles and buttons.</p>
+<p>After the update, the webclient loads the authorizations of the logged-in user as that user: the user&rsquo;s own authorizations, the authorizations of the user&rsquo;s groups and the global authorizations. Without the permissions listed below, this list is empty, and the user sees no tiles after logging in. Each tile, menu and button is shown only if the user has the permissions that the feature requires, for example <code>ACCESS</code> on the <em>Application</em> resource for the tasklist or cockpit, <code>READ</code> on <em>Filter</em> for the task list filters or <code>READ_HISTORY</code> on <em>Process Definition</em> for the process history.</p>
+<p>Setting <code>camunda.bpm.authorization.enabled</code> to <code>false</code> in the webclient has no effect with a <code>2.2</code> engine.</p>
+
+<h3 id="migration-steps-9">Migration steps</h3>
+<p>Before the update, configure the following authorizations in <strong>Admin → Authorizations</strong>:</p>
+<ol>
+<li>A global <code>READ</code> authorization on the <em>Authorization</em> resource: <code>type=GLOBAL, user=*, Permissions=READ, Resource ID=*</code>. Without it, the engine returns none of the authorizations to the webclient.</li>
+<li><code>READ</code> on the <em>Group</em> resource for the groups of the users, or with resource ID <code>*</code>. Groups created in the Admin webapp grant <code>READ</code> to their members automatically. Groups from LDAP or another external identity provider do not, so grant this permission explicitly there.</li>
+<li>The permissions that the features used by each group require, for example <code>ACCESS</code> on <em>Application</em>, <code>READ</code> on <em>Filter</em>, <code>READ</code> and <code>READ_HISTORY</code> on <em>Process Definition</em>, or <code>READ</code> and <code>CREATE_INSTANCE</code> on <em>Process Definition</em> together with <code>CREATE</code> on <em>Process Instance</em> to start processes. See <a href="/manual/2.2/user-guide/process-engine/authorization-service/#authorizations-and-access-to-ui-features">Authorizations and access to UI features</a> and <a href="/manual/2.2/user-guide/process-engine/authorization-service/#permissions-by-resource">Permissions by Resource</a>.</li>
+</ol>
+<p>Configure these permissions as group authorizations rather than user authorizations.</p>
+<p>Starting with <code>3.0.0</code>, the global <code>READ</code> authorization on the <em>Authorization</em> resource is no longer needed, see <a href="https://docs.cibseven.org/manual/latest/update/minor/22-to-30/#global-read-authorization-for-the-webclient-is-no-longer-needed">Global READ authorization for the webclient is no longer needed</a>.</p>
+
 <h2 id="new-configuration-options">New Configuration Options</h2>
 <p>This release introduces several new configuration options:</p>
 <ul>
@@ -4060,7 +4080,7 @@ It allows CIB seven to integrate with a SCIM-compliant service and provides conf
 <li><code>maxCallActivityRecursionDepth</code>: prevents infinite recursion in call activities by enforcing a configurable recursion limit.</li>
 </ul>
 
-<h3 id="user-impact-8">User impact</h3>
+<h3 id="user-impact-9">User impact</h3>
 <p>These options do not affect existing behavior by default. They preserve the original behavior unless explicitly enabled or configured.</p>
 
     </div>
@@ -4140,9 +4160,15 @@ It allows CIB seven to integrate with a SCIM-compliant service and provides conf
         <li><a href="#migration-steps-8">Migration steps</a></li>
       </ul>
     </li>
-    <li><a href="#new-configuration-options">New Configuration Options</a>
+    <li><a href="#webclient-takes-authorizationenabled-from-the-engine">Webclient takes authorizationEnabled from the engine</a>
       <ul>
         <li><a href="#user-impact-8">User impact</a></li>
+        <li><a href="#migration-steps-9">Migration steps</a></li>
+      </ul>
+    </li>
+    <li><a href="#new-configuration-options">New Configuration Options</a>
+      <ul>
+        <li><a href="#user-impact-9">User impact</a></li>
       </ul>
     </li>
   </ul>
