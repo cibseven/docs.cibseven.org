@@ -9,6 +9,16 @@
   <title>404 - Page Not Found | docs.cibseven.org</title>
   <link rel="shortcut icon" href="/get-started/img/favicon.ico" type="image/x-icon" />
   <link rel="canonical" href="/get-started/" />
+  <script>
+    // The Javadoc of an EE line (x.y-ee) is the Javadoc of its CE line (x.y):
+    // send a missing /javadoc/cibseven/x.y-ee/... page to /javadoc/cibseven/x.y/...
+    (function () {
+      var m = location.pathname.match(/^\/javadoc\/cibseven\/(\d+\.\d+)-ee(\/.*)?$/);
+      if (m) {
+        location.replace('/javadoc/cibseven/' + m[1] + (m[2] || '/') + location.search + location.hash);
+      }
+    })();
+  </script>
 </head>
 <body>
 
