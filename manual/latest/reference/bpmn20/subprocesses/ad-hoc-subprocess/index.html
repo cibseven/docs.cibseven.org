@@ -100,7 +100,7 @@
       
     
 
-    <span class="number">3.0</span>
+    <span class="number">3.0-ee</span>
 </div>
 
 <br />
@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/latest/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3400,6 +3408,14 @@
   <li>
     
       <a href="/manual/latest/webapps/modeler/user-guide/element-templates/" >Element Templates</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
     
   </li>
 
@@ -4598,15 +4614,6 @@
 </span></span></code></pre></div><p>The value is either a literal list of activity ids — comma-separated, as above, or a JSON array such as <code>[&quot;checkLogs&quot;,&quot;orderSparePart&quot;]</code> — or an expression evaluating to such a list, to a collection or an array of ids, or to a JSON array, which is what a variable of type <code>Json</code> holds. A literal list is validated when the process is deployed; an expression can only be checked when it is evaluated, which happens when the scope is entered.</p>
 <p>A scope without a completion condition is left as soon as the activities started on entry are done. If more work is to follow, give the scope a condition.</p>
 <p>The property is read when the process is parsed and never becomes a process variable, so an activity inside the scope cannot rewrite which activities its own scope starts.</p>
-<p>In the CIB seven Modeler, these properties are entered in the <strong>Extension properties</strong> group of the sub-process, and the completion condition in its <strong>Completion</strong> group:</p>
-<figure class="image">
-  <span><img
-      src="../img/ad-hoc-subprocess-properties.png"
-      
-          title="The extension properties of an ad hoc sub-process in the CIB seven Modeler"
-       /></span>
-</figure>
-
 <p>Two further properties, <code>outputCollection</code> and <code>outputElement</code>, gather what the activities produce. An activity of an ad hoc sub-process may be performed more than once, and its output mapping writes to the same variable every time, so without gathering only the last result survives:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;adHocSubProcess</span> <span class="na">id=</span><span class="s">&#34;handleIncident&#34;</span><span class="nt">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;extensionElements&gt;</span>
@@ -4624,6 +4631,16 @@
 </span></span><span class="line"><span class="cl">                  <span class="na">value=</span><span class="s">&#34;${execution.currentActivityId == &#39;checkLogs&#39; ? finding : null}&#34;</span> <span class="nt">/&gt;</span>
 </span></span></code></pre></div><p>Without a condition of that kind every completing activity contributes an entry, including one that wrote nothing — in which case the expression sees whatever the previous performance left and appends it again.</p>
 <p>Three details follow from where the expression is evaluated. An activity with loop characteristics contributes <strong>one</strong> entry for the whole loop rather than one per iteration, and for that entry <code>execution.currentActivityId</code> names the generated body, such as <code>reviewDocument#multiInstanceBody</code>. Activities connected by a sequence flow inside the scope contribute one entry, at the end of the chain — or, if the completion condition is met on a flow inside the chain and <code>cancelRemainingInstances</code> is <code>true</code>, at the step that met it, with the rest of the chain not performed. An activity that is cancelled — by an interrupting boundary event, or because the completion condition was satisfied — contributes nothing, and neither does an event subprocess, which is a handler rather than a performance.</p>
+<p>Since CIB seven 3.0.1, in the CIB seven Modeler, apply the element template <strong>CIB seven - Ad Hoc Sub Process</strong> in the <strong>Template</strong> group of the sub-process. It gives <code>activitiesToActivate</code>, <code>outputCollection</code> and <code>outputElement</code> named fields with a description, and refuses a list of activities with an empty or a spaced id as you type. The completion condition stays in the <strong>Completion</strong> group. Do not confuse it with <strong>CIB seven - AI Agent Ad Hoc Sub Process</strong>, which lets an AI agent choose the activities, see <a href="/manual/latest/user-guide/process-engine/agentic-ad-hoc-subprocess/">Agentic Ad Hoc Sub-Process</a>:</p>
+<figure class="image">
+  <span><img
+      src="../img/ad-hoc-subprocess-template.png"
+      
+          title="The element template of an ad hoc sub-process in the CIB seven Modeler"
+       /></span>
+</figure>
+
+<p>Without the template, and up to 3.0.0, the same properties are entered in the <strong>Extension properties</strong> group of the sub-process.</p>
 
 <h2 id="additional-resources">Additional Resources</h2>
 <ul>

@@ -100,7 +100,7 @@
       
     
 
-    <span class="number">3.0</span>
+    <span class="number">3.0-ee</span>
 </div>
 
 <br />
@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/latest/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3400,6 +3408,14 @@
   <li>
     
       <a href="/manual/latest/webapps/modeler/user-guide/element-templates/" >Element Templates</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
     
   </li>
 
@@ -4500,11 +4516,17 @@ serve. Set <code>model</code> explicitly, or configure the default via
 <pre tabindex="0"><code>Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions.
 To use function tools, use /v1/responses or set reasoning_effort to &#39;none&#39;.
 </code></pre><p>OpenAI accepts tools on <code>gpt-6-luna</code> over Chat Completions only with reasoning effort <code>none</code>. When
-<strong>Reasoning effort</strong> is empty, the connector sends <code>none</code> there by itself. The error therefore means the
-task itself sets another value: clear <strong>Reasoning effort</strong>, or set it to <code>none</code>. Before 3.0.1,
-the connector sends no effort by itself; there, set <strong>Reasoning effort</strong> to <code>none</code> on the task
-(or on the ad hoc sub process). A task that also sets
-<strong>Reasoning summary</strong> uses the Responses API, where this rule does not apply. See
+<strong>Reasoning effort</strong> is empty, the connector sends <code>none</code> by itself, but only when the model is exactly
+<code>gpt-6-luna</code> and the endpoint is <code>https://api.openai.com</code>. The error therefore has one of these causes:</p>
+<ul>
+<li>The task sets another value: clear <strong>Reasoning effort</strong>, or set it to <code>none</code>.</li>
+<li>The model or the endpoint differs, for example a dated snapshot of the model, or a proxy or gateway in
+front of OpenAI. The connector then sends the server default or no effort: set <strong>Reasoning effort</strong> to
+<code>none</code> on the task (or on the ad hoc sub process).</li>
+<li>Before 3.0.1, the connector sends no effort by itself: set <strong>Reasoning effort</strong> to <code>none</code> on the task
+(or on the ad hoc sub process).</li>
+</ul>
+<p>A task that also sets <strong>Reasoning summary</strong> uses the Responses API, where this rule does not apply. See
 <a href="/manual/latest/reference/connect/ai-agent-connector/installation/#setting-the-default-reasoning-effort">Setting the default reasoning effort</a>.</p>
 
 <h2 id="rag-returns-nothing--errors">RAG returns nothing / errors</h2>

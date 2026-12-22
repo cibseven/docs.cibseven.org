@@ -100,7 +100,7 @@
       
     
 
-    <span class="number">3.0</span>
+    <span class="number">3.0-ee</span>
 </div>
 
 <br />
@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/latest/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3400,6 +3408,14 @@
   <li>
     
       <a href="/manual/latest/webapps/modeler/user-guide/element-templates/" >Element Templates</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
     
   </li>
 
@@ -4568,15 +4584,20 @@ with any other effort, so the server default does not apply here.</li>
 for the error this avoids.</p>
 
 <h2 id="element-templates-in-the-modeler">Element templates in the Modeler</h2>
-<p>The connector&rsquo;s two element templates ship <strong>inside the connector JAR</strong> under <code>/element-templates/</code>.
+<p>The connector&rsquo;s three element templates ship <strong>inside the connector JAR</strong> under <code>/element-templates/</code>.
 The webclient modeler discovers them on the classpath, e.g. in the run distro&rsquo;s <code>default.yml</code>:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">templates</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">paths</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="s2">&#34;classpath*:element-templates/*.json&#34;</span><span class="w">     </span><span class="c"># bundled templates (incl. ai-agent)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="s2">&#34;file:configuration/element-templates/*.json&#34;</span><span class="w">  </span><span class="c"># operator-supplied templates</span><span class="w">
-</span></span></span></code></pre></div><p>So once the overlay is on the classpath, <strong>CIB seven - AI Agent</strong> and <strong>CIB seven - Knowledge
-Ingestor</strong> appear in the template picker automatically. Operators can drop additional templates into
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">webclient</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">modeler</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">templates</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">paths</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="s2">&#34;classpath*:element-templates/*.json&#34;</span><span class="w">     </span><span class="c"># bundled templates (incl. ai-agent)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="s2">&#34;file:configuration/element-templates/*.json&#34;</span><span class="w">  </span><span class="c"># operator-supplied templates</span><span class="w">
+</span></span></span></code></pre></div><p>So once the overlay is on the classpath, <strong>CIB seven - AI Agent</strong>, <strong>CIB seven - AI Agent Ad Hoc Sub
+Process</strong> (up to 3.0.0: <strong>CIB seven AI Agent (ad hoc sub process)</strong>) and <strong>CIB seven - Knowledge Ingestor</strong> appear in the template picker automatically. Since 3.0.1
+they are listed under the category <strong>CIB seven</strong>, together with the other templates of CIB seven, and each
+links its page in this manual. Operators can drop additional templates into
 <code>configuration/element-templates/</code>.</p>
+<p>To use the templates in a desktop modeler, see <a href="/manual/latest/webapps/modeler/user-guide/element-templates-desktop/">Element Templates in a Desktop Modeler</a>.</p>
 
 <h2 id="docker">Docker</h2>
 <p>The official images ship the connector <strong>active by default</strong> (<code>ENV AI_AGENT_ENABLED=true</code>) and use

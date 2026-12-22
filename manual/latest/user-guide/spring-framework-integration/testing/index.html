@@ -100,7 +100,7 @@
       
     
 
-    <span class="number">3.0</span>
+    <span class="number">3.0-ee</span>
 </div>
 
 <br />
@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/latest/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3400,6 +3408,14 @@
   <li>
     
       <a href="/manual/latest/webapps/modeler/user-guide/element-templates/" >Element Templates</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
     
   </li>
 
@@ -4479,7 +4495,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="p">}</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
-</span></span></span></code></pre></div><p>The test runs with JUnit 5 (<code>org.junit.jupiter.api.Test</code>). Since CIB seven 3.0, the <a href="/javadoc/cibseven/3.0/org/cibseven/bpm/engine/test/ProcessEngineRule.html">ProcessEngineRule</a>
+</span></span></span></code></pre></div><p>The test runs with JUnit 5 (<code>org.junit.jupiter.api.Test</code>). Since CIB seven 3.0, the <a href="/javadoc/cibseven/3.0-ee/org/cibseven/bpm/engine/test/ProcessEngineRule.html">ProcessEngineRule</a>
  is a JUnit 5 extension and is registered with <code>@RegisterExtension</code> instead of <code>@Rule</code>, see <a href="/manual/latest/update/minor/22-to-30/#junit-4-and-junit-3-test-support-removed">JUnit 4 and JUnit 3 test support removed</a>.</p>
 <p>Note that for this to work, you need to define a <code>ProcessEngineRule</code> bean in the Spring configuration (which is injected by auto-wiring in the example above).</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;bean</span> <span class="na">id=</span><span class="s">&#34;processEngineRule&#34;</span> <span class="na">class=</span><span class="s">&#34;org.cibseven.bpm.engine.test.ProcessEngineRule&#34;</span><span class="nt">&gt;</span>

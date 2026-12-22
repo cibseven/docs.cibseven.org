@@ -100,7 +100,7 @@
       
     
 
-    <span class="number">3.0</span>
+    <span class="number">3.0-ee</span>
 </div>
 
 <br />
@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/latest/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3400,6 +3408,14 @@
   <li>
     
       <a href="/manual/latest/webapps/modeler/user-guide/element-templates/" >Element Templates</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
     
   </li>
 
@@ -4458,7 +4474,7 @@ Ingestor, see the <a href="/manual/latest/reference/connect/ai-agent-connector/c
 
 <h2 id="the-element-template-and-its-field-groups">The element template and its field groups</h2>
 <p>Apply the <strong>CIB seven - AI Agent</strong> template (id <code>org.cibseven.connect.ai.agent</code>) to a
-<code>bpmn:ServiceTask</code>. The fields are organized into five groups:</p>
+<code>bpmn:ServiceTask</code>. The fields are organized into seven groups:</p>
 <table class="table-2col">
   <thead>
     <tr>
@@ -4470,6 +4486,14 @@ Ingestor, see the <a href="/manual/latest/reference/connect/ai-agent-connector/c
     <tr>
       <td><strong>Input</strong></td>
       <td><code>agentName</code>, <code>message</code>, <code>instruction</code>, <code>instructionMode</code></td>
+    </tr>
+    <tr>
+      <td><strong>Process context</strong></td>
+      <td><code>contextVariables</code>, <code>optionalContextVariables</code></td>
+    </tr>
+    <tr>
+      <td><strong>Documents</strong></td>
+      <td><code>documents</code>, <code>documentMimeTypes</code>, <code>documentDetailLevel</code></td>
     </tr>
     <tr>
       <td><strong>Agent</strong></td>
@@ -4615,7 +4639,18 @@ Claude.ai or Claude Code, is not an API key and cannot be used here.</p>
 <p><strong>Ollama (local / self-hosted)</strong> — no API key needed for a local server.</p>
 <pre tabindex="0"><code>baseUrl: http://localhost:11434/v1
 model:   &lt;a model you&#39;ve pulled into Ollama&gt;
-</code></pre>
+</code></pre><p><strong>Temperature and cost tags through a gateway</strong> — the connector sends no temperature and has no field for
+tags. An OpenAI-compatible gateway, such as LiteLLM, can add both. On the gateway, define a model alias with a
+fixed temperature (for example <code>temperature: 0.1</code>). On the server, set <code>OPENAI_BASE_URL</code> to the gateway and
+<code>OPENAI_API_KEY</code> to the gateway&rsquo;s key; from then on every task on this server without a <strong>Base URL</strong> goes through
+the gateway, so the models those tasks name must exist there too. In the task, set the alias as <strong>Model</strong>, leave <strong>Base URL</strong> and
+<strong>API key</strong> empty, and send the tags as <strong>HTTP headers</strong> in the form the gateway expects:</p>
+<pre tabindex="0"><code>model:         &lt;the gateway&#39;s model alias&gt;
+customHeaders: {&#34;x-litellm-tags&#34;: &#34;processDefinitionKey=complaint,activity=classify&#34;}
+</code></pre><p>Leave <strong>Reasoning summary</strong> empty: while it is set, the HTTP headers are not sent. The headers are stored in
+the BPMN XML of the deployment, so they must not hold a key or a token. Reasoning models may accept only their
+default temperature.</p>
+
 <div class="note bg-info docs-info">
   <h3>Data Residency Note</h3>
   <p><p><code>baseUrl</code> governs the <strong>chat</strong> model. In this release it does <strong>not</strong> govern a <em>remote</em> embedding
@@ -4686,8 +4721,8 @@ task-specific guidance.</p>
     <tr>
       <td><strong>Reasoning effort</strong></td>
       <td><code>reasoningEffort</code></td>
-      <td><code>low</code> / <code>medium</code> / <code>high</code></td>
-      <td>Thinking-budget hint, forwarded as-is.</td>
+      <td><code>none</code> / <code>low</code> / <code>medium</code> / <code>high</code></td>
+      <td>Thinking-budget hint, forwarded as-is. For an empty field, see below.</td>
     </tr>
     <tr>
       <td><strong>Reasoning summary</strong></td>
@@ -4699,6 +4734,12 @@ task-specific guidance.</p>
 </table>
 <p>Allowed values are model-dependent and passed through unchanged. Setting <code>reasoningSummary</code> changes
 the underlying client, so only set it for models that support the Responses API.</p>
+<p>From 3.0.1, an empty <strong>Reasoning effort</strong> is filled in. When the model is <code>gpt-6-luna</code> on
+<code>https://api.openai.com</code>, gets tools and <strong>Reasoning summary</strong> is empty, the connector sends <code>none</code>:
+OpenAI rejects function tools on that model over Chat Completions with any other effort. Otherwise it
+sends the server default, if one is set, and else no reasoning effort. See
+<a href="/manual/latest/reference/connect/ai-agent-connector/installation/#setting-the-default-reasoning-effort">Setting the default reasoning effort</a>.
+Before 3.0.1, an empty field sends no reasoning effort.</p>
 
 <h2 id="output-variables">Output variables</h2>
 <table>

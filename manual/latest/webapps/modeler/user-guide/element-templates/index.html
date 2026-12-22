@@ -100,7 +100,7 @@
       
     
 
-    <span class="number">3.0</span>
+    <span class="number">3.0-ee</span>
 </div>
 
 <br />
@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/latest/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/latest/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3400,6 +3408,14 @@
   <li>
     
       <a href="/manual/latest/webapps/modeler/user-guide/element-templates/" >Element Templates</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
+      <a href="/manual/latest/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
     
   </li>
 
@@ -4481,6 +4497,15 @@
 </ul>
 <p>Only active templates are offered in the modeler; <em>Manage templates</em> calls them visible, and a hidden template is an inactive one.</p>
 
+<h2 id="templates-shipped-with-cib-seven">Templates Shipped with CIB seven</h2>
+<p>The distributions load the templates that come in the jars of CIB seven, each where its jar is:</p>
+<ul>
+<li><strong>CIB seven - Ad Hoc Sub Process</strong> (since 3.0.1), in the engine: named fields for the extension properties of an <a href="/manual/latest/reference/bpmn20/subprocesses/ad-hoc-subprocess/#camunda-extensions">ad hoc sub-process</a></li>
+<li><strong>CIB seven - HTTP Connector</strong> and <strong>CIB seven - SOAP Connector</strong>, in the HTTP and SOAP connectors</li>
+<li>the templates of the AI agent, in the AI agent connector, only where it is enabled</li>
+</ul>
+<p>Run and Tomcat find all of them on the classpath with <code>classpath*:element-templates/*.json</code>. WildFly finds the ad hoc sub-process and AI agent templates there too; the HTTP and SOAP connector templates are not available on WildFly.</p>
+
 <h2 id="excluding-templates">Excluding Templates</h2>
 <p><code>excludeTemplates</code> in the <code>modeler</code> section of the frontend <code>config.json</code> leaves templates out of the modeler without touching the database, for example the ones meant for another installation:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="s2">&#34;modeler&#34;</span><span class="err">:</span> <span class="p">{</span>
@@ -4582,6 +4607,7 @@
     <li><a href="#what-are-element-templates">What Are Element Templates?</a></li>
     <li><a href="#using-an-element-template">Using an Element Template</a></li>
     <li><a href="#template-sources">Template Sources</a></li>
+    <li><a href="#templates-shipped-with-cib-seven">Templates Shipped with CIB seven</a></li>
     <li><a href="#excluding-templates">Excluding Templates</a></li>
     <li><a href="#custom-templates">Custom Templates</a>
       <ul>
