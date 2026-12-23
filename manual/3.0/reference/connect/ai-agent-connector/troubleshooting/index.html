@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4496,17 +4464,6 @@ serve. Set <code>model</code> explicitly, or configure the default via
 <code>CIBSEVEN_CONNECT_AI_AGENT_DEFAULT_MODEL</code> / <code>-Dcibseven.connect.ai-agent.defaultModel</code>
 (see <a href="/manual/3.0/reference/connect/ai-agent-connector/installation/">Installation</a>). The built-in fallback is a <strong>placeholder</strong>, not a guarantee.</p>
 
-<h2 id="reasoning-effort-not-supported">&ldquo;Function tools with reasoning_effort are not supported&rdquo;</h2>
-<pre tabindex="0"><code>Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions.
-To use function tools, use /v1/responses or set reasoning_effort to &#39;none&#39;.
-</code></pre><p>OpenAI accepts tools on <code>gpt-6-luna</code> over Chat Completions only with reasoning effort <code>none</code>. When
-<strong>Reasoning effort</strong> is empty, the connector sends <code>none</code> there by itself. The error therefore means the
-task itself sets another value: clear <strong>Reasoning effort</strong>, or set it to <code>none</code>. Before 3.0.1,
-the connector sends no effort by itself; there, set <strong>Reasoning effort</strong> to <code>none</code> on the task
-(or on the ad hoc sub process). A task that also sets
-<strong>Reasoning summary</strong> uses the Responses API, where this rule does not apply. See
-<a href="/manual/3.0/reference/connect/ai-agent-connector/installation/#setting-the-default-reasoning-effort">Setting the default reasoning effort</a>.</p>
-
 <h2 id="rag-returns-nothing--errors">RAG returns nothing / errors</h2>
 <ul>
 <li><strong>Embedding dimension mismatch.</strong> The biggest gotcha: <code>embeddingDimension</code> on the AI Agent task
@@ -4520,6 +4477,14 @@ must match what was used at ingestion (384 for local <code>AllMiniLmL6V2</code>,
 the public OpenAI endpoint regardless of <code>baseUrl</code> — expect connection failures in air-gapped setups
 and use the local model instead. See <a href="/manual/3.0/reference/connect/ai-agent-connector/rag/">RAG</a>.</li>
 </ul>
+
+<h2 id="reasoning-effort-not-supported">&ldquo;Function tools with reasoning_effort are not supported&rdquo;</h2>
+<pre tabindex="0"><code>Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions.
+To use function tools, use /v1/responses or set reasoning_effort to &#39;none&#39;.
+</code></pre><p>OpenAI accepts tools on the default model <code>gpt-6-luna</code> over Chat Completions only with reasoning effort
+<code>none</code>, and the connector sends no effort by itself. For a task with tools on this model, or an agent on an
+ad hoc sub process, set <strong>Reasoning effort</strong> to <code>none</code>. A task that also sets <strong>Reasoning summary</strong> uses the
+Responses API, where this rule does not apply.</p>
 
 <h2 id="tool-problems">Tool problems</h2>
 <ul>
@@ -4659,8 +4624,8 @@ See <a href="/manual/3.0/user-guide/process-engine/agentic-ad-hoc-subprocess/">A
     <li><a href="#the-template-doesnt-appear--connector-not-found">The template doesn&rsquo;t appear / &ldquo;connector not found&rdquo;</a></li>
     <li><a href="#authentication--endpoint-errors-401-connection-refused-wrong-host">Authentication / endpoint errors (401, connection refused, wrong host)</a></li>
     <li><a href="#model-not-found--unexpected-model">&ldquo;Model not found&rdquo; / unexpected model</a></li>
-    <li><a href="#reasoning-effort-not-supported">&ldquo;Function tools with reasoning_effort are not supported&rdquo;</a></li>
     <li><a href="#rag-returns-nothing--errors">RAG returns nothing / errors</a></li>
+    <li><a href="#reasoning-effort-not-supported">&ldquo;Function tools with reasoning_effort are not supported&rdquo;</a></li>
     <li><a href="#tool-problems">Tool problems</a></li>
     <li><a href="#where-did-my-output--audit-go">Where did my output / audit go?</a></li>
     <li><a href="#output-varies-or-json-wont-parse">Output varies, or JSON won&rsquo;t parse</a></li>

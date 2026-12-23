@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4499,6 +4467,66 @@ default values. For task-oriented guidance, see <a href="/manual/3.0/reference/c
   </tbody>
 </table>
 
+<h3 id="process-context-group">Process context group</h3>
+<p>See <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/#context-variables">Process Data and Documents</a>.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>contextVariables</code></td>
+      <td>Text</td>
+      <td>empty → no process data</td>
+      <td>Comma-separated names of process variables whose values go to the model in a block at the end of the system prompt. Every name is required unless <code>optionalContextVariables</code> lists it. At most 4000 characters per value and 20000 for the block.</td>
+    </tr>
+    <tr>
+      <td><code>optionalContextVariables</code></td>
+      <td>Text</td>
+      <td>empty → every context variable is required</td>
+      <td>Comma-separated subset of <code>contextVariables</code> that may be missing; such a variable is reported to the model as <code>(absent)</code>, <code>null</code> or <code>(unreadable)</code>, cut when too long, left out when the block is full.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="documents-group">Documents group</h3>
+<p>See <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/#documents">Process Data and Documents</a>.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>documents</code></td>
+      <td>Text</td>
+      <td>empty → no documents</td>
+      <td>Comma-separated names of file or bytes process variables sent with the message: PDFs and images as attachments, text, JSON, XML and YAML inside the prompt. At most 10 documents, 5 MB each, 20 MB in all. Not every provider accepts a PDF.</td>
+    </tr>
+    <tr>
+      <td><code>documentMimeTypes</code></td>
+      <td>Text</td>
+      <td>empty</td>
+      <td>JSON object of variable name → mime type; required for every bytes variable, overrides a file&rsquo;s mime type.</td>
+    </tr>
+    <tr>
+      <td><code>documentDetailLevel</code></td>
+      <td>Dropdown</td>
+      <td>empty → auto</td>
+      <td>Detail for images: empty (auto), <code>LOW</code> or <code>HIGH</code>. Ignored for other documents.</td>
+    </tr>
+  </tbody>
+</table>
+
 <h3 id="agent-group">Agent group</h3>
 <table>
   <thead>
@@ -4537,8 +4565,8 @@ default values. For task-oriented guidance, see <a href="/manual/3.0/reference/c
     <tr>
       <td><code>reasoningEffort</code></td>
       <td>String</td>
-      <td><code>none</code> for <code>gpt-6-luna</code> on <code>api.openai.com</code> with tools and no <code>reasoningSummary</code> → <code>…defaultReasoningEffort</code> prop → <code>CIBSEVEN_CONNECT_AI_AGENT_DEFAULT_REASONING_EFFORT</code> env → unset</td>
-      <td>Reasoning effort hint (e.g. <code>none</code>/<code>low</code>/<code>medium</code>/<code>high</code>); a value that is not blank is forwarded as-is. See <a href="/manual/3.0/reference/connect/ai-agent-connector/installation/#setting-the-default-reasoning-effort">Setting the default reasoning effort</a>.</td>
+      <td>unset</td>
+      <td>Reasoning effort hint (e.g. <code>low</code>/<code>medium</code>/<code>high</code>), forwarded as-is.</td>
     </tr>
     <tr>
       <td><code>reasoningSummary</code></td>
@@ -4894,18 +4922,6 @@ pgvector store for later RAG retrieval. See <a href="/manual/3.0/reference/conne
       <td>Deployment-wide default model (fallback for the property).</td>
     </tr>
     <tr>
-      <td><code>cibseven.connect.ai-agent.defaultReasoningEffort</code></td>
-      <td>system property</td>
-      <td>—</td>
-      <td>Deployment-wide default reasoning effort for tasks without <code>reasoningEffort</code> (wins over the env var). Not applied where OpenAI requires <code>none</code>; see <a href="/manual/3.0/reference/connect/ai-agent-connector/installation/#setting-the-default-reasoning-effort">Setting the default reasoning effort</a>.</td>
-    </tr>
-    <tr>
-      <td><code>CIBSEVEN_CONNECT_AI_AGENT_DEFAULT_REASONING_EFFORT</code></td>
-      <td>env</td>
-      <td>—</td>
-      <td>Deployment-wide default reasoning effort (fallback for the property).</td>
-    </tr>
-    <tr>
       <td><code>cibseven.connect.ai-agent.redactContent</code></td>
       <td>system property</td>
       <td><code>false</code></td>
@@ -5143,6 +5159,8 @@ values are treated as unset.</p>
     <li><a href="#ai-agent-connector--input-parameters">AI Agent connector — input parameters</a>
       <ul>
         <li><a href="#input-group">Input group</a></li>
+        <li><a href="#process-context-group">Process context group</a></li>
+        <li><a href="#documents-group">Documents group</a></li>
         <li><a href="#agent-group">Agent group</a></li>
         <li><a href="#tools-group">Tools group</a></li>
         <li><a href="#memory-group">Memory group</a></li>

@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4765,7 +4733,7 @@ Additionally, the new <code>Run4</code> distribution has been added to the <a hr
 <ol>
 <li>If the webclient and the engine run separately, set the same secret for the engine as <code>cibseven.webclient.authentication.jwtSecret</code> of the webclient: through the JVM system property <code>cibseven.webclient.authentication.jwtSecret</code>, the environment variable <code>CIBSEVEN_WEBCLIENT_AUTHENTICATION_JWTSECRET</code> or the file <code>cibseven-webclient.properties</code> on the engine&rsquo;s classpath.</li>
 <li>Change the secret on the webclient and the engine at the same time: the stored key stays valid. If the secret is changed on one side only, the stored key can no longer be read: the webclient falls back to the license file, and without a valid license file licensed EE features show <strong>&ldquo;License Required&rdquo;</strong> until the secrets match again.</li>
-<li>The existing license file keeps working. If the database holds no key yet, a valid key from it is saved to the database the first time a user who is allowed to set the license opens the webclient (for example, an administrator; with authorization enabled, a user with the <code>SET</code> or <code>ALL</code> permission on the <code>System</code> resource); until then, the webclient reads the key from the file. From then on, the key in the database is used: up to <code>2.2.5</code>, replacing the license file does not renew it, even after it has expired; enter a new key on the license page, see <a href="/manual/3.0/user-guide/license-use/#renewing-a-license-key">Renewing a License Key</a>. Keep the license file in place for engines older than <code>2.2.0</code> and, up to <code>2.2.x</code>, for additional engines with their own <code>jwtSecret</code>. For details, see <a href="/manual/3.0/user-guide/license-use/#storing-the-license-key-in-the-database">CIB seven License Keys</a>.</li>
+<li>The existing license file keeps working. A valid key from it is saved to the database the first time a user who is allowed to set the license opens the webclient (for example, an administrator; with authorization enabled, a user with the <code>SET</code> or <code>ALL</code> permission on the <code>System</code> resource); until then, the webclient reads the key from the file. Keep the license file in place for engines older than <code>2.2.0</code> and, up to <code>2.2.x</code>, for additional engines with their own <code>jwtSecret</code>. For details, see <a href="/manual/3.0/user-guide/license-use/#storing-the-license-key-in-the-database">CIB seven License Keys</a>.</li>
 </ol>
 
 <h2 id="https-for-licensed-ee-features">HTTPS for licensed EE features</h2>

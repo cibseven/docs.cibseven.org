@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4464,93 +4432,7 @@
 <p>Between patch levels, the structure of the database schema is not changed. The database structure of all patch releases is backward compatible with the corresponding minor version. Our <a href="/manual/3.0/installation/database-schema/#patch-level-update">database schema update guide</a> provides details on the update procedure as well as available database patches.</p>
 
 <h2 id="special-considerations">Special Considerations</h2>
-<p>This section describes the changes to note when you update to the respective patch levels: what changed, who is affected and what to do.</p>
-
-<h3 id="300-to-301">3.0.0 to 3.0.1</h3>
-
-<details class="collapsible-content">
-  <summary class="collapsible-content-summary">
-    
-  </summary>
-
-  <div class="collapsible-content-body">
-    
-<h4 id="direct-provider-built-with-the-process-engine">Direct Provider Built With the Process Engine</h4>
-<p>The <a href="/manual/3.0/webapps/configuration-options/core-configuration/direct-provider/">Direct Provider</a> (<code>org.cibseven.webapp:cibseven-direct-provider</code>, class <code>org.cibseven.webapp.providers.SevenDirectProvider</code>; Enterprise Edition: <code>org.cibseven.webapp:cibseven-direct-provider-ee</code>, class <code>org.cibseven.webapp.providers.SevenDirectProviderEE</code>) is now built and released with the process engine, as <code>3.0.1</code> (Enterprise Edition: <code>3.0.1-ee</code>). Its coordinates and package stay the same. The webclient artifacts <code>cibseven-webclient-core</code> and <code>cibseven-webclient-web</code> (Enterprise Edition: <code>cibseven-webclient-core-ee</code> and <code>cibseven-webclient-web-ee</code>) no longer contain it.</p>
-
-<h5 id="expected-impact">Expected Impact</h5>
-<p>None for CIB seven Run, the Tomcat and WildFly distributions, the Docker images and the Spring Boot starter <code>cibseven-bpm-spring-boot-starter-webapp-core</code>, which include the Direct Provider as before.
-If you use the Direct Provider in your own application on <code>cibseven-webclient-core</code>, or in a webclient war that you deploy yourself, add the artifact and its dependencies, see <a href="/manual/3.0/webapps/configuration-options/core-configuration/direct-provider/#dependency">Dependency</a>.</p>
-
-<h4 id="security-modeler-deploys-to-another-instance-with-its-own-credentials">Security: Modeler Deploys to Another Instance With Its Own Credentials</h4>
-<p><em>Deploy in another instance</em> in the deploy dialog of the <a href="/manual/3.0/webapps/modeler/">Modeler</a> now deploys with credentials for that instance and never sends the session token of the webclient to the URL entered in the dialog.
-<em>As another user</em> is switched on and locked while <em>Deploy in another instance</em> is on.</p>
-
-<h5 id="expected-impact-1">Expected Impact</h5>
-<p>Users who deploy to another instance enter a user name and password, or a token, for that instance; <strong>Deploy</strong> and <strong>Start process</strong> are enabled once they are entered. Deploying to the instance the webclient is connected to is unchanged. See <a href="/manual/3.0/webapps/modeler/user-guide/bpmn-modeling/#deploying-to-cib-seven-engine">Deploying to CIB seven Engine</a>.</p>
-
-<h4 id="ai-agent-connector-time-limit-for-responses-api-calls">AI Agent Connector: Time Limit for Responses API Calls</h4>
-<p>With a reasoning summary, the <a href="/manual/3.0/reference/connect/ai-agent-connector/">AI Agent Connector</a> calls the Responses API. A model call there had no time limit; it now waits at most four minutes, below the lock time of the job executor. Chat Completions calls keep their 60 seconds per attempt.</p>
-
-<h5 id="expected-impact-2">Expected Impact</h5>
-<p>A Responses API call that takes longer than four minutes now ends with a timeout. For models that need longer, set the new input <code>timeout</code> (field <em>Timeout</em> in the group <em>Model settings</em>, an ISO 8601 duration such as <code>PT10M</code>).</p>
-
-<h4 id="security-ai-assistant-protected-by-the-modeler-access-permission-enterprise-edition">Security: AI Assistant Protected by the Modeler <code>ACCESS</code> Permission (Enterprise Edition)</h4>
-<p>The endpoints of the <a href="/manual/3.0/webapps/modeler/user-guide/bpmn-ai-chat/">BPMN AI Agent</a> (<code>{basePath}/agent/config</code>, <code>/agent/chat/stream</code> and <code>/agent/chat/cancel/{sessionId}</code>) now check the application permission <code>ACCESS</code> on <code>modeler</code>, like the other modeler endpoints since 3.0.0.</p>
-
-<h5 id="expected-impact-3">Expected Impact</h5>
-<p>The AI assistant works in the Modeler, so users who can open the Modeler already have this permission. Other users get <code>403 Forbidden</code> from these endpoints. When authorization is disabled in the engine, nothing changes. See <a href="/manual/3.0/webapps/modeler/configuration/authentication/">Authentication</a>.</p>
-
-  </div>
-</details>
-
-
-<h3 id="225-to-226">2.2.5 to 2.2.6</h3>
-
-<details class="collapsible-content">
-  <summary class="collapsible-content-summary">
-    
-  </summary>
-
-  <div class="collapsible-content-body">
-    
-<h4 id="direct-provider-beta-built-with-the-process-engine">Direct Provider (Beta) Built With the Process Engine</h4>
-<p>The Direct Provider <em>(beta)</em> (<code>org.cibseven.webapp:cibseven-direct-provider</code>, class <code>org.cibseven.webapp.providers.SevenDirectProvider</code>; Enterprise Edition: <code>org.cibseven.webapp:cibseven-direct-provider-ee</code>, class <code>org.cibseven.webapp.providers.SevenDirectProviderEE</code>) is now built and released with the process engine, as <code>2.2.6</code> (Enterprise Edition: <code>2.2.6-ee</code>). Its coordinates and package stay the same. The webclient artifacts <code>cibseven-webclient-core</code> and <code>cibseven-webclient-web</code> (Enterprise Edition: <code>cibseven-webclient-core-ee</code> and <code>cibseven-webclient-web-ee</code>) no longer contain it. The Direct Provider stays beta in 2.2.x, since the fixes that ended its beta in 3.0.0 are not part of this line.</p>
-
-<h5 id="expected-impact">Expected Impact</h5>
-<p>None for CIB seven Run, the Tomcat and WildFly distributions and the Spring Boot starters <code>cibseven-bpm-spring-boot-starter-webapp-core</code> and <code>cibseven-bpm-spring-boot-starter-webapp-core-4</code>, which include the Direct Provider as before.
-If you use the Direct Provider in your own application on <code>cibseven-webclient-core</code>, add the artifact as a Maven dependency in the version <code>2.2.6</code> (Enterprise Edition: <code>2.2.6-ee</code>). In a webclient war that you deploy yourself, put into <code>WEB-INF/lib</code> what the distributions add: <code>cibseven-direct-provider</code> (Enterprise Edition: and <code>cibseven-direct-provider-ee</code>), <code>org.cibseven.bpm:cibseven-engine-rest-core-jakarta</code>, <code>commons-fileupload:commons-fileupload</code>, <code>com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-base</code> and <code>com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider</code>, in the versions of your CIB seven release.</p>
-
-<h4 id="security-legacy-cockpit-applies-disabledpermissions-per-permission">Security: Legacy Cockpit Applies <code>disabledPermissions</code> per Permission</h4>
-<p>With authorization enabled, the plugin queries of the legacy Cockpit webapp (<code>/camunda/app/cockpit/</code>) for process definitions, process instances and incidents now skip a <code>READ</code> or <code>READ_INSTANCE</code> check only if the process engine setting <a href="/manual/3.0/reference/deployment-descriptors/tags/process-engine/#disabledPermissions"><code>disabledPermissions</code></a> lists that permission itself, as the process engine does. Before, any entry turned these checks off (<code>CVE-2026-109433</code>).</p>
-
-<h5 id="expected-impact-1">Expected Impact</h5>
-<p>Users see the process definitions, process instances and incidents they are authorized for: <code>READ</code> on the process definitions, and <code>READ_INSTANCE</code> on the process definitions or <code>READ</code> on the process instances. Grant these permissions to the users who need to see them.
-Installations without authorization, with an empty <code>disabledPermissions</code> (the default) or without the legacy Cockpit webapp see no change.</p>
-
-  </div>
-</details>
-
-
-<h3 id="2111-to-2112">2.1.11 to 2.1.12</h3>
-
-<details class="collapsible-content">
-  <summary class="collapsible-content-summary">
-    
-  </summary>
-
-  <div class="collapsible-content-body">
-    
-<h4 id="security-legacy-cockpit-applies-disabledpermissions-per-permission">Security: Legacy Cockpit Applies <code>disabledPermissions</code> per Permission</h4>
-<p>With authorization enabled, the plugin queries of the legacy Cockpit webapp (<code>/camunda/app/cockpit/</code>) for process definitions, process instances and incidents now skip a <code>READ</code> or <code>READ_INSTANCE</code> check only if the process engine setting <a href="/manual/3.0/reference/deployment-descriptors/tags/process-engine/#disabledPermissions"><code>disabledPermissions</code></a> lists that permission itself, as the process engine does. Before, any entry turned these checks off (<code>CVE-2026-109433</code>).</p>
-
-<h5 id="expected-impact">Expected Impact</h5>
-<p>Users see the process definitions, process instances and incidents they are authorized for: <code>READ</code> on the process definitions, and <code>READ_INSTANCE</code> on the process definitions or <code>READ</code> on the process instances. Grant these permissions to the users who need to see them.
-Installations without authorization, with an empty <code>disabledPermissions</code> (the default) or without the legacy Cockpit webapp see no change.</p>
-
-  </div>
-</details>
-
+<p>This section describes noteworthy potentially breaking changes when you update to the respective patch levels.</p>
 
 <h3 id="224-to-225">2.2.4 to 2.2.5</h3>
 
@@ -4869,9 +4751,6 @@ Alternatively, update your configuration to the recommended <a href="/get-starte
     <li><a href="#database-patches">Database Patches</a></li>
     <li><a href="#special-considerations">Special Considerations</a>
       <ul>
-        <li><a href="#300-to-301">3.0.0 to 3.0.1</a></li>
-        <li><a href="#225-to-226">2.2.5 to 2.2.6</a></li>
-        <li><a href="#2111-to-2112">2.1.11 to 2.1.12</a></li>
         <li><a href="#224-to-225">2.2.4 to 2.2.5</a></li>
         <li><a href="#2014--2110--224">2.0.14 / 2.1.10 / 2.2.4</a></li>
         <li><a href="#220-to-221">2.2.0 to 2.2.1</a></li>

@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4813,12 +4781,10 @@ See the following example which regards the priority of the external tasks:</p>
 </ul>
 <p>A task that is fetched several times, for example after its lock expired or after a failure with retries left, has one <code>fetched</code> entry per fetch. No entry is written when</p>
 <ul>
-<li>the worker that holds a valid lock on the task, and is still working on it, calls <code>#lock</code> again: this only extends the lock, just like <code>#extendLock</code>,</li>
+<li>the worker that holds a valid lock on the task calls <code>#lock</code> again: this only extends the lock, just like <code>#extendLock</code>,</li>
 <li>the lock is extended with <code>#extendLock</code>,</li>
 <li><code>#fetchAndLock</code> loses the task to a concurrent worker or to a concurrent complete or delete; that task is not returned to the worker, so it was not fetched.</li>
 </ul>
-<p>After a failure with retries left (<code>#handleFailure</code> with a retry timeout), the task keeps the worker id until the retry pause ends. A <code>#lock</code> by that worker during the pause starts a new attempt, so it writes a <code>fetched</code> entry. The engine recognizes the pause by the log: the last attempt of the task ended with a <code>failed</code> entry. This is the case from 3.0.1; 3.0.0 took such a lock for an extension and wrote no entry.</p>
-<p>So each attempt has exactly one <code>fetched</code> entry, and its processing time runs from that entry to the following <code>failed</code> or <code>successful</code> entry.</p>
 <p>Each entry contains the worker id, the topic, the priority, the retries of the task after it was locked, the activity, the process instance and the timestamp of the fetch.</p>
 <p>The entries are written in the same transaction as the lock. If the lock is rolled back, the entry is rolled back with it, and fetching does not need a second database connection.</p>
 <p>To read the entries, use the <code>fetchedLog()</code> filter of the historic external task log query, see <a href="/manual/3.0/user-guide/process-engine/history/history-configuration/#query-history">Query history</a>, or <code>fetchedLog=true</code> on <code>GET /history/external-task-log</code> and <code>GET /history/external-task-log/count</code> in the <a href="/manual/3.0/reference/rest/specification/#tag/Historic%20External%20Task%20Log/operation/getHistoricExternalTaskLogs">REST API</a>. A log entry has <code>HistoricExternalTaskLog#isFetchedLog()</code> set to <code>true</code>, in the REST API the property <code>fetchedLog</code>.</p>

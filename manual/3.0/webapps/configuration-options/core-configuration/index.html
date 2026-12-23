@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4568,16 +4536,6 @@ Additional engines can be optionally specified via the <code>additionalEngineRes
       <td>.trustServerAuthentication</td>
       <td>Lets the browser request licensed EE frontend chunks even when the webclient holds no auth token to attach to them, leaving authentication of those requests to the server. Set this to <code>true</code> only if your deployment authenticates requests itself — a custom <code>IUserProvider</code> backed by a SAML session, a reverse proxy, or a gateway — so that a chunk request without an <code>Authorization</code> header can still be authenticated. The server-side license check is unaffected: a request the user provider cannot authenticate is still rejected. See <a href="/manual/3.0/user-guide/license-use/#authenticating-licensed-frontend-chunks">Authenticating Licensed Frontend Chunks</a>. <br />Default value: false</td>
   </tr>
-  <tr id="tr-cibseven-webclient-license-file">
-      <td>cibseven.webclient.license.file</td>
-      <td>.path</td>
-      <td>Enterprise Edition. Path of the license file, not a URL. A valid key in the file is used when the engine database holds no key the webclient can use (starting with <code>3.0.1</code> and <code>2.2.6</code>, also when the stored key has expired or is invalid), and saved in the database when a user who may set the license opens the webclient. See <a href="/manual/3.0/user-guide/license-use/#through-a-license-file">Through a License File</a>. <br />Default value: <code>${user.home}/.cibseven/cibseven-license.txt</code></td>
-  </tr>
-  <tr id="tr-cibseven-webclient-license-expirywarningdays">
-      <td>cibseven.webclient.license</td>
-      <td>.expiryWarningDays</td>
-      <td>How many days before the license's expiry date the users who may change the license see a warning in the banner (Enterprise Edition); <code>0</code> warns only on the expiry date. Once the license has expired, they see a notice regardless. See <a href="/manual/3.0/webapps/admin/system-management/#license-expiry-notice">License expiry notice</a>. <br />Default value: 30</td>
-  </tr>
   <tr id="tr-cibseven-webclient-enginerest">
       <td rowspan="4">cibseven.webclient.engineRest</td>
       <td>.url</td>
@@ -4621,26 +4579,6 @@ Additional engines can be optionally specified via the <code>additionalEngineRes
   <tr id="tr-cibseven-webclient-persistence">
       <td>.persistence.properties</td>
       <td>Additional Hibernate properties of the webclient's own persistence unit, the one holding the modeler tables, for example <code>hibernate.default_schema</code>. They apply to this unit only, unlike <code>spring.jpa.*</code>, and override its defaults <code>hibernate.physical_naming_strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl</code> (table names exactly as in the engine scripts) and <code>hibernate.hbm2ddl.auto=none</code> (the engine creates the tables). <code>spring.jpa.hibernate.ddl-auto</code> and <code>spring.jpa.hibernate.naming.*</code> of the application do not apply to this unit. <br />Default value: empty</td>
-  </tr>
-  <tr id="tr-cibseven-webclient-persistence-datasource">
-      <td>.persistence.datasource.url</td>
-      <td>From 3.1.0. JDBC URL of a database of its own for the webclient tables (modeler, chat, notifications). Unset, they stay in the application's datasource (<code>spring.datasource</code>), the engine database in the CIB seven distributions. The engine does not create the tables in this database, see <a href="/manual/3.0/webapps/database/">Database</a>. <br />Default value: empty</td>
-  </tr>
-  <tr>
-      <td>.persistence.datasource.username</td>
-      <td>Username of the webclient database. <br />Default value: empty</td>
-  </tr>
-  <tr>
-      <td>.persistence.datasource.password</td>
-      <td>Password of the webclient database. <br />Default value: empty</td>
-  </tr>
-  <tr>
-      <td>.persistence.datasource.driverClassName</td>
-      <td>JDBC driver class of the webclient database. <br />Default value: detected from the URL</td>
-  </tr>
-  <tr id="tr-cibseven-webclient-persistence-datasource-hikari">
-      <td>.persistence.datasource.hikari.*</td>
-      <td>From 3.1.0. Settings of the connection pool of the webclient database, with the names of Spring Boot's <code>spring.datasource.hikari.*</code>, for example <code>maximum-pool-size</code>, <code>minimum-idle</code>, <code>connection-timeout</code>, <code>idle-timeout</code>, <code>max-lifetime</code> and <code>pool-name</code>. They apply only with <code>.persistence.datasource.url</code> set, see <a href="/manual/3.0/webapps/database/#connection-pool">Database</a>. <br />Default value: Hikari's defaults, at most ten connections</td>
   </tr>
   <tr>
       <td>.services.basePath</td>

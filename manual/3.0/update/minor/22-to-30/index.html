@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -5105,7 +5073,7 @@ The update from <code>2.2</code> to <code>3.0</code> ships <strong>two</strong> 
 <p>If your application injects a Jackson 2 <code>com.fasterxml.jackson.databind.ObjectMapper</code>, add <code>org.springframework.boot:spring-boot-jackson2</code> to its dependencies.</p>
 </li>
 <li>
-<p>Stay on Jackson 3.1. CIB seven 3.0.x is built and tested with Spring Boot 4.1 and Jackson 3.1 (3.0.0: Jackson 3.1.7, 3.0.1: Jackson 3.1.8). Update Spring Boot and Jackson only to patch releases of these minor versions. With Jackson 3.2, for example, the REST API cannot read requests with process instance modification instructions, such as modifying or restarting process instances (<code>Conflict between type id property 'type' and bean property with same name</code>). In 3.0.0, it also loses the resource type when it creates a filter (<code>Unable to create filter with invalid resource type 'null'</code>); 3.0.1 fixes this. This affects applications that embed the REST API and get a newer Jackson, for example through <code>jackson-bom</code> 3.2 or a Spring Boot version newer than 4.1. <code>cibseven-bom</code> does not manage Jackson, so the version comes from Spring Boot; CIB seven Run and the Tomcat and WildFly distributions ship Jackson 3.1 and are not affected. See <a href="/manual/3.0/user-guide/spring-boot-integration/version-compatibility/">Spring Boot Version Compatibility</a>. To keep Jackson on 3.1, pin the version of your CIB seven release; 3.1.8 also fixes <code>CVE-2026-110879</code> of 3.1.7:</p>
+<p>Stay on Jackson 3.1. CIB seven 3.0.x is built and tested with Spring Boot 4.1 and Jackson 3.1 (3.0.0: Jackson 3.1.7). Use Jackson 3.1.8 or a later 3.1 patch: 3.1.7 has a critical vulnerability in <code>jackson-databind</code>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-110879">CVE-2026-110879</a>. Update Spring Boot and Jackson only to patch releases of these minor versions. With Jackson 3.2, for example, the REST API loses the resource type when it creates a filter (<code>Unable to create filter with invalid resource type 'null'</code>). This affects applications that embed the REST API and get a newer Jackson, for example through <code>jackson-bom</code> 3.2 or a Spring Boot version newer than 4.1. <code>cibseven-bom</code> does not manage Jackson, so the version comes from Spring Boot; CIB seven Run and the Tomcat and WildFly distributions ship Jackson 3.1 and are not affected. See <a href="/manual/3.0/user-guide/spring-boot-integration/version-compatibility/">Spring Boot Version Compatibility</a>. To keep Jackson on 3.1:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="c">&lt;!-- with spring-boot-starter-parent --&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;properties&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;jackson-bom.version&gt;</span>3.1.8<span class="nt">&lt;/jackson-bom.version&gt;</span>
@@ -5119,7 +5087,7 @@ The update from <code>2.2</code> to <code>3.0</code> ships <strong>two</strong> 
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;type&gt;</span>pom<span class="nt">&lt;/type&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;scope&gt;</span>import<span class="nt">&lt;/scope&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/dependency&gt;</span>
-</span></span></code></pre></div><p>With CIB seven 3.0.0, an application that cannot avoid Jackson 3.2 can keep the resource type of filters as follows. CIB seven 3.0.1 no longer needs this, and it does not help with the modification instructions, which are fixed for CIB seven 3.1. Register your own <code>ContextResolver&lt;ObjectMapper&gt;</code> in the JAX-RS application of the REST API, in place of <code>JacksonConfigurator</code>. Build its mapper from <code>JacksonConfigurator.configureObjectMapper().rebuild()</code> and enable <code>MapperFeature.EXTERNAL_TYPE_ID_ALWAYS_VISIBLE</code>, which exists since Jackson 3.2. CIB seven has not tested this workaround; it was reported to work with Jackson 3.2.4.</p>
+</span></span></code></pre></div><p>Only if an application cannot avoid Jackson 3.2: register your own <code>ContextResolver&lt;ObjectMapper&gt;</code> in the JAX-RS application of the REST API, in place of <code>JacksonConfigurator</code>. Build its mapper from <code>JacksonConfigurator.configureObjectMapper().rebuild()</code> and enable <code>MapperFeature.EXTERNAL_TYPE_ID_ALWAYS_VISIBLE</code>, which exists since Jackson 3.2. CIB seven has not tested this workaround; it was reported to work with Jackson 3.2.4.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="nd">@Provider</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nd">@Produces</span><span class="p">({</span><span class="s">&#34;application/json&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;application/hal+json&#34;</span><span class="p">})</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AcmeJacksonConfigurator</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">ContextResolver</span><span class="o">&lt;</span><span class="n">ObjectMapper</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">

@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4495,42 +4463,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">bpm</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l">org.cibseven.webapp.providers.SevenDirectProvider</span><span class="w">
 </span></span></span></code></pre></div><p>In the Enterprise Edition, use <code>org.cibseven.webapp.providers.SevenDirectProviderEE</code>. If an Enterprise Edition configuration names the community class <code>SevenDirectProvider</code>, the webclient starts <code>SevenDirectProviderEE</code> in its place and logs a warning; set the enterprise class to silence it.</p>
-<p>CIB seven Run, the Tomcat and WildFly distributions, the Docker images and the Spring Boot starter <code>cibseven-bpm-spring-boot-starter-webapp-core</code> include the Direct Provider, so no further setting is needed there.</p>
-
-<h4 id="dependency">Dependency</h4>
-<p>The Direct Provider is built and released with the process engine, in the version of the engine (Enterprise Edition: with the suffix <code>-ee</code>, for example <code>3.0.1-ee</code>). This is the case since <code>3.0.1</code> and <code>2.2.6</code>; its Maven coordinates and its package stayed the same:</p>
-<table class="table-2col">
-  <thead>
-    <tr>
-      <th>Edition</th>
-      <th>Artifact</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Community Edition</td>
-      <td><code>org.cibseven.webapp:cibseven-direct-provider</code></td>
-    </tr>
-    <tr>
-      <td>Enterprise Edition</td>
-      <td><code>org.cibseven.webapp:cibseven-direct-provider-ee</code>, which brings <code>cibseven-direct-provider</code> with it</td>
-    </tr>
-  </tbody>
-</table>
-<p>The webclient artifacts <code>cibseven-webclient-core</code> and <code>cibseven-webclient-web</code> (Enterprise Edition: <code>cibseven-webclient-core-ee</code> and <code>cibseven-webclient-web-ee</code>) do not contain it. Add it yourself if you use the Direct Provider</p>
-<ul>
-<li>
-<p>in your own application on <code>cibseven-webclient-core</code> without the Spring Boot starter: add the artifact as a Maven dependency, which brings its dependencies with it, for example:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;dependency&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;groupId&gt;</span>org.cibseven.webapp<span class="nt">&lt;/groupId&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;artifactId&gt;</span>cibseven-direct-provider<span class="nt">&lt;/artifactId&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;version&gt;</span>${cibseven.version}<span class="nt">&lt;/version&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/dependency&gt;</span>
-</span></span></code></pre></div></li>
-<li>
-<p>in a webclient war that you deploy into Tomcat or WildFly yourself: put the artifact and what it needs beyond the war into <code>WEB-INF/lib</code>, as the distributions do. These are <code>cibseven-direct-provider</code> (Enterprise Edition: and <code>cibseven-direct-provider-ee</code>), <code>org.cibseven.bpm:cibseven-engine-rest-core</code>, <code>commons-fileupload:commons-fileupload</code>, <code>tools.jackson.jakarta.rs:jackson-jakarta-rs-base</code> and <code>tools.jackson.jakarta.rs:jackson-jakarta-rs-json-provider</code>, in the versions of your CIB seven release.</p>
-</li>
-</ul>
+<p>No further setting is needed. The Direct Provider is part of the webclient; there is no extra dependency to add.</p>
 
 <h4 id="engineresturl-is-not-needed"><code>engineRest.url</code> is not needed</h4>
 <p>With the Direct Provider, the webclient does not use the engine REST API, so you do not need to set <a href="/manual/3.0/webapps/configuration-options/core-configuration/#tr-cibseven-webclient-enginerest"><code>cibseven.webclient.engineRest.url</code></a> or <code>cibseven.webclient.engineRest.path</code>. This includes the login: the user&rsquo;s password is checked by the engine&rsquo;s identity service directly. The engine REST API does not have to be deployed for the webclient, and it does not have to accept the webclient&rsquo;s tokens.</p>
@@ -4565,7 +4498,6 @@
         <li><a href="#when-to-use-it">When to use it</a></li>
         <li><a href="#configuration">Configuration</a>
           <ul>
-            <li><a href="#dependency">Dependency</a></li>
             <li><a href="#engineresturl-is-not-needed"><code>engineRest.url</code> is not needed</a></li>
             <li><a href="#engines">Engines</a></li>
             <li><a href="#authorizations">Authorizations</a></li>

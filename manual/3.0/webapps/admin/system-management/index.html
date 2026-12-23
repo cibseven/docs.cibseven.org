@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4535,11 +4503,11 @@ section explains how to activate a license through the CIB seven webclient UI.</
        /></span>
 </figure>
 </p>
-<p>If you have the permission <code>SET</code> (or <code>ALL</code>) on the CIB seven <code>System</code> resource, insert your company&rsquo;s license key for CIB seven and view
+<p>If you have CIB seven <code>system</code> authorizations, insert your company&rsquo;s license key for CIB seven and view
 some License Key details such as the customer name and the validity of the license key. The System setting menu
 offers the possibility to enter another license, for instance when your existing license is expiring and you want
 to enter a new license key.</p>
-<p>If you do not have this permission, please contact your administrator so that they can enter the license.</p>
+<p>If you do not have CIB seven <code>system</code> authorizations, please contact your administrator so that they can enter the license.</p>
 <p>In case you are running CIB seven locally, you can use this URL to enter the license key:
 <br>
 <a href="http://localhost:8080/webapp-ee/#/seven/auth/admin/system/license-key">http://localhost:8080/webapp-ee/#/seven/auth/admin/system/license-key</a>. In CIB seven Run, the webclient is at <code>/webapp/</code> instead: <a href="http://localhost:8080/webapp/#/seven/auth/admin/system/license-key">http://localhost:8080/webapp/#/seven/auth/admin/system/license-key</a>.</p>
@@ -4552,25 +4520,6 @@ to enter a new license key.</p>
 </figure>
 
 
-<h3 id="license-expiry-notice">License expiry notice</h3>
-<p>Before the license expires, the users who may change it see a warning in the banner under the header:</p>
-<ul>
-<li>from 30 days before the expiry date, a <em>Warning</em> with the date. It can be dismissed: it then stays
-hidden in that browser until the license expires, or until a license with another expiry date is
-entered</li>
-<li>once the license has expired, a <em>Critical</em> notice that cannot be dismissed</li>
-</ul>
-<p>Both link to the License Key page. Entering a new license there updates the notice right away. The
-banner checks the license every six hours otherwise, and when the page is loaded. So other open tabs
-and browsers follow within six hours, and in a page left open without a reload a warning or the expiry
-shows up at most six hours late.</p>
-<p>Only users with the <code>SET</code> permission on the <strong>System</strong> resource, the same permission that enters the
-license key, see the notice. With authorization switched off in the engine, every user sees it. A
-license without an expiry date never shows one. The notice comes without switching on
-<a href="/manual/3.0/webapps/admin/notifications/">notifications</a> and needs no datasource. The warning
-period is set with
-<a href="/manual/3.0/webapps/configuration-options/core-configuration/#tr-cibseven-webclient-license-expirywarningdays"><code>cibseven.webclient.license.expiryWarningDays</code></a>.</p>
-
     </div>
   </div>
 </div>
@@ -4581,11 +4530,7 @@ period is set with
   <ul>
     <li><a href="#diagnostics">Diagnostics</a></li>
     <li><a href="#execution-metrics">Execution Metrics</a></li>
-    <li><a href="#cib-seven-license-key">CIB seven License Key</a>
-      <ul>
-        <li><a href="#license-expiry-notice">License expiry notice</a></li>
-      </ul>
-    </li>
+    <li><a href="#cib-seven-license-key">CIB seven License Key</a></li>
   </ul>
 </nav>
   <div class="docs-banner" style="display:none">

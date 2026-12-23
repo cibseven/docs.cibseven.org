@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4551,24 +4519,7 @@
 <p><strong>WildFly:</strong> the image has no users. Create the first administrator with the setup page or configure LDAP and the Administrator Authorization Plugin, see <a href="/manual/3.0/installation/kubernetes/wildfly/#example-application-and-first-administrator">Example Application and First Administrator</a>.</p>
 
 <h2 id="license-key">License Key</h2>
-<p>The chart does not install the license key. Enter it once in the webclient as a user with <code>SET</code> (or <code>ALL</code>) on the <code>System</code> resource, see <a href="/manual/3.0/webapps/admin/system-management/#cib-seven-license-key">CIB seven License Key</a>. Starting with CIB seven 2.2, the key is stored in the engine database and is then valid for all replicas that use this database, see <a href="/manual/3.0/user-guide/license-use/#storing-the-license-key-in-the-database">Storing the License Key in the Database</a>.</p>
-<p>You can also provide the key as a file. Keep the content of <code>cibseven-license.txt</code> in a Secret that you create with <code>kubectl</code>, mount it, and point the webclient to it with <code>cibseven.webclient.license.file.path</code>:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">kubectl create secret generic cibseven-license -n cibseven --from-file<span class="o">=</span>cibseven-license.txt
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">volumes</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">license</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">secret</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">secretName</span><span class="p">:</span><span class="w"> </span><span class="l">cibseven-license</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">mounts</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="l">/opt/cibseven/license</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">readOnly</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="nt">configmaps</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">env</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">CIBSEVEN_WEBCLIENT_LICENSE_FILE_PATH</span><span class="p">:</span><span class="w"> </span><span class="l">/opt/cibseven/license/cibseven-license.txt</span><span class="w">
-</span></span></span></code></pre></div><p>The webclient uses a valid key from the file when the database holds no key it can use: no key at all, a key it cannot decrypt because the JWT secrets of the webclient and the engine differ, or an engine older than <code>2.2.0</code>. Starting with <code>3.0.1</code> and <code>2.2.6</code>, it also uses the file when the stored key has expired or is invalid. It then saves the key in the database when a user who is allowed to set the license opens the webclient, see <a href="/manual/3.0/user-guide/license-use/#through-a-license-file">Through a License File</a> and <a href="/manual/3.0/user-guide/license-use/#renewing-a-license-key">Renewing a License Key</a>. Kubernetes updates the mounted file some time after the Secret changes, and the webclient reads it again without a restart. Do not mount the Secret with <code>subPath</code>: Kubernetes then does not update the file when the Secret changes.</p>
-<p>Starting with <code>3.0.1</code> and <code>2.2.6</code>, you can renew the key this way: replace the local <code>cibseven-license.txt</code> and update the Secret. When the stored key has expired, the webclient uses the new key from the file and saves it in the database.</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">kubectl create secret generic cibseven-license -n cibseven --from-file<span class="o">=</span>cibseven-license.txt <span class="se">\
-</span></span></span><span class="line"><span class="cl">  --dry-run<span class="o">=</span>client -o yaml <span class="p">|</span> kubectl apply -n cibseven -f -
-</span></span></code></pre></div><p>Up to <code>3.0.0</code> and <code>2.2.5</code>, the key from the file is saved in the database the first time an administrator opens the webclient, and from then on the file is ignored, even after that key has expired. In these versions, enter the new key on the license page instead.</p>
+<p>The chart does not install the license key. Enter it once in the webclient as a user with <code>system</code> authorizations, see <a href="/manual/3.0/webapps/admin/system-management/#cib-seven-license-key">CIB seven License Key</a>. Starting with CIB seven 2.2, the key is stored in the engine database and is then valid for all replicas that use this database, see <a href="/manual/3.0/user-guide/license-use/#storing-the-license-key-in-the-database">Storing the License Key in the Database</a>.</p>
 <p>Open the webclient over HTTPS. Licensed features need a service worker in the browser, which only runs over HTTPS or on <code>localhost</code>, see <a href="/manual/3.0/user-guide/license-use/#https-and-service-workers">HTTPS and Service Workers</a>.</p>
 
 <h2 id="webclient-jwt-secret">Webclient JWT Secret</h2>

@@ -14,7 +14,7 @@
   <meta name="author" content="CIB software, CIB seven community" />
   
 
-  <title>CIB seven 3.0.1 EE - Release Notes | docs.cibseven.org</title>
+  <title>Element Templates in a Desktop Modeler | docs.cibseven.org</title>
 
   <meta name="generator" content="Hugo 0.162.1">
   <link rel="shortcut icon" href="/manual/3.0/img/favicon.ico" type="image/x-icon" />
@@ -22,7 +22,7 @@
   
 
   <link rel="stylesheet" href="/manual/3.0/css/docs.d2e9774e30cae31dfcbd7bb79d908c10a2b3729b2542d23e1acba54b2b86c785.css" integrity="sha256-0ul3TjDK4x38vXu3nZCMEKKzcpslQtI&#43;GsulSyuGx4U=">
-  <link rel="canonical" href="https://docs.cibseven.org/manual/3.0/release-notes/release-notes-3.0.1-ee/" />
+  <link rel="canonical" href="https://docs.cibseven.org/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" />
 </head>
 <body class="">
 
@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4448,256 +4416,86 @@
 <div class="page-content">
   <div class="container-fluid">
     <div class="col-xs-12 content-header">
-      <h1 class="page-title">CIB seven 3.0.1 EE - Release Notes</h1>
+      <h1 class="page-title">Element Templates in a Desktop Modeler</h1>
     </div>
 
     <div class="col-xs-12 content-text">
-      <p><em>Release Date: December 18, 2026</em></p>
+      <p>The element templates of CIB seven are written in the element templates JSON format. The CIB seven Modeler loads them by itself, see <a href="/manual/3.0/webapps/modeler/user-guide/element-templates/">Element Templates</a>. A desktop modeler that reads this format can use them too, once it has the template files.</p>
 
-<h3 id="highlights">Highlights</h3>
+<h2 id="the-templates">The Templates</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Template</th>
+      <th>Applies to</th>
+      <th>Comes in</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>CIB seven - AI Agent</strong></td>
+      <td>service task</td>
+      <td>the AI agent connector, <code>cibseven-connect-ai-agent-&lt;version&gt;.jar</code></td>
+    </tr>
+    <tr>
+      <td><strong>CIB seven AI Agent (ad hoc sub process)</strong></td>
+      <td>ad hoc sub-process</td>
+      <td>the AI agent connector</td>
+    </tr>
+    <tr>
+      <td><strong>CIB seven - Knowledge Ingestor</strong></td>
+      <td>service task</td>
+      <td>the AI agent connector</td>
+    </tr>
+    <tr>
+      <td><strong>CIB seven - HTTP Connector</strong></td>
+      <td>service task</td>
+      <td>the HTTP connector, <code>cibseven-connect-http-client-&lt;version&gt;.jar</code></td>
+    </tr>
+    <tr>
+      <td><strong>CIB seven - SOAP Connector</strong></td>
+      <td>service task</td>
+      <td>the SOAP connector, <code>cibseven-connect-soap-http-client-&lt;version&gt;.jar</code></td>
+    </tr>
+  </tbody>
+</table>
+<p>Each jar holds its templates under <code>element-templates/</code>. Take the templates of the CIB seven version your engine runs: a template writes exactly the parameters that version reads.</p>
+
+<h2 id="getting-the-files">Getting the Files</h2>
+<p>The command below takes the templates out of the connector jars and the engine jar of an unpacked distribution, wherever they lie: in Run, <code>configuration/userlib/</code> and <code>configuration/userlib-ai/</code>; in Tomcat, <code>lib/</code> and <code>lib-ai/</code>; in WildFly, the modules under <code>modules/</code> (the engine in <code>modules/org/cibseven/bpm/cibseven-engine/main/</code>). In WildFly the AI agent templates are also files already, in <code>standalone/configuration/element-templates/</code>.</p>
+<p>In Run, the engine is packed inside <code>internal/cibseven-bpm-run-core.jar</code>, so the command does not find the ad hoc sub-process template there; take it from the engine jar of the Tomcat or WildFly distribution of the same version.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># run in the folder of the diagrams; &lt;distribution&gt; is the unpacked CIB seven distribution</span>
+</span></span><span class="line"><span class="cl">mkdir -p .camunda/element-templates
+</span></span><span class="line"><span class="cl">find &lt;distribution&gt; -name <span class="s1">&#39;cibseven-connect-*.jar&#39;</span> -o -name <span class="s1">&#39;cibseven-engine-[0-9]*.jar&#39;</span> <span class="p">|</span> <span class="k">while</span> <span class="nb">read</span> -r jar<span class="p">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">  unzip -j -o -q <span class="s2">&#34;</span><span class="nv">$jar</span><span class="s2">&#34;</span> <span class="s1">&#39;element-templates/*.json&#39;</span> -d .camunda/element-templates 2&gt;/dev/null
+</span></span><span class="line"><span class="cl"><span class="k">done</span>
+</span></span><span class="line"><span class="cl">ls .camunda/element-templates
+</span></span></code></pre></div>
+<h2 id="where-the-desktop-modeler-looks">Where the Desktop Modeler Looks</h2>
 <ul>
-<li><strong>Security</strong> The webclient no longer puts the login token into URLs, and deploying from the Modeler to another CIB seven instance asks for credentials of that instance instead of sending the current session</li>
-<li><strong>Security</strong> 46 CVEs resolved (4 Critical, 15 High, 19 Medium, 8 Low), among them <code>CVE-2026-110879</code> (<code>jackson-databind</code>), <code>CVE-2026-119078</code> (<code>commons-codec</code>, except in the WildFly distribution), <code>CVE-2026-82617</code> (<code>opennlp-tools</code> in the AI Agent Connector) and <code>CVE-2026-133325</code> (Apache Tomcat), and the others by the Apache Tomcat, WildFly, MyBatis, <code>org.json</code> and Alpine base image updates</li>
-<li><strong><a href="/manual/3.0/webapps/admin/system-management/#license-expiry-notice">License expiry notice</a></strong> <em>(EE exclusive)</em> Users who may change the license see a notice in the webclient before the license expires, and a renewed license file is used even if the engine still holds the expired key</li>
-<li><strong><a href="/manual/3.0/reference/connect/ai-agent-connector/">AI Agent Connector</a></strong> Limit the output tokens, the time and the temperature of a model call in the element templates, and run an <a href="/manual/3.0/user-guide/process-engine/agentic-ad-hoc-subprocess/">agentic ad hoc sub process</a> <em>(beta)</em> with tools on the default model</li>
-<li><strong><a href="/manual/3.0/user-guide/process-engine/ad-hoc-subprocess/">Ad hoc sub process</a></strong> A Modeler template for the plain ad hoc sub process, and all templates of CIB seven in one category with a link to their page in the manual</li>
-<li><strong>Webclient</strong> The process definition and process instance pages load faster and explain what is missing instead of staying empty, and task cards show the process name also for tasks of older process versions</li>
-</ul>
-
-<h3 id="configuration-changes">Configuration Changes</h3>
+<li><strong>Next to the diagrams</strong>: a folder <code>.camunda/element-templates/</code> in the folder of the diagram or in any folder above it. Keep it with the diagrams in version control, so that everyone who opens them has the same templates.</li>
+<li><strong>For one user, for all diagrams</strong>: the folder <code>resources/element-templates/</code> in the modeler&rsquo;s user data folder:
 <ul>
-<li>New server default for the reasoning effort of the <a href="/manual/3.0/reference/connect/ai-agent-connector/installation/#setting-the-default-reasoning-effort">AI Agent Connector</a>: system property <code>cibseven.connect.ai-agent.defaultReasoningEffort</code> or environment variable <code>CIBSEVEN_CONNECT_AI_AGENT_DEFAULT_REASONING_EFFORT</code> (default: not set; the property wins over the variable). It applies when the activity sets no <em>Reasoning effort</em>, to every endpoint and model, on Chat Completions and on the Responses API, and is sent as it is. Only where OpenAI requires <code>none</code>, for the default model <code>gpt-6-luna</code> on <code>api.openai.com</code> with tools over Chat Completions, the connector still sends <code>none</code> instead. The <code>default.yml</code> of CIB seven Run describes the setting</li>
-<li>New webclient property <a href="/manual/3.0/webapps/configuration-options/core-configuration/#tr-cibseven-webclient-license-expirywarningdays"><code>cibseven.webclient.license.expiryWarningDays</code></a> (default <code>30</code>): how many days before the expiry date the license expiry notice starts; <code>0</code> shows it only on the expiry date <em>(EE exclusive)</em></li>
+<li>Windows: <code>%APPDATA%\camunda-modeler\resources\element-templates</code></li>
+<li>macOS: <code>~/Library/Application Support/camunda-modeler/resources/element-templates</code></li>
+<li>Linux: <code>~/.config/camunda-modeler/resources/element-templates</code></li>
 </ul>
-
-<h3 id="new-features">New Features</h3>
-
-<h4 id="license-ee-exclusive">License <em>(EE exclusive)</em></h4>
-<ul>
-<li><strong><a href="/manual/3.0/webapps/admin/system-management/#license-expiry-notice">License expiry notice</a></strong>: users with the permission <code>SET</code> on the resource <code>System</code> (all users when authorization is off) see a warning in the banner below the header from <code>cibseven.webclient.license.expiryWarningDays</code> days (default <code>30</code>) before the license expires, with the expiry date and a link to the license key page. The warning can be dismissed in the browser until the license expires or a license with another expiry date is installed. Once the license has expired, a notice is shown that cannot be dismissed. The notice works with the notifications switched off and needs no datasource; a license without an expiry date never shows it</li>
+</li>
 </ul>
+<p>Restart the modeler after adding or replacing files. A diagram stores the template&rsquo;s <code>id</code> and <code>version</code> on each element it was applied to; replace the files with those of a newer CIB seven version when you upgrade the engine.</p>
 
-<h4 id="ai-agent-connector">AI Agent Connector</h4>
-<ul>
-<li>The AI Agent and the AI Agent Ad Hoc Sub Process templates have a new last group, <em>Model settings</em>, with <em>Max output tokens</em>, <em>Timeout</em> and <em>Temperature</em> (inputs <code>maxOutputTokens</code>, <code>timeout</code> and <code>temperature</code>). Empty fields are not sent, so the provider&rsquo;s default applies, and a wrong value fails the call before the model is called. The template versions are raised (AI Agent <code>2</code> to <code>3</code>, AI Agent Ad Hoc Sub Process <code>1</code> to <code>2</code>), so the Modeler offers the update for elements created with the older template. See <a href="/manual/3.0/reference/connect/ai-agent-connector/configuring-the-agent/#the-element-template-and-its-field-groups">The Element Template and Its Field Groups</a></li>
-<li>The reasoning effort can be set for the whole server, see Configuration Changes</li>
-</ul>
+<h2 id="what-you-see">What You See</h2>
+<p>In the template chooser, type a word of a template&rsquo;s name or description to filter them.</p>
+<p>After a template is applied, the properties panel shows the fields of the element itself in their groups, for example <strong>Limits</strong> and <strong>Memory</strong> of the AI agent ad hoc sub-process. The fields that go to the connector of the task (<code>camunda:Connector</code>), such as Message, Instruction and Model, are shown together in one group <strong>Custom properties for scope &lt;camunda:Connector&gt;</strong>, in the order of the template. The CIB seven Modeler shows the same fields in their groups (Input, Agent, Memory, RAG, &hellip;).</p>
+<figure class="image">
+  <span><img
+      src="../img/element-templates-desktop-connector-fields.png"
+      
+          title="The AI Agent template in a desktop modeler: the connector&#39;s fields in one group, in the template&#39;s order"
+       /></span>
+</figure>
 
-<h4 id="element-templates">Element Templates</h4>
-<ul>
-<li>New Modeler template <strong>CIB seven - Ad Hoc Sub Process</strong> for the plain <a href="/manual/3.0/user-guide/process-engine/ad-hoc-subprocess/">ad hoc sub process</a>, without an AI agent: named fields with descriptions and an input check for the variables to activate, the output collection and the output element. It ships in the engine jar, so it is available with or without the AI Agent Connector; on WildFly it is copied to <code>standalone/configuration/element-templates</code> with the AI templates</li>
-<li>The template of the <a href="/manual/3.0/user-guide/process-engine/agentic-ad-hoc-subprocess/">agentic ad hoc sub process</a> <em>(beta)</em> is renamed from <strong>CIB seven AI Agent (ad hoc sub process)</strong> to <strong>CIB seven - AI Agent Ad Hoc Sub Process</strong>, like the other templates. Its id is unchanged, so existing models keep working</li>
-<li>The templates of CIB seven (AI Agent, AI Agent Ad Hoc Sub Process, Knowledge Ingestor, HTTP connector, SOAP connector and ad hoc sub process) share the category <strong>CIB seven</strong> in the template chooser of the Modeler, and the AI and ad hoc templates link their page in the manual. See <a href="/manual/3.0/reference/connect/ai-agent-connector/installation/#element-templates-in-the-modeler">Element templates in the Modeler</a></li>
-<li>The hints of the AI Agent template are shorter, and the <em>Documents</em> hint no longer promises that a PDF always reaches the model as a PDF</li>
-</ul>
-
-<h3 id="enhancements">Enhancements</h3>
-<p>Update steps and details: <a href="/manual/3.0/update/patch-level/#300-to-301">Patch Level Update, 3.0.0 to 3.0.1</a>.</p>
-<ul>
-<li><strong>Direct Provider built with the engine.</strong> The <a href="/manual/3.0/webapps/configuration-options/core-configuration/direct-provider/">Direct Provider</a> (<code>org.cibseven.webapp:cibseven-direct-provider-ee</code>, class <code>org.cibseven.webapp.providers.SevenDirectProviderEE</code>) is now built and released with the process engine (<code>3.0.1-ee</code>); its coordinates and package stay the same. CIB seven Run, the Tomcat and WildFly distributions, the Docker images and the Spring Boot starter <code>cibseven-bpm-spring-boot-starter-webapp-core</code> include it as before. If you use it in your own application on <code>cibseven-webclient-core-ee</code> or in the webclient war <code>cibseven-webclient-web-ee</code>, add <code>org.cibseven.webapp:cibseven-direct-provider-ee</code> <code>3.0.1-ee</code> and its dependencies, as the distributions do</li>
-<li><strong>AI Agent Connector: time limit for Responses API calls.</strong> With a reasoning summary, the <a href="/manual/3.0/reference/connect/ai-agent-connector/">AI Agent Connector</a> calls the Responses API. A model call there now waits at most four minutes, below the lock time of the job executor. For models that need longer, set the new input <code>timeout</code> (field <em>Timeout</em> in the group <em>Model settings</em>, an ISO 8601 duration such as <code>PT10M</code>). Chat Completions calls keep their 60 seconds per attempt</li>
-</ul>
-
-<h3 id="improvements-in-permission-handling">Improvements in Permission Handling</h3>
-<ul>
-<li><strong>Modeler: credentials for deploying to another instance.</strong> <em>Deploy in another instance</em> in the deploy dialog of the <a href="/manual/3.0/webapps/modeler/">Modeler</a> now deploys with credentials for that instance and never sends the session token of the webclient to the URL entered in the dialog. <em>As another user</em> is switched on and locked while <em>Deploy in another instance</em> is on, and <strong>Deploy</strong> and <strong>Start process</strong> are enabled once a user name and password, or a token, for that instance are entered. See <a href="/manual/3.0/webapps/modeler/user-guide/bpmn-modeling/#deploying-to-cib-seven-engine">Deploying to CIB seven Engine</a></li>
-<li><strong>AI assistant protected by the modeler <code>ACCESS</code> permission</strong> <em>(EE exclusive)</em>. The endpoints of the <a href="/manual/3.0/webapps/modeler/user-guide/bpmn-ai-chat/">BPMN AI Agent</a> (<code>services/v1/agent</code>: configuration, chat, streaming, cancel) now check the application permission <code>ACCESS</code> on <code>modeler</code>, like the other modeler endpoints since 3.0.0, so only users with access to the Modeler can use the AI assistant. Users of the AI assistant need <code>ACCESS</code> on the application <code>modeler</code>. See <a href="/manual/3.0/webapps/modeler/configuration/authentication/">Authentication</a></li>
-</ul>
-
-<h3 id="bug-fixes">Bug Fixes</h3>
-
-<h4 id="security">Security</h4>
-<ul>
-<li>The deployment view sent the login token of the user as a URL query value when it showed a form or HTML resource, so the token could end up in the access logs of servers and proxies and in the browser history. The <code>Authorization</code> header now authenticates the request; the <code>token</code> query value of <code>GET services/v1/process/deployments/{deploymentId}/resources/{resourceId}/data</code> is optional and ignored</li>
-<li><em>Deploy in another instance</em> in the Modeler sent the session token of the webclient to the URL entered in the dialog; it now requires credentials for that instance, see Improvements in Permission Handling</li>
-<li>The endpoints of the BPMN AI Agent did not check the modeler <code>ACCESS</code> permission, so users without access to the Modeler could still use the language model; they now answer HTTP 403, see Improvements in Permission Handling <em>(EE exclusive)</em></li>
-</ul>
-
-<h4 id="process-engine">Process Engine</h4>
-<ul>
-<li>Fetching external tasks (<code>fetchAndLock</code>) no longer fails with HTTP 500 (<code>NullPointerException</code>) when the process instance of a task ends at the same time, for example because another worker completed its last task; the task is skipped</li>
-<li>Job queries that combine two of job id, job id list, job definition id, activity id and process instance id list, user operation log queries that combine two of deployment id, process definition id and process definition key, and historic decision instance queries with both a decision instance id and an id list (also in asynchronous deletions) failed with an SQL syntax error</li>
-<li>A worker that locks its external task again with <code>ExternalTaskService#lock</code> during the retry pause after a failure now gets a <code>fetched</code> entry in the external task log, since this starts a new attempt. See <a href="/manual/3.0/user-guide/process-engine/external-tasks/#history-of-fetches">History of Fetches</a></li>
-<li>Saving a task filter now also checks the expressions in its <code>or()</code> branches, as for the top-level query: an expression outside the <a href="/manual/3.0/user-guide/process-engine/securing-custom-code/#task-filter-expression-whitelist">task filter expression whitelist</a>, or any expression with <code>enableExpressionsInStoredQueries=false</code>, is rejected with HTTP 400 when the filter is saved. Before, such a filter was saved and then failed with HTTP 400 every time it was run</li>
-<li>Expressions with method calls, such as <code>${myBean.doSomething()}</code>, failed with <code>UnsupportedOperationException</code> in the <a href="/manual/3.0/user-guide/quarkus-integration/">Quarkus Extension</a>. <code>CdiResolver#getWrappedResolver()</code> and <code>CdiResolver#wrapContext()</code> are deprecated for removal</li>
-</ul>
-
-<h4 id="rest-api">REST API</h4>
-<ul>
-<li>In applications that use Jackson <code>3.2</code>, creating a filter failed with HTTP 400 (<code>invalid resource type 'null'</code>), since the filter lost its resource type. CIB seven ships Jackson <code>3.1.8</code>. Jackson <code>3.2</code> is still not supported in 3.0.x, since the REST API cannot read process instance modification instructions with it</li>
-</ul>
-
-<h4 id="process-definitions-and-instances">Process Definitions and Instances</h4>
-<ul>
-<li>Opening or reloading a process definition or process instance page no longer sends each request twice, and a process instance is shown on its own process definition, also when a shared definition without tenant was started for a tenant</li>
-<li>The process instance page warns when the instance does not exist, when its definition cannot be loaded or when it belongs to another process, instead of showing an empty page. It shows the active activities of a suspended instance, stays shown when its activity tree, history, parent, definition details or versions cannot be loaded, and requests no activity history with the <a href="/manual/3.0/user-guide/process-engine/history/history-configuration/">history level</a> <code>none</code></li>
-<li>Refreshing and deleting the versions of a process definition use the tenant of the open definition</li>
-<li>The <a href="/manual/3.0/webapps/cockpit/bpmn/process-instance-view/#variables-tab"><em>Variables</em> tab</a> of a process instance lists its variables with one engine call, so large variables are no longer fetched and returned up to three times</li>
-<li>Scheduling the suspension of a process definition over the webclient REST API with an <code>executionDate</code> failed, because the webclient sent malformed JSON to the engine</li>
-<li>The link from the variable log opened a process instance of a tenant without its tenant, so the page reported that the process definition was not found <em>(EE exclusive)</em></li>
-</ul>
-
-<h4 id="tasklist">Tasklist</h4>
-<ul>
-<li>Task cards show the name of the task&rsquo;s own process definition version; tasks of older versions showed no or the wrong process name</li>
-<li>A saved <em>Process variables</em> criterion of a task filter is shown in the filter dialog again, so it can be edited and deleted there</li>
-</ul>
-
-<h4 id="admin">Admin</h4>
-<ul>
-<li>Searching users by first or last name in Admin &gt; Users was case-sensitive, so a name typed in lower case found nothing; the search now ignores upper and lower case. The list also no longer shows the result of an older search that answers late, and a deleted user disappears from the search results</li>
-</ul>
-
-<h4 id="forms">Forms</h4>
-<ul>
-<li>Submitting a deployed form that fails, because the task or process instance no longer exists, the task is not assigned to the submitting user or the variables are not accepted, shows a readable message instead of &ldquo;Request failed with status code 404&rdquo;; the cause is logged on the server</li>
-</ul>
-
-<h4 id="modeler">Modeler</h4>
-<ul>
-<li>Saving a diagram while a collapsed sub-process is open (drill-down), also by autosave, no longer overwrites the stored process name and key with the name and id of the sub-process, which could also report a false &ldquo;key already exists&rdquo;</li>
-<li>A form id changed in the form editor is now saved; before, the stored form id kept the old value, so a <code>formRef</code> to the new id was not found in the deploy dialog and two forms could end up with the same id. Renaming a form to an id that another form in the same folder uses is refused</li>
-<li>The element template loader no longer overwrites templates that users created or changed, and no longer activates hidden templates again at every start; it only updates the templates it loaded itself and that nobody changed since. See <a href="/manual/3.0/webapps/modeler/user-guide/element-templates/#auto-loading-templates-from-files">Auto-Loading Templates from Files</a></li>
-</ul>
-
-<h4 id="modeler-ee-exclusive">Modeler <em>(EE exclusive)</em></h4>
-<ul>
-<li>The edit lock of a diagram or form is released when the page is reloaded or closed; before, it stayed until it expired. The form lock dialog in English no longer says &ldquo;Formular&rdquo;</li>
-<li><a href="/manual/3.0/webapps/modeler/user-guide/template-management/">Template management</a> showed templates excluded by id or id wildcard in <code>modeler.excludeTemplates</code> of <code>config.json</code> as visible; they now show <em>Disabled in <code>config.json</code></em> with the eye locked, as templates excluded by name prefix already did. Hiding or showing a template with its eye no longer changes the exclusion list of the running session, which could make the Modeler offer a template excluded by id until the next reload</li>
-</ul>
-
-<h4 id="ai-agent-connector-1">AI Agent Connector</h4>
-<ul>
-<li>An <a href="/manual/3.0/user-guide/process-engine/agentic-ad-hoc-subprocess/">agentic ad hoc sub process</a> <em>(beta)</em> on the default model (<code>gpt-6-luna</code> on <code>api.openai.com</code>, with model, base URL and reasoning effort left empty) failed on every turn, since OpenAI rejects Chat Completions requests with tools unless the reasoning effort is <code>none</code></li>
-<li>Custom HTTP headers are now also sent on the Responses API, which the connector uses with a reasoning summary. Before, they were dropped with a warning, so a gateway lost, for example, its accounting tags or its own authorization</li>
-</ul>
-
-<h4 id="distributions">Distributions</h4>
-<ul>
-<li>The start scripts of the Tomcat and WildFly distributions (<code>start-cibseven.sh</code>) and of CIB seven Run (<code>run.sh</code>) generated an invalid <code>jwtSecret</code> for the webclient if the environment set <code>LC_ALL</code> to a UTF-8 locale, so the webclient did not start (<code>Error creating bean with name 'baseUserProvider'</code>). The generated secret is now always alphanumeric. In an installation where this happened, delete the generated <code>cibseven-webclient.properties</code> file; the start script creates it again on the next start</li>
-</ul>
-
-<h4 id="direct-provider">Direct Provider</h4>
-<p>The <a href="/manual/3.0/webapps/configuration-options/core-configuration/direct-provider/">Direct Provider</a>, which connects the webclient to a process engine in the same application:</p>
-<ul>
-<li>GET requests bind their query parameters like the engine REST API: comma-separated lists such as <code>decisionDefinitionKeyIn</code> are split, and invalid parameters are answered with HTTP 400 instead of HTTP 500. This also fixes the empty candidate list of <em>Delete decision instances</em> in Batch Operations</li>
-<li>Deleting batches with cascade and recalculating the due date of a job no longer fail when the flag is sent as a JSON boolean</li>
-<li>The instance counts of the process versions are read with count queries instead of loading the instances, and the process definition names of the task list are read in one query</li>
-<li>The reports pass list parameters to the engine as one comma-separated value, and invalid report parameters (date, <code>reportType</code>, <code>periodUnit</code>, <code>groupBy</code>) are answered with HTTP 400 instead of HTTP 500 <em>(EE exclusive)</em></li>
-<li>The history cleanup configuration returns the batch window times in the format of the engine REST API (<code>+0000</code> instead of <code>+00:00</code>) <em>(EE exclusive)</em></li>
-</ul>
-
-<h4 id="license-ee-exclusive-1">License <em>(EE exclusive)</em></h4>
-<ul>
-<li>If the license key stored in the process engine had expired or was invalid, the webclient ignored the license file and the licensed features were blocked, even if the file held a renewed key. It now uses the valid key from the file and saves it in the database the next time a user who may set the license opens the webclient; a failed read of the engine&rsquo;s license no longer overwrites the stored key. See <a href="/manual/3.0/user-guide/license-use/#when-the-webclient-uses-the-file">When the Webclient Uses the File</a></li>
-</ul>
-
-<h4 id="process-instance-modification-ee-exclusive">Process Instance Modification <em>(EE exclusive)</em></h4>
-<ul>
-<li><em>Select Instances</em> in the <a href="/manual/3.0/webapps/cockpit/bpmn/process-modification/">modification</a> dialog now searches the running process instances, so <em>With Incident</em> finds instances with an open incident at every <a href="/manual/3.0/user-guide/process-engine/history/history-configuration/">history level</a> (before, it found nothing below <code>full</code>), and the list matches the instances that the modification of all instances matching the query changes. The criteria of the dialog changed accordingly: the started and finished dates and the incident status are no longer offered; <em>Incident message like</em> and the tenant are new</li>
-<li>Criteria shown in the <em>Select Instances</em> dialog after reopening it were not sent with the search, and criteria were lost after <em>Back</em>; they are now reset when the dialog is opened again and kept across <em>Back</em></li>
-<li>The wrench buttons of the <em>Modify</em> tab no longer disappear from the diagram when the statistics arrive after the buttons were drawn</li>
-</ul>
-
-<h4 id="migration-ee-exclusive">Migration <em>(EE exclusive)</em></h4>
-<ul>
-<li>The <a href="/manual/3.0/webapps/cockpit/bpmn/process-instance-migration/">migration wizard</a> stayed blank for process definitions with a tenant; it now works within the tenant of the source definition, shows the tenant and lets the user switch it</li>
-</ul>
-
-<h4 id="decisions-ee-exclusive">Decisions <em>(EE exclusive)</em></h4>
-<ul>
-<li>When the same decision requirements definition key exists for several tenants, the <a href="/manual/3.0/webapps/cockpit/dmn/decision-requirements-definition-view/">decision requirements view</a> and the links into it opened the definition of another tenant; they now keep the tenant, and the view says when a tenant has no definition with that key or the definition cannot be loaded</li>
-<li>Links from decision instances opened the decision requirements definition version with the version number of the decision instead of the version the decision belongs to</li>
-</ul>
-
-<h4 id="execution-metrics-ee-exclusive">Execution Metrics <em>(EE exclusive)</em></h4>
-<ul>
-<li>The 7-day and 30-day charts of the <a href="/manual/3.0/webapps/cockpit/dashboard/#process-engine-metrics">process engine metrics</a> no longer drop their oldest values on a busy engine; they use intervals of one hour (7 days) and four hours (30 days) to stay within the limit of 200 rows of the engine</li>
-</ul>
-
-<h3 id="technical-updates">Technical Updates</h3>
-
-<h4 id="dependency-updates">Dependency Updates</h4>
-<ul>
-<li>Update <code>Spring Boot</code> from <code>4.1.2</code> to <code>4.1.3</code> (with Spring Security <code>7.1.3</code> and Spring Data <code>4.1.3</code>) and <code>Spring Framework</code> from <code>7.0.10</code> to <code>7.0.11</code> (process engine, CIB seven Run and webclient)</li>
-<li>The Spring Boot starters and CIB seven Run no longer import the HK2 BOM, the Jackson 2 and Jackson 3 BOMs, a <code>spring-context</code> pin and the HttpComponents 5 overrides; these versions now come from Spring Boot <code>4.1.3</code>. Before, the HK2 BOM forced older versions of Jersey, Hibernate Validator, <code>jaxb-runtime</code> and <code>protobuf-java</code> on applications that use the starters</li>
-<li>Update Apache Tomcat from <code>11.0.27</code> to <code>11.0.30</code> (Tomcat distribution, Spring Boot starters, CIB seven Run and the executable webclient war), fixing <code>CVE-2026-133325</code> and the Tomcat CVEs of <code>11.0.29</code> below</li>
-<li>Update WildFly from <code>42.0.0</code> to <code>42.0.1</code> (WildFly Core from <code>34.0.0</code> to <code>34.0.1</code>) (WildFly distribution), which fixes the WildFly CVEs below and IIOP flaws (IIOP is only enabled in <code>standalone-full.xml</code>, whose IIOP subsystem now uses the schema <code>4.0</code> without a change in behavior), and ships Netty <code>4.1.141</code>, WSS4J <code>4.0.3</code> and Bouncy Castle <code>1.87</code></li>
-<li>Update <code>Jackson</code> 2 from <code>2.21.7</code> to <code>2.21.8</code> and <code>Jackson</code> 3 from <code>3.1.7</code> to <code>3.1.8</code>, fixing <code>CVE-2026-110879</code>; the WildFly distribution replaces the Jackson 2 modules of WildFly with this version</li>
-<li>Update <code>commons-codec</code> from <code>1.17.1</code> and <code>1.21.0</code> to <code>1.23.0</code> in the artifacts of CIB seven, fixing <code>CVE-2026-119078</code>. The WildFly distribution and the WildFly Docker images still contain the <code>commons-codec</code> <code>1.17.2</code> module of WildFly itself</li>
-<li>Update <code>MyBatis</code> from <code>3.5.15</code> to <code>3.5.20</code> (shaded OGNL <code>3.4.18</code>), fixing <code>CVE-2026-113730</code></li>
-<li>Update <code>opennlp-tools</code> from <code>2.5.9</code> to <code>2.5.12</code> and <code>pdfbox</code> from <code>3.0.7</code> to <code>3.0.8</code> (<a href="/manual/3.0/reference/connect/ai-agent-connector/">AI Agent Connector</a>), fixing <code>CVE-2026-82617</code> and <code>CVE-2026-33929</code></li>
-<li>Update <code>cibseven-mcp-restapi</code> from <code>0.0.6</code> to <code>0.0.7</code> (CIB seven Run), which brings Spring AI <code>2.1.0</code> and the MCP Java SDK <code>2.2.0</code></li>
-<li>Update Jersey from <code>4.0.2</code> to <code>4.0.3</code>, <code>httpclient5</code> from <code>5.6.4</code> to <code>5.6.5</code>, <code>httpcore5</code> from <code>5.4.3</code> to <code>5.4.4</code>, <code>json-smart</code> from <code>2.6.0</code> to <code>2.6.1</code> and the PostgreSQL JDBC driver (<code>postgresql</code>) from <code>42.7.13</code> to <code>42.7.14</code></li>
-<li>Update <code>cibseven-modeler</code> from <code>1.3.0</code> to <code>1.3.1</code></li>
-<li>Update <code>cibseven-modeler-ee</code> from <code>1.3.0</code> to <code>1.3.1</code></li>
-<li>Update <code>cibseven-license-check</code> from <code>1.0.1</code> to <code>1.0.2</code>, which brings <code>org.json</code> <code>20260814</code> instead of <code>20250517</code>, fixing <code>CVE-2026-59171</code></li>
-<li>Update the Alpine base image from <code>3.23</code> to <code>3.25</code> (Docker images). The images now also install all package updates of the Alpine repository when they are built (<code>apk upgrade</code>), instead of fixed versions of <code>libcrypto3</code>, <code>libssl3</code> and <code>zlib</code>, which resolves the Alpine package CVEs below</li>
-</ul>
-
-<h4 id="resolved-cve-vulnerabilities">Resolved CVE Vulnerabilities</h4>
-
-<h5 id="critical-severity">Critical Severity</h5>
-<ul>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-110879">CVE-2026-110879</a></strong> - Critical vulnerability in <code>jackson-databind</code>, fixed in Jackson <code>2.21.8</code> and <code>3.1.8</code>. Affects <code>com.fasterxml.jackson.core:jackson-databind</code>, <code>tools.jackson.core:jackson-databind</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119078">CVE-2026-119078</a></strong> - Repeated <code>doFinalize()</code> calls of the <code>Blake3</code> class of Apache Commons Codec return the same output, so keys derived as in its Javadoc example are identical. CIB seven does not use <code>Blake3</code>. The artifacts of CIB seven now bring only <code>1.23.0</code>; the WildFly distribution and the WildFly Docker images still contain the <code>commons-codec</code> <code>1.17.2</code> module of WildFly itself, so scanners still report this CVE there. Affects <code>commons-codec:commons-codec</code>. - CVSS 9.1.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133325">CVE-2026-133325</a></strong> - Vulnerability in the clustering of Apache Tomcat with TLS-PSK and TLS 1.3, fixed in <code>11.0.30</code>. CIB seven does not use Tomcat clustering. Affects <code>org.apache.tomcat</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-82617">CVE-2026-82617</a></strong> - Crafted text can make the built-in email and URL pattern finders of Apache OpenNLP very slow (regular expression denial of service); this only matters if the AI Agent Connector runs these finders on untrusted text. Affects <code>org.apache.opennlp:opennlp-tools</code>. - CVSS 9.8.</li>
-</ul>
-
-<h5 id="high-severity">High Severity</h5>
-<ul>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107494">CVE-2026-107494</a></strong> - A malicious QUIC peer can make OpenSSL queue an unlimited number of <code>RETIRE_CONNECTION_ID</code> frames. Affects <code>libcrypto3</code>, <code>libssl3</code>. - CVSS 7.5.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116600">CVE-2026-116600</a></strong> - Vulnerability in Apache Tomcat rated Important by the Apache Tomcat security team, fixed in <code>11.0.29</code>. Affects <code>org.apache.tomcat</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116830">CVE-2026-116830</a></strong> - Vulnerability in Apache Tomcat rated Important by the Apache Tomcat security team, fixed in <code>11.0.29</code>. Affects <code>org.apache.tomcat</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118028">CVE-2026-118028</a></strong> - Vulnerability in Apache Tomcat rated Important by the Apache Tomcat security team, fixed in <code>11.0.29</code>. Affects <code>org.apache.tomcat</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-11979">CVE-2026-11979</a></strong> - An overly long input line overflows internal buffers of the <code>xmllint</code> shell while the input is parsed. Affects <code>libxml2</code>. - CVSS 7.8.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121649">CVE-2026-121649</a></strong> - Vulnerability in Apache Tomcat rated Important by the Apache Tomcat security team, fixed in <code>11.0.29</code>. Affects <code>org.apache.tomcat</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124709">CVE-2026-124709</a></strong> - A QUIC server that rejects a stream opened by the peer can keep the state of that stream for the lifetime of the connection if the peer resets the stream before the rejection is signalled, so a peer can exhaust the server&rsquo;s memory. Affects <code>libcrypto3</code>, <code>libssl3</code>. - CVSS 7.5.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140044">CVE-2026-140044</a></strong> - The Alpine BusyBox <code>httpd</code> service starts without an explicit document root or a reduced-privilege user when <code>HTTPD_OPTS</code> is not set. Affects <code>busybox</code>, <code>busybox-binsh</code>, <code>ssl_client</code>. - CVSS 7.5.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-38754">CVE-2026-38754</a></strong> - A heap overflow in the <code>ash</code> shell of BusyBox (<code>ifsbreakup()</code>) lets crafted input cause a denial of service. Affects <code>busybox</code>, <code>busybox-binsh</code>, <code>ssl_client</code>. - CVSS 7.5.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86138">CVE-2026-86138</a></strong> - Integer overflow and resulting heap-based buffer overflow in <code>xmlDictAddQString</code> of libxml2. Affects <code>libxml2</code>. - CVSS 7.8.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86139">CVE-2026-86139</a></strong> - Integer overflow in <code>xmlURIEscapeStr</code> of libxml2. Affects <code>libxml2</code>. - CVSS 7.8.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86140">CVE-2026-86140</a></strong> - Stack-based buffer overflow in <code>xmlSnprintfElements</code> of libxml2. Affects <code>libxml2</code>. - CVSS 7.8.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86142">CVE-2026-86142</a></strong> - Heap-based buffer overflow in the XPointer evaluation of libxml2 (<code>xmlXPtrEvalXPtrPart</code>). Affects <code>libxml2</code>. - CVSS 7.8.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86143">CVE-2026-86143</a></strong> - A missing integer overflow check lets negative lengths reach the output write callbacks of libxml2. Affects <code>libxml2</code>. - CVSS 7.3.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86144">CVE-2026-86144</a></strong> - A flaw in libxml2 that concerns the <code>XML_PARSE_NONET</code> flag can lead to XML external entity injection, server-side request forgery or a denial of service when a custom resource loader accesses the internet. Affects <code>libxml2</code>. - CVSS 7.8.</li>
-</ul>
-
-<h5 id="medium-severity">Medium Severity</h5>
-<ul>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0990">CVE-2026-0990</a></strong> - A crafted XML catalog can cause infinite recursion in libxml2 and exhaust the call stack. Affects <code>libxml2</code>. - CVSS 5.9.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107496">CVE-2026-107496</a></strong> - An attacker who can supply the recipient certificate to an application that performs CMS encryption can make the application loop indefinitely (denial of service). Affects <code>libcrypto3</code>, <code>libssl3</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-113730">CVE-2026-113730</a></strong> - The optional stricter-invocation mode of OGNL before <code>3.4.13</code> did not block <code>java.lang.reflect.Method</code>, <code>Constructor</code> and <code>Field</code>. OGNL is shaded into MyBatis and fixed by the MyBatis update (OGNL <code>3.4.18</code>). Affects <code>ognl:ognl</code>. - CVSS 5.6.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115690">CVE-2026-115690</a></strong> - Vulnerability in Apache WSS4J, fixed in <code>4.0.3</code>, which WildFly <code>42.0.1</code> ships. Affects <code>org.apache.wss4j</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-118436">CVE-2026-118436</a></strong> - Vulnerability in Apache Tomcat rated Moderate by the Apache Tomcat security team, fixed in <code>11.0.29</code>. Affects <code>org.apache.tomcat</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-121482">CVE-2026-121482</a></strong> - An attacker who can submit a CMS or PKCS#7 SignedData message to an application that verifies it with CRL checking enabled can occupy a CPU core for seconds to minutes (denial of service). Affects <code>libcrypto3</code>, <code>libssl3</code>. - CVSS 7.5.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-12977">CVE-2026-12977</a></strong> - Vulnerability in WildFly Core, fixed in <code>34.0.1</code>. Affects WildFly Core.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-1757">CVE-2026-1757</a></strong> - A memory leak in the interactive shell of <code>xmllint</code> can exhaust the memory over time (local denial of service). Affects <code>libxml2</code>. - CVSS 6.2.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19610">CVE-2026-19610</a></strong> - Missing role-based access control check when the platform MBean resource is read in WildFly Core, fixed in <code>34.0.1</code>. Affects WildFly Core.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33929">CVE-2026-33929</a></strong> - Path traversal in the <code>ExtractEmbeddedFiles</code> example program of Apache PDFBox, not in the library itself; the update removes the finding. Affects <code>org.apache.pdfbox:pdfbox</code>. - CVSS 4.3.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-38753">CVE-2026-38753</a></strong> - A use after free in the <code>awk</code> of BusyBox (<code>awk_sub()</code>) lets a crafted AWK script cause a denial of service. Affects <code>busybox</code>, <code>busybox-binsh</code>, <code>ssl_client</code>. - CVSS 7.5.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5680">CVE-2026-5680</a></strong> - Vulnerability in WildFly that concerns the default WebSocket container, which the server can now configure; fixed in WildFly <code>42.0.1</code>. Affects WildFly.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59171">CVE-2026-59171</a></strong> - An application that parses attacker-controlled JSON or XML with <code>JSONObject</code>, <code>JSONArray</code> or <code>XML.toJSONObject</code> can spend super-linear CPU time converting a long numeric literal, which blocks request threads (denial of service). Fixed by <code>cibseven-license-check</code> <code>1.0.2</code>, which brings <code>org.json</code> <code>20260814</code>. Affects <code>org.json:json</code>. - CVSS 5.9.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81624">CVE-2026-81624</a></strong> - Vulnerability in WildFly that concerns the default WebSocket container, which the server can now configure; fixed in WildFly <code>42.0.1</code>. Affects WildFly.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84786">CVE-2026-84786</a></strong> - A flaw in OpenSSL whose impact is limited to a client crash (denial of service). Affects <code>libcrypto3</code>, <code>libssl3</code>. - CVSS 7.5.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86137">CVE-2026-86137</a></strong> - Out-of-bounds read in the regular expression parser of libxml2 (<code>xmlFAParsePosCharGroup</code>). Affects <code>libxml2</code>. - CVSS 6.1.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95517">CVE-2026-95517</a></strong> - Vulnerability in Apache Tomcat rated Moderate by the Apache Tomcat security team, fixed in <code>11.0.29</code>. Affects <code>org.apache.tomcat</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95691">CVE-2026-95691</a></strong> - A malicious QUIC server can cause a heap use after free read in the OpenSSL QUIC client. Affects <code>libcrypto3</code>, <code>libssl3</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95692">CVE-2026-95692</a></strong> - OpenSSL ignores trailing IV bytes, so an attacker who knows one message and its tag may forge messages under a different IV. Affects <code>libcrypto3</code>, <code>libssl3</code>.</li>
-</ul>
-
-<h5 id="low-severity">Low Severity</h5>
-<ul>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0989">CVE-2026-0989</a></strong> - Crafted or overly complex schemas can cause excessive recursion while libxml2 parses them. Affects <code>libxml2</code>. - CVSS 3.7.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0992">CVE-2026-0992</a></strong> - Crafted XML catalogs make libxml2 traverse catalog chains redundantly. Affects <code>libxml2</code>. - CVSS 2.9.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107493">CVE-2026-107493</a></strong> - A flaw in OpenSSL that can cause a crash or, in principle, memory corruption. Affects <code>libcrypto3</code>, <code>libssl3</code>. - CVSS 3.7.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120666">CVE-2026-120666</a></strong> - An attacker can forge the additional authenticated data (AAD) of the messages that an affected application sends or receives. Affects <code>libcrypto3</code>, <code>libssl3</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84785">CVE-2026-84785</a></strong> - A remote peer can pin large amounts of memory on a server that accepts incoming QUIC streams (denial of service). Affects <code>libcrypto3</code>, <code>libssl3</code>. - CVSS 6.5.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86141">CVE-2026-86141</a></strong> - NULL pointer dereference in the regular expression parser of libxml2 (<code>xmlRegNewParserCtxt</code>) after a failed memory allocation. Affects <code>libxml2</code>. - CVSS 3.3.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88822">CVE-2026-88822</a></strong> - With automated peer address detection, the OpenSSL QUIC implementation may leak uninitialized stack data into the address that outgoing packets are sent to. Affects <code>libcrypto3</code>, <code>libssl3</code>.</li>
-<li><strong><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88823">CVE-2026-88823</a></strong> - An attacker can forge the additional authenticated data (AAD) of an affected message. Affects <code>libcrypto3</code>, <code>libssl3</code>.</li>
-</ul>
+<p>The values are written to the BPMN in the same way by both modelers, so a diagram can be edited in either of them.</p>
 
     </div>
   </div>
@@ -4707,48 +4505,10 @@
   <h3>On this Page:</h3>
   <nav id="TableOfContents">
   <ul>
-    <li>
-      <ul>
-        <li><a href="#highlights">Highlights</a></li>
-        <li><a href="#configuration-changes">Configuration Changes</a></li>
-        <li><a href="#new-features">New Features</a>
-          <ul>
-            <li><a href="#license-ee-exclusive">License <em>(EE exclusive)</em></a></li>
-            <li><a href="#ai-agent-connector">AI Agent Connector</a></li>
-            <li><a href="#element-templates">Element Templates</a></li>
-          </ul>
-        </li>
-        <li><a href="#enhancements">Enhancements</a></li>
-        <li><a href="#improvements-in-permission-handling">Improvements in Permission Handling</a></li>
-        <li><a href="#bug-fixes">Bug Fixes</a>
-          <ul>
-            <li><a href="#security">Security</a></li>
-            <li><a href="#process-engine">Process Engine</a></li>
-            <li><a href="#rest-api">REST API</a></li>
-            <li><a href="#process-definitions-and-instances">Process Definitions and Instances</a></li>
-            <li><a href="#tasklist">Tasklist</a></li>
-            <li><a href="#admin">Admin</a></li>
-            <li><a href="#forms">Forms</a></li>
-            <li><a href="#modeler">Modeler</a></li>
-            <li><a href="#modeler-ee-exclusive">Modeler <em>(EE exclusive)</em></a></li>
-            <li><a href="#ai-agent-connector-1">AI Agent Connector</a></li>
-            <li><a href="#distributions">Distributions</a></li>
-            <li><a href="#direct-provider">Direct Provider</a></li>
-            <li><a href="#license-ee-exclusive-1">License <em>(EE exclusive)</em></a></li>
-            <li><a href="#process-instance-modification-ee-exclusive">Process Instance Modification <em>(EE exclusive)</em></a></li>
-            <li><a href="#migration-ee-exclusive">Migration <em>(EE exclusive)</em></a></li>
-            <li><a href="#decisions-ee-exclusive">Decisions <em>(EE exclusive)</em></a></li>
-            <li><a href="#execution-metrics-ee-exclusive">Execution Metrics <em>(EE exclusive)</em></a></li>
-          </ul>
-        </li>
-        <li><a href="#technical-updates">Technical Updates</a>
-          <ul>
-            <li><a href="#dependency-updates">Dependency Updates</a></li>
-            <li><a href="#resolved-cve-vulnerabilities">Resolved CVE Vulnerabilities</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
+    <li><a href="#the-templates">The Templates</a></li>
+    <li><a href="#getting-the-files">Getting the Files</a></li>
+    <li><a href="#where-the-desktop-modeler-looks">Where the Desktop Modeler Looks</a></li>
+    <li><a href="#what-you-see">What You See</a></li>
   </ul>
 </nav>
   <div class="docs-banner" style="display:none">

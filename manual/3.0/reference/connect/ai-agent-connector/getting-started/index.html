@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4468,15 +4436,15 @@ engine&rsquo;s JVM. Do not pass it in a process variable (see <a href="/manual/3
 <p>In the CIB seven Modeler:</p>
 <ol>
 <li>Add a <strong>Service Task</strong> to your process.</li>
-<li>In the <strong>Template</strong> panel, choose <strong>CIB seven - AI Agent</strong>. The task&rsquo;s fields are now grouped into
-<strong>Input</strong>, <strong>Agent</strong>, <strong>Tools</strong>, <strong>Memory</strong>, and <strong>RAG</strong>.</li>
+<li>In the <strong>Template</strong> panel, choose <strong>CIB seven - AI Agent</strong>. The task&rsquo;s fields are now grouped as
+<a href="/manual/3.0/reference/connect/ai-agent-connector/configuring-the-agent/#the-element-template-and-its-field-groups">Configuring the Agent</a> lists them.</li>
 </ol>
 <p>(Applying the template sets <code>camunda:modelerTemplate=&quot;org.cibseven.connect.ai.agent&quot;</code> and the hidden
 <code>connectorId = cibseven-ai-agent</code>.)</p>
 
 <h2 id="3-fill-in-the-minimum-configuration">3. Fill in the minimum configuration</h2>
-<p>Only two fields are <strong>required</strong>: <strong>Agent name</strong> and <strong>Message</strong>. Everything else is optional and
-has a sensible default.</p>
+<p>Three fields are <strong>required</strong>: <strong>Agent name</strong>, <strong>Message</strong> and <strong>Output variable for agent response</strong>
+(step 4). Everything else is optional and has a sensible default.</p>
 <table>
   <thead>
     <tr>
@@ -4544,7 +4512,7 @@ token reaches the service task, the connector calls the LLM and writes the answe
 <p>A self-contained &ldquo;hello agent&rdquo; — start → AI Agent → end — using only the required fields:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;bpmn:serviceTask</span> <span class="na">id=</span><span class="s">&#34;Task_Summarize&#34;</span> <span class="na">name=</span><span class="s">&#34;Summarize feedback&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="na">camunda:modelerTemplate=</span><span class="s">&#34;org.cibseven.connect.ai.agent&#34;</span>
-</span></span><span class="line"><span class="cl">    <span class="na">camunda:modelerTemplateVersion=</span><span class="s">&#34;1&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="na">camunda:modelerTemplateVersion=</span><span class="s">&#34;2&#34;</span>
 </span></span><span class="line"><span class="cl">    <span class="na">implementation=</span><span class="s">&#34;##WebService&#34;</span><span class="nt">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;bpmn:extensionElements&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;camunda:connector&gt;</span>
@@ -4558,7 +4526,8 @@ token reaches the service task, the connector calls the LLM and writes the answe
 </span></span><span class="line"><span class="cl">    <span class="nt">&lt;/camunda:connector&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;/bpmn:extensionElements&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/bpmn:serviceTask&gt;</span>
-</span></span></code></pre></div>
+</span></span></code></pre></div><p><code>camunda:modelerTemplateVersion</code> is <code>2</code>. The engine ignores it.</p>
+
 <div class="note bg-info docs-info">
   <h3>Tip — async boundaries</h3>
   <p>AI calls take time and may fail transiently. Mark agent service tasks with <code>camunda:asyncBefore=&quot;true&quot;</code>
@@ -4582,7 +4551,7 @@ still deviate — keep a fallback path (e.g. an error/validation gateway) for un
 <li><strong>Calls can fail.</strong> Network errors, rate limits (429), and provider 5xx happen. The service task
 throws on failure; with <code>camunda:asyncBefore=&quot;true&quot;</code> the job executor <strong>retries</strong> (per your retry
 config) and, once retries are exhausted, raises an <strong>incident</strong> for an operator to inspect. Mark
-agent tasks async, and consider a <strong>timeout/error boundary event</strong> for graceful handling.</li>
+agent tasks async. A timer boundary event does not stop a call that is already running.</li>
 <li><strong>Calls are slow.</strong> Expect seconds per call (more with tools/RAG/reasoning). Async execution keeps
 the call off the request thread. Cost and latency scale with context — see
 <a href="/manual/3.0/reference/connect/ai-agent-connector/">Cost &amp; token usage</a> and <a href="/manual/3.0/reference/connect/ai-agent-connector/configuring-the-agent/">Configuring the Agent</a>.</li>

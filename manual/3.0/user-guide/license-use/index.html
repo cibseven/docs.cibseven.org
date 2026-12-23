@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4481,7 +4449,7 @@ In the versions before CIB seven 2.2.0, a license key was stored on the file sys
 
 <h3 id="through-the-admin-webapp-ui">Through the Admin Webapp UI</h3>
 <p>Any setup that uses the enterprise CIB seven Admin webapp can enter a valid license key on its license key page.
-See the <a href="/manual/3.0/webapps/admin/system-management/#cib-seven-license-key">Admin webapp</a> section for details.</p>
+See the <a href="/manual/3.0/webapps/admin/system-management/#cibseven-license-key">Admin webapp</a> section for details.</p>
 
 <h3 id="through-a-license-file">Through a License File</h3>
 <p>The webclient can also read the license key from a file:</p>
@@ -4496,37 +4464,14 @@ See the <a href="/manual/3.0/webapps/admin/system-management/#cib-seven-license-
 </span></span><span class="line"><span class="cl">  <span class="nt">&lt;version&gt;</span>${project-version}-ee<span class="nt">&lt;/version&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="nt">&lt;/dependency&gt;</span>
 </span></span></code></pre></div>
-<h4 id="when-the-webclient-uses-the-file">When the Webclient Uses the File</h4>
-<p>The webclient compares the key in the engine database with the key in the file:</p>
-<ul>
-<li>A valid key from the database is always used. The file is not used while this key is valid, even if the file holds a key that expires later. A key entered in the Admin webapp is therefore never replaced by the file while it is valid.</li>
-<li>If the database holds no key the webclient can use — no key at all, a key that cannot be decrypted because the JWT secrets of the webclient and the engine differ (see <a href="#storing-the-license-key-in-the-database">Storing the License Key in the Database</a>), or an engine older than <code>2.2.0</code> — a valid key from the file is used.</li>
-<li>Starting with <code>3.0.1</code> and <code>2.2.6</code>, a valid key from the file is also used if the key in the database has expired or is invalid. Up to <code>3.0.0</code> and <code>2.2.5</code>, the file is ignored as soon as the database holds any key, even an expired one; replace such a key in the Admin webapp.</li>
-</ul>
-<p>The file is read again when it changes; the webclient does not need a restart. If the file cannot be read, the error is logged and the webclient tries again on the next request.</p>
-
 <h4 id="when-the-key-from-the-file-is-saved-in-the-database">When the Key from the File Is Saved in the Database</h4>
-<p>When the webclient uses a valid key from the file, it saves it in the database the next time a user who is allowed to set the license opens the webclient:</p>
+<p>The webclient reads the file whenever the engine returns no license key it can use: when the database holds no key, when the stored key cannot be decrypted because the JWT secret of the webclient and the engine differ (see <a href="#storing-the-license-key-in-the-database">Storing the License Key in the Database</a>), or with an engine older than <code>2.2.0</code>. If the engine returns a key, the file is ignored, even if the stored key has expired; to replace a stored key, enter the new key in the Admin webapp.</p>
+<p>A valid key from the file is saved in the database when a user who is allowed to set the license opens the webclient:</p>
 <ul>
 <li>with authorization enabled: a user with the permission <code>SET</code> or <code>ALL</code> on the <code>System</code> resource, for example an administrator;</li>
 <li>with authorization disabled: any user.</li>
 </ul>
 <p>Until then, the webclient reads the key from the file, so the licensed features are already available. The key is saved only if the conditions in <a href="#storing-the-license-key-in-the-database">Storing the License Key in the Database</a> are met; otherwise the webclient keeps reading it from the file.</p>
-<p>Starting with <code>3.0.1</code> and <code>2.2.6</code>, the key is not saved while the webclient cannot read the key in the database, for example when the engine does not answer or answers <code>404</code>: a key the webclient cannot see is never overwritten. The key is saved the next time a user who is allowed to set the license opens the webclient and the key in the database can be read, if the key from the file is then still needed (the database holds no valid key). Up to <code>3.0.0</code> and <code>2.2.5</code>, a failed read counts as no key, so the key from the file can be saved over the stored one.</p>
-
-<h2 id="renewing-a-license-key">Renewing a License Key</h2>
-<p>A license key is valid until the date in its <code>expires</code> field. If the key in use has expired and no valid key from the license file replaces it (see <a href="#when-the-webclient-uses-the-file">When the Webclient Uses the File</a>), the webclient shows <strong>&ldquo;Your license has expired&rdquo;</strong> and the licensed features are no longer available. You receive the new key from the CIB seven support team. You can apply it in these ways:</p>
-<ul>
-<li><strong>In the Admin webapp</strong>, in all versions: a user with <code>SET</code> (or <code>ALL</code>) on the <code>System</code> resource (with authorization disabled: any user) enters the new key on the <a href="/manual/3.0/webapps/admin/system-management/#cib-seven-license-key">license key page</a>. If the conditions in <a href="#storing-the-license-key-in-the-database">Storing the License Key in the Database</a> are met, it is stored in the database at once and is valid for all engines that use this database. You can do this before the old key expires. A key entered here replaces the stored key at once, even if the stored key is still valid and expires later.</li>
-<li><strong>Through the webclient REST API</strong>: the license page sends the key to <code>POST &lt;webclient&gt;/services/v1/system/license</code>. A script can send the same request, with the content of the license file as its body and the webclient auth token of a user with <code>SET</code> (or <code>ALL</code>) on the <code>System</code> resource in the <code>Authorization</code> header; the key is then stored as on the license page.</li>
-<li><strong>With the license file</strong>: replace the content of the license file (<code>${user.home}/.cibseven/cibseven-license.txt</code> or the file set in <code>cibseven.webclient.license.file.path</code>) with the new key.
-<ul>
-<li>If the webclient already uses the file because the database holds no key it can use, the new key from the file is used in all versions.</li>
-<li>Starting with <code>3.0.1</code> and <code>2.2.6</code>, the file also replaces an expired key in the database. While the key in the database is still valid, it stays in use. As soon as it has expired, the webclient uses the key from the file and saves it in the database the next time a user who is allowed to set the license opens the webclient, see <a href="#when-the-webclient-uses-the-file">When the Webclient Uses the File</a>. So you can put the new key into the file before the old one expires. Keep the file in place until the key is saved in the database.</li>
-<li>Up to <code>3.0.0</code> and <code>2.2.5</code>, the file is ignored while the database holds any key, even an expired one: use the Admin webapp.</li>
-</ul>
-</li>
-</ul>
 
 <h2 id="authenticating-licensed-frontend-chunks">Authenticating Licensed Frontend Chunks</h2>
 <p>Many <a href="/manual/3.0/webapps/enterprise-features/">enterprise features</a> are loaded by the browser as separate, license-gated JavaScript chunks — among them <a href="/manual/3.0/webapps/cockpit/bpmn/dashboard/#process-instance-search">process instance search</a>, the audit log and user operations, <a href="/manual/3.0/webapps/cockpit/bpmn/process-instance-restart/">process restart</a> and <a href="/manual/3.0/webapps/cockpit/bpmn/process-modification/">modification</a>, <a href="/manual/3.0/webapps/cockpit/bpmn/batch/">batch operations</a>, <a href="/manual/3.0/webapps/cockpit/tasks-dashboard/#search-tasks">human task search</a>, <a href="/manual/3.0/webapps/cockpit/dmn/dashboard/#decision-instance-search">decision instance search</a>, <a href="/manual/3.0/webapps/cockpit/reporting/">reports</a>, <a href="/manual/3.0/webapps/cockpit/cleanup/">cleanup</a> and the engine metrics charts. Every request for one of these chunks is checked against the license on the server, and refused with <code>403</code> if no valid license can be resolved.</p>
@@ -4586,13 +4531,11 @@ license key in the correct format.</p>
         <li><a href="#through-the-admin-webapp-ui">Through the Admin Webapp UI</a></li>
         <li><a href="#through-a-license-file">Through a License File</a>
           <ul>
-            <li><a href="#when-the-webclient-uses-the-file">When the Webclient Uses the File</a></li>
             <li><a href="#when-the-key-from-the-file-is-saved-in-the-database">When the Key from the File Is Saved in the Database</a></li>
           </ul>
         </li>
       </ul>
     </li>
-    <li><a href="#renewing-a-license-key">Renewing a License Key</a></li>
     <li><a href="#authenticating-licensed-frontend-chunks">Authenticating Licensed Frontend Chunks</a>
       <ul>
         <li><a href="#leaving-chunk-authentication-to-the-server">Leaving chunk authentication to the server</a></li>

@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4479,7 +4447,7 @@
 </ul>
 
 <h3 id="configuration-changes">Configuration Changes</h3>
-<p>Changes of values that the chart renders into its own ConfigMaps and Secrets restart the pods with the next <code>helm upgrade</code>. Secrets that you manage yourself are read when the container starts; after a change, restart the pods with <code>kubectl -n cibseven rollout restart deployment/cibseven-cibseven-ee</code>. A mounted license file is an exception: the webclient reads it again without a restart, see <a href="/manual/3.0/installation/kubernetes/configuration/#license-key">License Key</a>.</p>
+<p>Changes of values that the chart renders into its own ConfigMaps and Secrets restart the pods with the next <code>helm upgrade</code>. Secrets that you manage yourself are read when the container starts; after a change, restart the pods with <code>kubectl -n cibseven rollout restart deployment/cibseven-cibseven-ee</code>.</p>
 
 <h2 id="uninstall">Uninstall</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">helm -n cibseven uninstall cibseven
@@ -4642,10 +4610,6 @@
     <tr>
       <td>Licensed features show &ldquo;License Required&rdquo;</td>
       <td>The webclient is not opened over HTTPS, or no license key is entered, see <a href="/manual/3.0/installation/kubernetes/configuration/#license-key">License Key</a>.</td>
-    </tr>
-    <tr>
-      <td>The webclient shows &ldquo;Your license has expired&rdquo;</td>
-      <td>The license key in use has expired. Enter the new key in the webclient. Starting with <code>3.0.1</code> and <code>2.2.6</code>, you can instead replace the license file, for example in its Secret: the new key from the file replaces the expired one. Up to <code>3.0.0</code> and <code>2.2.5</code>, a key from the file that is already saved in the database is not replaced this way. See <a href="/manual/3.0/user-guide/license-use/#renewing-a-license-key">Renewing a License Key</a>.</td>
     </tr>
     <tr>
       <td>WildFly redirects <code>/webapp</code> to <code>http://</code></td>

@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4530,53 +4498,19 @@ documents this stanza. See also <a href="/manual/3.0/reference/connect/ai-agent-
 Provider endpoint/key defaults come from <code>OPENAI_BASE_URL</code> / <code>OPENAI_API_KEY</code>
 (see <a href="/manual/3.0/reference/connect/ai-agent-connector/configuring-the-agent/">Configuring the Agent</a>).</p>
 
-<h2 id="setting-the-default-reasoning-effort">Setting the default reasoning effort</h2>
-<p><strong>Available from 3.0.1.</strong> Operators set a deployment-wide reasoning effort (used when a task leaves <strong>Reasoning effort</strong> empty) via:</p>
-<table class="table-2col">
-  <thead>
-    <tr>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>JVM system property</td>
-      <td><code>-Dcibseven.connect.ai-agent.defaultReasoningEffort=&lt;effort&gt;</code></td>
-    </tr>
-    <tr>
-      <td>Environment variable</td>
-      <td><code>CIBSEVEN_CONNECT_AI_AGENT_DEFAULT_REASONING_EFFORT=&lt;effort&gt;</code></td>
-    </tr>
-  </tbody>
-</table>
-<p>The property wins over the env var; a blank value counts as unset. The value goes to every provider
-and model, on Chat Completions and on the Responses API (<strong>Reasoning summary</strong> set). Surrounding
-whitespace is removed; the value is not validated and its case is kept, so set it only if all your
-models accept it (e.g. <code>none</code>, <code>low</code>, <code>medium</code>, <code>high</code>).</p>
-<p>The connector picks the effort sent with a request in this order:</p>
-<ol>
-<li><strong>Reasoning effort</strong> of the task, when it is not blank.</li>
-<li><code>none</code>, when the model is the built-in default <code>gpt-6-luna</code>, the endpoint is <code>https://api.openai.com</code>,
-<strong>Reasoning summary</strong> is empty (Chat Completions) and the model gets tools (tool classes, MCP servers,
-or an agentic ad hoc sub process). OpenAI rejects function tools on that model over Chat Completions
-with any other effort, so the server default does not apply here.</li>
-<li>The server default above.</li>
-<li>Otherwise no reasoning effort is sent.</li>
-</ol>
-<p>See <a href="/manual/3.0/reference/connect/ai-agent-connector/troubleshooting/#reasoning-effort-not-supported">Troubleshooting</a>
-for the error this avoids.</p>
-
 <h2 id="element-templates-in-the-modeler">Element templates in the Modeler</h2>
-<p>The connector&rsquo;s two element templates ship <strong>inside the connector JAR</strong> under <code>/element-templates/</code>.
+<p>The connector&rsquo;s three element templates ship <strong>inside the connector JAR</strong> under <code>/element-templates/</code>.
 The webclient modeler discovers them on the classpath, e.g. in the run distro&rsquo;s <code>default.yml</code>:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">templates</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">paths</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="s2">&#34;classpath*:element-templates/*.json&#34;</span><span class="w">     </span><span class="c"># bundled templates (incl. ai-agent)</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="s2">&#34;file:configuration/element-templates/*.json&#34;</span><span class="w">  </span><span class="c"># operator-supplied templates</span><span class="w">
-</span></span></span></code></pre></div><p>So once the overlay is on the classpath, <strong>CIB seven - AI Agent</strong> and <strong>CIB seven - Knowledge
-Ingestor</strong> appear in the template picker automatically. Operators can drop additional templates into
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">webclient</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">modeler</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">templates</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">paths</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="s2">&#34;classpath*:element-templates/*.json&#34;</span><span class="w">     </span><span class="c"># bundled templates (incl. ai-agent)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="s2">&#34;file:configuration/element-templates/*.json&#34;</span><span class="w">  </span><span class="c"># operator-supplied templates</span><span class="w">
+</span></span></span></code></pre></div><p>So once the overlay is on the classpath, <strong>CIB seven - AI Agent</strong>, <strong>CIB seven AI Agent (ad hoc sub
+process)</strong> and <strong>CIB seven - Knowledge Ingestor</strong> appear in the template picker automatically. Operators can drop additional templates into
 <code>configuration/element-templates/</code>.</p>
+<p>To use the templates in a desktop modeler, see <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/">Element Templates in a Desktop Modeler</a>.</p>
 
 <h2 id="docker">Docker</h2>
 <p>The official images ship the connector <strong>active by default</strong> (<code>ENV AI_AGENT_ENABLED=true</code>) and use
@@ -4658,7 +4592,6 @@ Full data-flow detail is in
     <li><a href="#tomcat">Tomcat</a></li>
     <li><a href="#wildfly">WildFly</a></li>
     <li><a href="#setting-the-default-model">Setting the default model</a></li>
-    <li><a href="#setting-the-default-reasoning-effort">Setting the default reasoning effort</a></li>
     <li><a href="#element-templates-in-the-modeler">Element templates in the Modeler</a></li>
     <li><a href="#docker">Docker</a></li>
     <li><a href="#enable--disable-at-a-glance">Enable / disable at a glance</a></li>

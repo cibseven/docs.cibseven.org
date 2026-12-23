@@ -2620,6 +2620,14 @@
           
   <li>
     
+      <a href="/manual/3.0/reference/connect/ai-agent-connector/process-data-and-documents/" >Process Data and Documents</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/reference/connect/ai-agent-connector/tools/" >Tools</a>
     
   </li>
@@ -3407,6 +3415,14 @@
           
   <li>
     
+      <a href="/manual/3.0/webapps/modeler/user-guide/element-templates-desktop/" >In a Desktop Modeler</a>
+    
+  </li>
+
+        
+          
+  <li>
+    
       <a href="/manual/3.0/webapps/modeler/user-guide/template-management/" >Template Management</a>
     
   </li>
@@ -3738,22 +3754,6 @@
           
   <li>
     
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ee/" >3.0.1 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-3.0.1-ce-plus/" >3.0.1 CE&#43;</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
       <a href="/manual/3.0/release-notes/release-notes-3.0.0-ee/" >3.0.0 EE</a>
     
   </li>
@@ -3777,22 +3777,6 @@
     
       <a href="/manual/3.0/release-notes/2.2.x/" >Release Notes 2.2.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ee/" >2.2.6 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.2.6-ce-plus/" >2.2.6 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -3916,22 +3900,6 @@
     
       <a href="/manual/3.0/release-notes/2.1.x/" >Release Notes 2.1.x</a>
       <ul>
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ee/" >2.1.12 EE</a>
-    
-  </li>
-
-        
-          
-  <li>
-    
-      <a href="/manual/3.0/release-notes/release-notes-2.1.12-ce-plus/" >2.1.12 CE&#43;</a>
-    
-  </li>
-
         
           
   <li>
@@ -4481,7 +4449,7 @@
 <li><strong>Jackson 3 in the REST API.</strong> <code>engine-rest</code> uses Jackson 3 (<code>tools.jackson</code>); the JSON on the wire is unchanged. Jackson types in its public Java API are Jackson 3 types (<code>tools.jackson.databind.ObjectMapper</code>, <code>ContextResolver&lt;ObjectMapper&gt;</code> for REST extensions). <code>JacksonConfigurator.configureObjectMapper(ObjectMapper)</code> is replaced by <code>configureObjectMapper()</code>, which returns the configured <code>JsonMapper</code>. Applications that register <code>com.fasterxml.jackson.jakarta.rs.json.JacksonJsonProvider</code> must register <code>CibsevenJacksonJsonProvider</code> instead. See <a href="/manual/3.0/update/minor/22-to-30/#jackson-3">Jackson 3</a>.</li>
 <li><strong>Jackson 3 in Spin and the external task client.</strong> <code>cibseven-spin-dataformat-json-jackson</code>, <code>cibseven-spin-dataformat-all</code> and <code>cibseven-external-task-client</code> use Jackson 3; stored JSON keeps the Jackson 2 format, and object variables written by 2.x are read as Jackson 2 read them (e.g. <code>Map</code> and <code>Set</code> properties with enum keys, classes with <code>@JsonUnwrapped</code>, and, with the Spring Boot starter, classes with a constructor without parameters next to one taking all properties). Data format configurators get an immutable Jackson 3 mapper (use <code>rebuild()</code>). Where Spin sees the annotations of variable classes (not in Run and the Tomcat distribution), the <a href="/manual/3.0/update/minor/22-to-30/#annotations-of-jackson-databind-2-on-variable-classes">annotations of jackson-databind 2</a> (<code>com.fasterxml.jackson.databind.annotation</code>) are ignored, <a href="/manual/3.0/update/minor/22-to-30/#class-ids-on-properties-of-type-object">class ids on properties of type <code>Object</code></a> are no longer read without a <code>PolymorphicTypeValidator</code>, and <code>@JsonInclude(content = NON_NULL)</code> on a class drops <code>null</code> entries of its <code>Map</code> properties. Reading such a variable stores its new form, so back up the database before the update, and in a rolling update update all nodes before such variables are read. Applications that cannot move yet can use the deprecated <code>cibseven-spin-dataformat-json-jackson2</code>, <code>cibseven-spin-dataformat-all-jackson2</code> and <code>cibseven-external-task-client-jackson2</code> artifacts, which will be removed in 3.1.0; the two variants must not be on one classpath (the client fails with <code>TASK/CLIENT-01035</code>). Spin JSON needs <code>json-path</code> <code>3.0.0</code>: applications using <code>spring-boot-starter-parent</code> must import the <code>cibseven-bom</code> before <code>spring-boot-dependencies</code> or set <code>json-path.version</code>, otherwise Spin fails with <code>SPIN/JACKSON-JSON-01018</code>.</li>
 <li><strong>No Jackson 2 in the Spring Boot starters, Run and the wars.</strong> <code>cibseven-bpm-spring-boot-starter-rest</code> and <code>-webapp</code> no longer bring Jackson 2. The core of CIB seven Run has no Jackson 2 unless the webclient or the AI Agent Connector is enabled, so process engine plugins and delegates in <code>configuration/userlib/</code> that need Jackson 2 must bring it. The REST API war on WildFly excludes the server&rsquo;s Jackson 2 modules. The Jackson modules of CIB seven on WildFly have the slot <code>cibseven</code> instead of their Jackson version; a process application whose <code>jboss-deployment-structure.xml</code> names the old slot does not deploy (<code>WFLYSRV0179</code>), see <a href="/manual/3.0/update/minor/22-to-30/#wildfly-and-jboss-eap-jackson-modules-in-jboss-deployment-structurexml">Jackson modules in jboss-deployment-structure.xml</a>. The starter&rsquo;s Jackson 2 configurators (<code>CamundaJacksonFormatConfiguratorJSR310</code>, <code>…Jdk8</code>, <code>…ParameterNames</code>) are only active with the <code>-jackson2</code> Spin variant and are deprecated.</li>
-<li><strong>Spring Boot 4.1 and Spring Framework 7 only.</strong> Spring Boot 3 and Spring Framework 5 and 6 are no longer supported. The Spring Boot starters and CIB seven Run are built on Spring Boot 4.1; the former <code>-4</code> artifacts (e.g. <code>cibseven-bpm-spring-boot-starter-4</code>, <code>cibseven-bpm-run4</code>) are Maven relocations to the unsuffixed ones and will be removed in a future release. <code>cibseven-engine-spring</code> is built on Spring Framework 7, <code>cibseven-engine-spring-6</code> is removed and <code>cibseven-engine-spring-7</code> relocates to <code>cibseven-engine-spring</code>. The webclient (<code>cibseven-webclient-web</code>) runs on Spring Boot 4 only; <code>cibseven-webclient-web-spring-boot-4</code> is a relocation. CIB seven 3.0 supports Spring Boot 4.1 with the Jackson 3 version it manages (<code>3.1.7</code>); Spring Boot 4.2 and Jackson 3.2 are not supported yet, since the REST API loses the resource type of filters with Jackson 3.2, and will follow with CIB seven 3.1. <strong>Update (3.0.1):</strong> CIB seven 3.0.1 ships Jackson <code>3.1.8</code> and keeps the resource type of filters with Jackson 3.2, but Spring Boot 4.2 and Jackson 3.2 stay unsupported in 3.0.x: with Jackson 3.2, the REST API cannot read requests with process instance modification instructions, for example to modify or restart process instances. See <a href="/manual/3.0/user-guide/spring-boot-integration/version-compatibility/">Spring Boot Version Compatibility</a> and <a href="/manual/3.0/update/minor/22-to-30/#spring-boot-4-and-spring-framework-7-are-required">Spring Boot 4 and Spring Framework 7 are required</a>.</li>
+<li><strong>Spring Boot 4.1 and Spring Framework 7 only.</strong> Spring Boot 3 and Spring Framework 5 and 6 are no longer supported. The Spring Boot starters and CIB seven Run are built on Spring Boot 4.1; the former <code>-4</code> artifacts (e.g. <code>cibseven-bpm-spring-boot-starter-4</code>, <code>cibseven-bpm-run4</code>) are Maven relocations to the unsuffixed ones and will be removed in a future release. <code>cibseven-engine-spring</code> is built on Spring Framework 7, <code>cibseven-engine-spring-6</code> is removed and <code>cibseven-engine-spring-7</code> relocates to <code>cibseven-engine-spring</code>. The webclient (<code>cibseven-webclient-web</code>) runs on Spring Boot 4 only; <code>cibseven-webclient-web-spring-boot-4</code> is a relocation. CIB seven 3.0 supports Spring Boot 4.1 with the Jackson 3 version it manages (<code>3.1.7</code>); Spring Boot 4.2 and Jackson 3.2 are not supported yet, since the REST API loses the resource type of filters with Jackson 3.2, and will follow with CIB seven 3.1. See <a href="/manual/3.0/user-guide/spring-boot-integration/version-compatibility/">Spring Boot Version Compatibility</a> and <a href="/manual/3.0/update/minor/22-to-30/#spring-boot-4-and-spring-framework-7-are-required">Spring Boot 4 and Spring Framework 7 are required</a>.</li>
 <li><strong>Quarkus 3.33.</strong> The Quarkus Extension is built on Quarkus <code>3.33.3</code> instead of 3.27; applications that use it must run on Quarkus <code>3.33.x</code>. See <a href="/manual/3.0/update/minor/22-to-30/#quarkus-333-extension-update">Quarkus 3.33 extension update</a> and <a href="/manual/3.0/user-guide/quarkus-integration/version-compatibility/">Quarkus Version Compatibility</a></li>
 <li><strong><code>run4</code> becomes <code>run</code>.</strong> The Spring Boot 4 distribution of CIB seven Run is now the only one, named <code>cibseven-bpm-run</code>. The <code>run4</code> Docker images are no longer built; use the <code>run</code> images.</li>
 <li><strong>Legacy Camunda web applications removed.</strong> Cockpit, Tasklist, Admin and Welcome (<code>/camunda/app/…</code>) are no longer shipped with the Tomcat and WildFly distributions, CIB seven Run, the Spring Boot <code>starter-webapp</code> and the BOM, and the <code>cibseven-webapp-*</code> wars are no longer published. Use the CIB seven webclient (<code>/webapp</code>). Plugins written for the legacy web applications no longer work. See Configuration Changes for the removed properties.</li>
