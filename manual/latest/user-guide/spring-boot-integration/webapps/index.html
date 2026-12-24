@@ -4501,6 +4501,16 @@ To disable this, you have to add to your application properties:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-properties" data-lang="properties"><span class="line"><span class="cl"><span class="na">camunda.bpm.webapp.index-redirect-enabled</span><span class="o">=</span><span class="s">false</span>
 </span></span></code></pre></div><p>For more information about the configuration options for CIB seven webclient, please see here: <a href="/manual/latest/webapps/configuration-options/core-configuration/#all-core-configuration-options">CIB seven webclient properties</a></p>
 
+<h4 id="ui-configuration-configjson">UI configuration (<code>config.json</code>)</h4>
+<p>The webclient&rsquo;s <a href="/manual/latest/webapps/configuration-options/ui-configuration/">UI configuration file</a> <code>config.json</code> is bundled in the webapp starter.
+To override it, place your own copy in the integrating application at:</p>
+<pre tabindex="0"><code>src/main/resources/META-INF/resources/webjars/webapp/config.json
+</code></pre><p>Spring looks the file up through the class loader, which returns the first match. In a Spring Boot fat jar, <code>BOOT-INF/classes</code> comes before <code>BOOT-INF/lib</code>, and when running from the IDE <code>target/classes</code> comes first as well.
+Either way, the application&rsquo;s own copy takes precedence over the one shipped in the webjar.</p>
+<p>Start from a copy of the default <code>config.json</code> of your CIB seven version and change only what you need. The properties are described in the <a href="/manual/latest/webapps/configuration-options/ui-configuration/#reference">reference</a>.</p>
+<p>The webclient merges your file over its built-in defaults: nested objects are merged key by key, while arrays and plain values replace the default as a whole.
+Do not rely on this to leave out properties, because the built-in defaults do not cover all of them. For example, the task list does not work without <code>maxTaskResults</code>.</p>
+
 <h3 id="error-pages">Error Pages</h3>
 <p>The default error handling coming with the Spring Boot (&lsquo;whitelabel&rsquo; error page) is enabled in the starter. To use your own error pages, put them to the application folder structure under <code>/src/main/resources/public/error/XYZ.html</code>.</p>
 
@@ -4515,7 +4525,11 @@ To disable this, you have to add to your application properties:</p>
     <li>
       <ul>
         <li><a href="#enterprise-webapps">Enterprise webapps</a></li>
-        <li><a href="#configurations">Configurations</a></li>
+        <li><a href="#configurations">Configurations</a>
+          <ul>
+            <li><a href="#ui-configuration-configjson">UI configuration (<code>config.json</code>)</a></li>
+          </ul>
+        </li>
         <li><a href="#error-pages">Error Pages</a></li>
       </ul>
     </li>

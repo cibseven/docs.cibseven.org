@@ -4496,20 +4496,6 @@
 </ul>
 <p>No additional frontend configuration is needed — disabling the backend property is sufficient to fully remove the modeler from both the server and the UI.</p>
 
-<h2 id="frontend-permissions">Frontend Permissions</h2>
-<p>In addition to the backend property, you can also control modeler visibility through the frontend <code>config.json</code> permissions. This allows hiding the modeler UI while keeping the backend active (e.g., for API-only access):</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="s2">&#34;permissions&#34;</span><span class="err">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&#34;modeler&#34;</span><span class="p">:</span> <span class="p">{}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span></code></pre></div><p>With an empty permissions object:</p>
-<ul>
-<li>The modeler card is hidden on the start page</li>
-<li>The modeler menu item is removed from the navigation</li>
-<li>Navigating to the <code>/modeler</code> route redirects to the no-permission page</li>
-<li>The backend REST endpoints remain active</li>
-</ul>
-<p>This hides the modeler for everyone, administrators too, but only while the engine checks authorizations (<code>authorizationEnabled</code>). Without authorization checks the webclient does not evaluate <code>permissions</code> at all, and the modeler stays visible. To switch it off in that case, use <code>cibseven.webclient.modeler.enabled: false</code>.</p>
-
 <h2 id="chat-feature-enterprise-edition">Chat Feature (Enterprise Edition)</h2>
 <p>The real-time chat inside the modeler is controlled by a separate property:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">cibseven</span><span class="p">:</span><span class="w">
@@ -4622,7 +4608,7 @@
 <li>With the direct engine provider, from the same version in the engine configuration.</li>
 <li>What the engine reports is what is in its database, not what it was configured to create: tables created earlier, or by the SQL scripts, count as there.</li>
 <li>The answer is kept for a minute. While the engine cannot be reached, the last answer stays; before the first one, the webclient properties decide.</li>
-<li>A webclient whose tables have a database of their own (<code>cibseven.webclient.persistence.datasource.url</code>, or a <code>DataSource</code> bean named <code>cibsevenDataSource</code>) does not ask the engine: the webclient properties decide.</li>
+<li>A webclient whose tables have a database of their own (a <code>DataSource</code> bean named <code>cibsevenDataSource</code>) does not ask the engine: the webclient properties decide.</li>
 </ul>
 
 <h3 id="switching-it-on">Switching It On</h3>
@@ -4667,10 +4653,6 @@
       <td><code>cibseven.webclient.modeler.chat.transport: websocket</code></td>
       <td>STOMP WebSocket broker active (<code>/ws/chat</code>); single-instance only</td>
     </tr>
-    <tr>
-      <td><code>permissions.modeler: {}</code> in <code>config.json</code></td>
-      <td>Hides the UI only, and only with authorization checks on — backend remains active</td>
-    </tr>
   </tbody>
 </table>
 
@@ -4684,7 +4666,6 @@
   <ul>
     <li><a href="#configuration">Configuration</a></li>
     <li><a href="#what-happens-when-disabled">What Happens When Disabled</a></li>
-    <li><a href="#frontend-permissions">Frontend Permissions</a></li>
     <li><a href="#chat-feature-enterprise-edition">Chat Feature (Enterprise Edition)</a>
       <ul>
         <li><a href="#transport-available-from-300">Transport <em>(available from 3.0.0)</em></a></li>

@@ -4543,7 +4543,6 @@ In case you are using a <a href="/manual/latest/introduction/downloading-cibseve
 Select the appropriate scripts for your database and run them with your database administration tool (e.g., SqlDeveloper for Oracle).</p>
 <p>Starting with CIB seven <code>3.0.0</code>, the tables of the CIB seven webclient (<code>MOD_</code> for the modeler, <code>CHAT_</code> for chat and <code>NOTIF_</code> for notifications) are a schema component of their own and ship in the <code>extensions</code> script instead of the <code>engine</code> script.
 Run it only if your installation serves the CIB seven webclient.
-From <code>3.1.0</code> these tables can also live in a database of their own, separate from the engine&rsquo;s, see <a href="/manual/latest/webapps/database/#a-database-of-their-own">A database of their own</a>.
 Before <code>3.0.0</code> these tables were part of the <code>engine</code> script and were always created.
 For details, see <a href="/manual/latest/update/minor/22-to-30/#webclient-database-tables-are-now-optional">Webclient database tables are now optional</a>.</p>
 <p>As you create the tables manually, you have to configure the engine to <strong>not</strong> create tables at startup as well.

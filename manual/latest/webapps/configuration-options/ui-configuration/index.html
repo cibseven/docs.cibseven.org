@@ -4468,7 +4468,8 @@
     </div>
 
     <div class="col-xs-12 content-text">
-      <p>The UI configuration is stored in the <code>config.json</code> file, which can be found in the <code>webapps\webapp\WEB-INF\classes\public</code> directory.</p>
+      <p>The UI configuration is stored in the <code>config.json</code> file, which can be found in the <code>webapps\webapp\WEB-INF\classes\public</code> directory.
+When CIB seven is embedded in a Spring Boot application, see <a href="/manual/latest/user-guide/spring-boot-integration/webapps/#ui-configuration-configjson">Spring Boot web applications</a> for how to override it.</p>
 
 <h3 id="themes-and-logo">Themes and Logo</h3>
 <p>A theme defines the visual aspect of the webclient, such as its colors, fonts and the appearances of the UI controls.<br>
@@ -4545,6 +4546,252 @@ The interval is specified in milliseconds and determines how often data in these
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="p">},</span>
 </span></span></code></pre></div>
+<h3 id="reference">Reference</h3>
+<p>The following tables list the properties of <code>config.json</code> that you can adapt. Nested properties are written with dots: <code>layout.showBusinessKey</code> is the property <code>showBusinessKey</code> in the <code>layout</code> section. The defaults are the values of the shipped file. All intervals and times are in milliseconds unless stated otherwise.</p>
+<p>Settings that the server also provides, such as the theme, the product name and the links in the <em>Info &amp; help</em> menu, are set in the <a href="/manual/latest/webapps/configuration-options/core-configuration/">core configuration</a> and override values of the same name in <code>config.json</code>.</p>
+
+<h4 id="general">General</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>supportedLanguages</code></td>
+      <td><code>[&quot;de&quot;, &quot;en&quot;, &quot;es&quot;, &quot;ua&quot;, &quot;ru&quot;]</code></td>
+      <td>Languages that users can choose, see <a href="#localization">Localization</a>.</td>
+    </tr>
+    <tr>
+      <td><code>shortcuts</code></td>
+      <td>see <a href="#keyboard-shortcuts">Keyboard Shortcuts</a></td>
+      <td>Keyboard shortcuts in the groups <code>global</code> and <code>tasks</code>. Set <code>enabled</code> of a shortcut to <code>false</code> to turn it off, or change its <code>keys</code>.</td>
+    </tr>
+    <tr>
+      <td><code>maxUsersResults</code></td>
+      <td><code>10</code></td>
+      <td>Maximum number of users found when searching for a user, for example to assign a task.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showInfoAndHelp</code></td>
+      <td><code>true</code></td>
+      <td>Shows the <em>Info &amp; help</em> menu in the header.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showSupportInfo</code></td>
+      <td><code>false</code></td>
+      <td>Adds an entry with the support contact details to the <em>Info &amp; help</em> menu.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showUserSettings</code></td>
+      <td><code>true</code></td>
+      <td>Gives users access to their account page through the user menu.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="tasklist">Tasklist</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>taskListTime</code></td>
+      <td><code>&quot;30000&quot;</code></td>
+      <td>How often the task list is refreshed. To turn the refresh off, set it to the string <code>&quot;0&quot;</code>, not to the number <code>0</code>.</td>
+    </tr>
+    <tr>
+      <td><code>maxTaskResults</code></td>
+      <td><code>20</code></td>
+      <td>Number of tasks loaded at a time.</td>
+    </tr>
+    <tr>
+      <td><code>warnOnDueExpirationIn</code></td>
+      <td><code>48</code></td>
+      <td>Number of hours before its deadline from which a task is highlighted, see <a href="/manual/latest/webapps/tasklist/dashboard/#set-due-dates-and-follow-up-dates">Set due dates and follow-up dates</a>.</td>
+    </tr>
+    <tr>
+      <td><code>automaticallyOpenTask</code></td>
+      <td><code>false</code></td>
+      <td>After a user completes a task or starts a process, opens the next task of the same process that is assigned to them.</td>
+    </tr>
+    <tr>
+      <td><code>pauseButtonTime</code></td>
+      <td><code>5000</code></td>
+      <td>How long the refresh button of the task list is disabled after a click.</td>
+    </tr>
+    <tr>
+      <td><code>taskSorting.fields</code></td>
+      <td><code>[&quot;created&quot;, &quot;dueDate&quot;, &quot;followUpDate&quot;, &quot;name&quot;, &quot;assignee&quot;, &quot;priority&quot;]</code></td>
+      <td>Properties offered in the <em>Sort by</em> menu.</td>
+    </tr>
+    <tr>
+      <td><code>taskSorting.default.sortBy</code></td>
+      <td><code>&quot;created&quot;</code></td>
+      <td>Property the tasks are sorted by until the user chooses another one.</td>
+    </tr>
+    <tr>
+      <td><code>taskSorting.default.sortOrder</code></td>
+      <td><code>&quot;desc&quot;</code></td>
+      <td>Default sort order, <code>asc</code> or <code>desc</code>.</td>
+    </tr>
+    <tr>
+      <td><code>filtersSearch</code></td>
+      <td><code>false</code></td>
+      <td>Shows a field above the filter list to search the filters by name and sort them.</td>
+    </tr>
+    <tr>
+      <td><code>taskFilter.tasksNumber.enabled</code></td>
+      <td><code>true</code></td>
+      <td>Shows the number of tasks for every filter.</td>
+    </tr>
+    <tr>
+      <td><code>taskFilter.tasksNumber.interval</code></td>
+      <td><code>60000</code></td>
+      <td>How often these numbers are refreshed, at least <code>10000</code>.</td>
+    </tr>
+    <tr>
+      <td><code>taskFilter.selectedFilterTasksNumber.enabled</code></td>
+      <td><code>true</code></td>
+      <td>Shows the number of tasks for the selected filter if <code>taskFilter.tasksNumber.enabled</code> is <code>false</code>.</td>
+    </tr>
+    <tr>
+      <td><code>taskFilter.smartSearch.options</code></td>
+      <td><code>[]</code></td>
+      <td>Texts suggested in the search field of the task list.</td>
+    </tr>
+    <tr>
+      <td><code>taskFilter.advancedSearch.modalEnabled</code></td>
+      <td><code>false</code></td>
+      <td>Turns on the <a href="/manual/latest/webapps/tasklist/dashboard/#advanced-search">advanced search</a>.</td>
+    </tr>
+    <tr>
+      <td><code>notifications.tasks.enabled</code></td>
+      <td><code>false</code></td>
+      <td>Shows a browser notification when a new task is assigned to the user. Also requires an interval.</td>
+    </tr>
+    <tr>
+      <td><code>notifications.tasks.interval</code></td>
+      <td><code>0</code></td>
+      <td>How often to check for new tasks. With <code>0</code>, there is no check.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showBusinessKey</code></td>
+      <td><code>true</code></td>
+      <td>Shows the business key on the task cards.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showProcessName</code></td>
+      <td><code>true</code></td>
+      <td>Shows the process name on the task cards.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showFilterDueDate</code></td>
+      <td><code>true</code></td>
+      <td>Shows the deadline of tasks, including the additional filter and the sorting by deadline.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showFilterReminderDate</code></td>
+      <td><code>true</code></td>
+      <td>Shows the reminder date of tasks, including the additional filter and the sorting by reminder date.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showTaskListManualRefresh</code></td>
+      <td><code>true</code></td>
+      <td>Shows the refresh button of the task list.</td>
+    </tr>
+    <tr>
+      <td><code>layout.showPopoverHowToAssign</code></td>
+      <td><code>true</code></td>
+      <td>Shows a hint that explains how to assign a task. Users can turn it off for themselves.</td>
+    </tr>
+    <tr>
+      <td><code>layout.disableCandidateUsers</code></td>
+      <td><code>false</code></td>
+      <td>If <code>true</code>, the candidate users of a task are not loaded as suggestions for the assignee.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="cockpit">Cockpit</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>dashboard.autoUpdate.enabled</code></td>
+      <td><code>true</code></td>
+      <td>Refreshes the dashboard automatically.</td>
+    </tr>
+    <tr>
+      <td><code>dashboard.autoUpdate.interval</code></td>
+      <td><code>60000</code></td>
+      <td>Refresh interval of the dashboard, at least <code>5000</code>.</td>
+    </tr>
+    <tr>
+      <td><code>processes.autoUpdate.enabled</code></td>
+      <td><code>false</code></td>
+      <td>Refreshes the process list automatically. Also requires an interval.</td>
+    </tr>
+    <tr>
+      <td><code>processes.autoUpdate.interval</code></td>
+      <td><code>0</code></td>
+      <td>Refresh interval of the process list. Values other than <code>0</code> are raised to at least <code>15000</code>; with <code>0</code>, there is no refresh.</td>
+    </tr>
+    <tr>
+      <td><code>maxProcessesResults</code></td>
+      <td><code>50</code></td>
+      <td>Number of entries loaded at a time in the tables, for example process instances and incidents.</td>
+    </tr>
+    <tr>
+      <td><code>lazyLoadHistory</code></td>
+      <td><code>true</code></td>
+      <td>Loads the statistics of process definition versions only when they are needed. With <code>false</code>, they are loaded for all versions at once, which can be slow with many versions or a large history.</td>
+    </tr>
+    <tr>
+      <td><code>deepLinks</code></td>
+      <td>not set</td>
+      <td>Links to external systems, see <a href="/manual/latest/webapps/cockpit/deep-links/">Deep Links</a>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="admin-and-modeler">Admin and Modeler</h4>
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>notifications.system.interval</code></td>
+      <td><code>120000</code></td>
+      <td>Enterprise Edition: how often the banner asks for new <a href="/manual/latest/webapps/admin/notifications/">notifications</a>.</td>
+    </tr>
+    <tr>
+      <td><code>modeler.excludeTemplates</code></td>
+      <td><code>[]</code></td>
+      <td>Element templates that are not offered, see <a href="/manual/latest/webapps/modeler/user-guide/element-templates/#excluding-templates">Excluding Templates</a>.</td>
+    </tr>
+  </tbody>
+</table>
+
     </div>
   </div>
 </div>
@@ -4559,6 +4806,14 @@ The interval is specified in milliseconds and determines how often data in these
         <li><a href="#localization">Localization</a></li>
         <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
         <li><a href="#refresh-intervals">Refresh intervals</a></li>
+        <li><a href="#reference">Reference</a>
+          <ul>
+            <li><a href="#general">General</a></li>
+            <li><a href="#tasklist">Tasklist</a></li>
+            <li><a href="#cockpit">Cockpit</a></li>
+            <li><a href="#admin-and-modeler">Admin and Modeler</a></li>
+          </ul>
+        </li>
       </ul>
     </li>
   </ul>

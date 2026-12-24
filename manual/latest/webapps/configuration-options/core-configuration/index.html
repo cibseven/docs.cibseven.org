@@ -4638,26 +4638,6 @@ Additional engines can be optionally specified via the <code>additionalEngineRes
       <td>.persistence.properties</td>
       <td>Additional Hibernate properties of the webclient's own persistence unit, the one holding the modeler tables, for example <code>hibernate.default_schema</code>. They apply to this unit only, unlike <code>spring.jpa.*</code>, and override its defaults <code>hibernate.physical_naming_strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl</code> (table names exactly as in the engine scripts) and <code>hibernate.hbm2ddl.auto=none</code> (the engine creates the tables). <code>spring.jpa.hibernate.ddl-auto</code> and <code>spring.jpa.hibernate.naming.*</code> of the application do not apply to this unit. <br />Default value: empty</td>
   </tr>
-  <tr id="tr-cibseven-webclient-persistence-datasource">
-      <td>.persistence.datasource.url</td>
-      <td>From 3.1.0. JDBC URL of a database of its own for the webclient tables (modeler, chat, notifications). Unset, they stay in the application's datasource (<code>spring.datasource</code>), the engine database in the CIB seven distributions. The engine does not create the tables in this database, see <a href="/manual/latest/webapps/database/">Database</a>. <br />Default value: empty</td>
-  </tr>
-  <tr>
-      <td>.persistence.datasource.username</td>
-      <td>Username of the webclient database. <br />Default value: empty</td>
-  </tr>
-  <tr>
-      <td>.persistence.datasource.password</td>
-      <td>Password of the webclient database. <br />Default value: empty</td>
-  </tr>
-  <tr>
-      <td>.persistence.datasource.driverClassName</td>
-      <td>JDBC driver class of the webclient database. <br />Default value: detected from the URL</td>
-  </tr>
-  <tr id="tr-cibseven-webclient-persistence-datasource-hikari">
-      <td>.persistence.datasource.hikari.*</td>
-      <td>From 3.1.0. Settings of the connection pool of the webclient database, with the names of Spring Boot's <code>spring.datasource.hikari.*</code>, for example <code>maximum-pool-size</code>, <code>minimum-idle</code>, <code>connection-timeout</code>, <code>idle-timeout</code>, <code>max-lifetime</code> and <code>pool-name</code>. They apply only with <code>.persistence.datasource.url</code> set, see <a href="/manual/latest/webapps/database/#connection-pool">Database</a>. <br />Default value: Hikari's defaults, at most ten connections</td>
-  </tr>
   <tr>
       <td>.services.basePath</td>
       <td>Relative path, location of the backend services starting from applicationPath. <br />Default value: services/v1</td>
